@@ -28,7 +28,7 @@ const ANOTACAO = "Prefere máquina 1 nas laterais e tesoura em cima. Costuma vir
 
 const abrirWhatsApp = () => window.open("https://wa.me/", "_blank", "noopener");
 
-const TITULO = "text-[17px] font-semibold tracking-[-0.17px] text-ink";
+const TITULO = "cliente-titulo";
 
 export default function ClientePage() {
   const { id } = useParams();
@@ -47,8 +47,8 @@ export default function ClientePage() {
   ];
 
   return (
-    <PainelLayout aba="clientes" className="gap-4 pt-0 leading-[normal]">
-      <header className="-mb-1 flex h-13 items-center gap-3">
+    <PainelLayout aba="clientes" className="cliente-painel-layout">
+      <header className="cliente-cabecalho">
         <IconButton
           icon={voltarIcon}
           iconSize={18}
@@ -58,94 +58,67 @@ export default function ClientePage() {
         <p className={TITULO}>Cliente</p>
       </header>
 
-      <section className="flex items-center gap-3.5">
-        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-line text-[22px] font-semibold tracking-[-0.44px] text-ink">
-          {cliente.iniciais}
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
-          <h1 className="text-2xl leading-[1.15] font-semibold tracking-[-0.6px] text-ink">
-            {cliente.nome}
-          </h1>
-          <p className="text-sm text-ink-2">{cliente.whatsapp} · desde março</p>
+      <section className="cliente-secao">
+        <span className="cliente-rotulo">{cliente.iniciais}</span>
+        <div className="cliente-bloco">
+          <h1 className="cliente-titulo-2">{cliente.nome}</h1>
+          <p className="cliente-texto">{cliente.whatsapp} · desde março</p>
         </div>
       </section>
 
-      <div className="flex gap-2.5">
-        <Button className="min-w-0 flex-1 px-3" onClick={abrirWhatsApp}>
+      <div className="cliente-bloco-2">
+        <Button className="cliente-botao" onClick={abrirWhatsApp}>
           WhatsApp
         </Button>
-        <Button
-          variant="secundario"
-          className="min-w-0 flex-1 px-3"
-          onClick={() => setAgendando(true)}
-        >
+        <Button variant="secundario" className="cliente-botao" onClick={() => setAgendando(true)}>
           Agendar
         </Button>
       </div>
 
-      <dl className="flex items-center rounded-2xl border border-line bg-surface py-3.5">
+      <dl className="cliente-dados">
         {numeros.map((n, i) => (
-          <div
-            key={n.rotulo}
-            className={cn(
-              "flex flex-1 flex-col-reverse items-center gap-0.5",
-              i > 0 && "border-l border-line",
-            )}
-          >
-            <dt className="text-xs text-ink-2">{n.rotulo}</dt>
-            <dd className="text-xl font-semibold tracking-[-0.4px] text-ink tabular-nums">
-              {n.valor}
-            </dd>
+          <div key={n.rotulo} className={cn("cliente-bloco-3", i > 0 && "cliente-bloco-i")}>
+            <dt className="cliente-termo">{n.rotulo}</dt>
+            <dd className="cliente-valor">{n.valor}</dd>
           </div>
         ))}
       </dl>
 
-      <section className="flex flex-col gap-2.5">
+      <section className="cliente-secao-2">
         <h2 className={TITULO}>Próximo horário</h2>
-        <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface py-3.5 pr-3.5 pl-4">
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <p className="text-[15px] font-semibold tracking-[-0.15px] text-ink">
-              {PROXIMO.quando}
-            </p>
-            <p className="text-[13px] text-ink-2">{PROXIMO.detalhe}</p>
+        <div className="cliente-bloco-4">
+          <div className="cliente-bloco-5">
+            <p className="cliente-texto-2">{PROXIMO.quando}</p>
+            <p className="cliente-texto-3">{PROXIMO.detalhe}</p>
           </div>
           <StatusBadge status={PROXIMO.status} />
         </div>
       </section>
 
-      <section className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between">
+      <section className="cliente-secao-2">
+        <div className="cliente-bloco-6">
           <h2 className={TITULO}>Histórico</h2>
-          <p className="text-sm font-medium text-ink-2">{cliente.visitas} visitas</p>
+          <p className="cliente-texto-4">{cliente.visitas} visitas</p>
         </div>
         <ListGroup inset>
           {HISTORICO.map((h) => (
-            <p
-              key={h.data}
-              className="flex items-center gap-3.5 px-4 py-3.5 text-[15px] tracking-[-0.15px]"
-            >
-              <span className="w-[46px] shrink-0 font-semibold text-ink-2 tabular-nums">
-                {h.data}
-              </span>
-              <span className="min-w-0 flex-1 text-ink">{h.servico}</span>
-              <span className="shrink-0 font-semibold text-ink tabular-nums">{h.valor}</span>
+            <p key={h.data} className="cliente-texto-5">
+              <span className="cliente-rotulo-2">{h.data}</span>
+              <span className="cliente-rotulo-3">{h.servico}</span>
+              <span className="cliente-rotulo-4">{h.valor}</span>
             </p>
           ))}
         </ListGroup>
       </section>
 
-      <section className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between">
+      <section className="cliente-secao-2">
+        <div className="cliente-bloco-6">
           <h2 className={TITULO}>Anotação</h2>
-          <button
-            type="button"
-            onClick={() => setEditando((v) => !v)}
-            className="-my-3 flex h-11 pressable items-center text-sm font-semibold text-accent-strong"
-          >
+          <button type="button" onClick={() => setEditando((v) => !v)} className="cliente-botao-2">
             {editando ? "Pronto" : "Editar"}
           </button>
         </div>
-        <div className="rounded-2xl border border-line bg-surface px-4 py-3.5 focus-within:border-ink">
+        <div className="cliente-bloco-7">
           {editando ? (
             <textarea
               value={anotacao}
@@ -153,10 +126,10 @@ export default function ClientePage() {
               aria-label="Anotação sobre o cliente"
               autoFocus
               onFocus={(e) => e.target.setSelectionRange(anotacao.length, anotacao.length)}
-              className="field-sizing-content min-h-[2lh] w-full resize-none bg-transparent text-sm leading-[1.45] text-ink outline-none"
+              className="cliente-area-texto"
             />
           ) : (
-            <p className="text-sm leading-[1.45] whitespace-pre-line text-ink">{anotacao}</p>
+            <p className="cliente-texto-6">{anotacao}</p>
           )}
         </div>
       </section>

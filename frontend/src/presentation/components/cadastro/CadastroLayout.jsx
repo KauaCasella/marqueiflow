@@ -30,13 +30,9 @@ export function CadastroLayout({
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3"
-    >
-      <header className="flex h-13 items-center justify-between px-5">
-        <div className="flex min-w-25 items-center">
+    <form onSubmit={handleSubmit} noValidate className="cadastro-layout">
+      <header className="cadastro-layout-cabecalho">
+        <div className="cadastro-layout-bloco">
           {onBack && (
             <IconButton
               icon={backIcon === "18" ? voltar18 : voltar20}
@@ -46,24 +42,22 @@ export function CadastroLayout({
             />
           )}
         </div>
-        <p className="text-[13px] font-medium text-ink-2">
+        <p className="cadastro-layout-texto">
           Passo {passo} de {TOTAL_PASSOS}
         </p>
       </header>
-      <StepProgress current={passo} total={TOTAL_PASSOS} className="px-5 py-1" />
+      <StepProgress current={passo} total={TOTAL_PASSOS} className="cadastro-layout-passos" />
 
-      <main className={cn("flex flex-1 flex-col gap-4.5 px-5 py-4", contentClassName)}>
-        <div className="flex flex-col gap-2">
-          <h1 className="text-[28px] leading-[1.12] font-semibold tracking-[-0.84px] text-ink">
-            {title}
-          </h1>
-          {description && <p className="text-[15px] leading-[1.45] text-ink-2">{description}</p>}
+      <main className={cn("cadastro-layout-conteudo", contentClassName)}>
+        <div className="cadastro-layout-bloco-2">
+          <h1 className="cadastro-layout-titulo">{title}</h1>
+          {description && <p className="cadastro-layout-texto-2">{description}</p>}
         </div>
         {children}
       </main>
 
-      <footer className="sticky bottom-0 bg-paper px-5 pt-3 pb-8.5">
-        <Button type="submit" className="w-full" disabled={!canSubmit}>
+      <footer className="cadastro-layout-rodape">
+        <Button type="submit" className="cadastro-layout-botao" disabled={!canSubmit}>
           {submitLabel}
         </Button>
       </footer>

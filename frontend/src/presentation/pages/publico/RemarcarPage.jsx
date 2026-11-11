@@ -50,37 +50,37 @@ export default function RemarcarPage() {
   const voltar = () => navigate(`/a/${token}`);
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <header className="flex h-13 items-center gap-3 px-5">
+    <div className="remarcar">
+      <header className="remarcar-cabecalho">
         <IconButton icon={voltarIcon} iconSize={18} label="Voltar" onClick={voltar} />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">Remarcar</h1>
+        <h1 className="remarcar-titulo">Remarcar</h1>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4.5 overflow-x-hidden px-5 pt-3 pb-4 leading-[normal]">
-        <section className="flex items-center justify-between gap-3 rounded-[14px] border border-line px-3.5 py-3 text-ink-2">
-          <p className="flex gap-2 text-sm">
+      <main className="remarcar-conteudo">
+        <section className="remarcar-secao">
+          <p className="remarcar-texto">
             Atual:
-            <span className="font-medium line-through">Seg 9/11, 17:00</span>
+            <span className="remarcar-rotulo">Seg 9/11, 17:00</span>
           </p>
-          <p className="truncate text-[13px]">Corte + barba · 50 min</p>
+          <p className="remarcar-texto-2">Corte + barba · 50 min</p>
         </section>
 
-        <div className="flex items-center justify-between">
-          <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">Novembro</h2>
-          <p className="text-[13px] font-medium text-ink-2">Próximos 14 dias</p>
+        <div className="remarcar-bloco">
+          <h2 className="remarcar-subtitulo">Novembro</h2>
+          <p className="remarcar-texto-3">Próximos 14 dias</p>
         </div>
 
         <SeletorDias dias={DIAS} value={dia} onChange={setDia} />
 
         {PERIODOS.map((p) => (
-          <section key={p.id} className="flex flex-col gap-4.5">
-            <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">{p.titulo}</h2>
-            <div className="grid grid-cols-4 gap-2">
+          <section key={p.id} className="remarcar-secao-2">
+            <h2 className="remarcar-subtitulo">{p.titulo}</h2>
+            <div className="remarcar-bloco-2">
               {p.horarios.map((h) => (
                 <TimeSlot
                   key={h.hora}
                   time={h.hora}
-                  className="w-full"
+                  className="remarcar-horario"
                   state={h.ocupado ? "indisponivel" : h.hora === hora ? "selecionado" : "livre"}
                   onSelect={() => setHora(h.hora)}
                 />
@@ -90,11 +90,9 @@ export default function RemarcarPage() {
         ))}
       </main>
 
-      <footer className="sticky bottom-0 flex flex-col items-center gap-2.5 bg-paper px-5 pt-3 pb-8.5">
-        <p className="text-center text-[13px] leading-[1.4] text-ink-2">
-          O Rafa recebe um aviso. O sinal pago continua valendo.
-        </p>
-        <Button className="w-full" onClick={() => navigate(`/a/${token}/remarcado`)}>
+      <footer className="remarcar-rodape">
+        <p className="remarcar-texto-4">O Rafa recebe um aviso. O sinal pago continua valendo.</p>
+        <Button className="remarcar-horario" onClick={() => navigate(`/a/${token}/remarcado`)}>
           Trocar para {diaEscolhido.curto}, {hora}
         </Button>
       </footer>

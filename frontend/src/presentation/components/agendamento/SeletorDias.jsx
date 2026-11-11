@@ -6,11 +6,7 @@ import { cn } from "@/presentation/utils/cn";
  */
 export function SeletorDias({ dias, value, onChange }) {
   return (
-    <div
-      role="radiogroup"
-      aria-label="Dia"
-      className="-mx-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-5 leading-[normal]"
-    >
+    <div role="radiogroup" aria-label="Dia" className="seletor-dias">
       {dias.map((d) => {
         const escolhido = d.id === value;
         return (
@@ -21,17 +17,24 @@ export function SeletorDias({ dias, value, onChange }) {
             aria-checked={escolhido}
             onClick={() => onChange(d.id)}
             className={cn(
-              "flex h-18 w-16 shrink-0 pressable flex-col items-center justify-center gap-0.5 rounded-2xl",
-              escolhido ? "bg-ink" : "border border-line bg-surface",
+              "seletor-dias-botao",
+              escolhido ? "seletor-dias-botao-escolhido" : "seletor-dias-botao-sem-escolhido",
             )}
           >
-            <span className={cn("text-xs font-medium", escolhido ? "text-ink-3" : "text-ink-2")}>
+            <span
+              className={cn(
+                "seletor-dias-rotulo",
+                escolhido ? "seletor-dias-rotulo-escolhido" : "seletor-dias-rotulo-sem-escolhido",
+              )}
+            >
               {d.semana}
             </span>
             <span
               className={cn(
-                "text-xl font-semibold tracking-[-0.4px] tabular-nums",
-                escolhido ? "text-surface" : "text-ink",
+                "seletor-dias-rotulo-2",
+                escolhido
+                  ? "seletor-dias-rotulo-escolhido-2"
+                  : "seletor-dias-rotulo-sem-escolhido-2",
               )}
             >
               {d.dia}

@@ -31,8 +31,8 @@ export function PixCampos({ inicial = {} }) {
 
   return (
     <>
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold text-ink">Tipo de chave Pix</h2>
+      <section className="pix-campos">
+        <h2 className="pix-campos-subtitulo">Tipo de chave Pix</h2>
         <ChoiceChips
           label="Tipo de chave Pix"
           options={tiposDeChave}
@@ -73,7 +73,7 @@ export function PixCampos({ inicial = {} }) {
           }
         />
         {cobrarSinal && (
-          <div className="px-4 pt-3 pb-3.5">
+          <div className="pix-campos-bloco">
             <ChoiceChips
               label="Quanto do valor"
               options={sinais}

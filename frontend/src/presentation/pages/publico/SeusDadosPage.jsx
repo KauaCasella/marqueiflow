@@ -28,28 +28,24 @@ export default function SeusDadosPage() {
   };
 
   return (
-    <form
-      onSubmit={confirmar}
-      noValidate
-      className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3"
-    >
-      <header className="flex h-13 items-center gap-3 px-5">
+    <form onSubmit={confirmar} noValidate className="seus-dados">
+      <header className="seus-dados-cabecalho">
         <IconButton
           icon={voltarIcon}
           iconSize={18}
           label="Voltar"
           onClick={() => navigate(`/${slug}/agendar`)}
-          className="rounded-2xl"
+          className="seus-dados-botao-icone"
         />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">Seus dados</h1>
+        <h1 className="seus-dados-titulo">Seus dados</h1>
       </header>
-      <StepProgress current={2} total={3} className="px-5 py-1" />
+      <StepProgress current={2} total={3} className="seus-dados-passos" />
 
-      <main className="flex flex-1 flex-col gap-5 px-5 pt-3 pb-4 leading-[normal]">
-        <section className="flex flex-col gap-1 rounded-2xl border border-line bg-surface p-4.5">
-          <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">Corte + barba</h2>
-          <p className="text-sm text-ink-2">Segunda, 9 de novembro · 17:00 às 17:50</p>
-          <p className="text-sm text-ink-2">Rafa Barber · R$ 60</p>
+      <main className="seus-dados-conteudo">
+        <section className="seus-dados-secao">
+          <h2 className="seus-dados-subtitulo">Corte + barba</h2>
+          <p className="seus-dados-texto">Segunda, 9 de novembro · 17:00 às 17:50</p>
+          <p className="seus-dados-texto">Rafa Barber · R$ 60</p>
         </section>
 
         <TextField
@@ -75,29 +71,29 @@ export default function SeusDadosPage() {
           hintTone={comErro ? "erro" : "neutro"}
         />
 
-        <section className="flex items-start gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5">
-          <img src={cadeadoIcon} alt="" width={20} height={20} className="shrink-0" />
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <p className="text-sm font-semibold text-ink">Sem cadastro, sem senha</p>
-            <p className="text-[13px] leading-[1.4] text-ink-2">
+        <section className="seus-dados-secao-2">
+          <img src={cadeadoIcon} alt="" width={20} height={20} className="seus-dados-imagem" />
+          <div className="seus-dados-bloco">
+            <p className="seus-dados-texto-2">Sem cadastro, sem senha</p>
+            <p className="seus-dados-texto-3">
               Na próxima vez seus dados já aparecem preenchidos neste celular.
             </p>
           </div>
         </section>
       </main>
 
-      <footer className="sticky bottom-0 flex flex-col items-center gap-3 bg-paper px-5 pt-3 pb-7 leading-[normal]">
-        <p className="text-[13px] text-ink-2">Você pode cancelar ou remarcar até 2h antes.</p>
-        <Button type="submit" className="w-full">
+      <footer className="seus-dados-rodape">
+        <p className="seus-dados-texto-4">Você pode cancelar ou remarcar até 2h antes.</p>
+        <Button type="submit" className="seus-dados-botao">
           Confirmar agendamento
         </Button>
-        <p className="max-w-[290px] text-center text-xs leading-[1.45] text-ink-2">
+        <p className="seus-dados-texto-5">
           Ao confirmar, você concorda com os{" "}
-          <Link to="/termos" className="font-medium text-ink underline">
+          <Link to="/termos" className="seus-dados-link">
             Termos de uso
           </Link>{" "}
           e a{" "}
-          <Link to="/privacidade" className="font-medium text-ink underline">
+          <Link to="/privacidade" className="seus-dados-link">
             Política de privacidade
           </Link>
           .

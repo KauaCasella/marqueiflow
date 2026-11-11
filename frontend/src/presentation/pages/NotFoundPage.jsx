@@ -6,40 +6,31 @@ import buscaIcon from "@/presentation/assets/icons/busca-28.svg";
 
 export default function NotFoundPage() {
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <main className="flex flex-1 flex-col gap-6 px-5 pt-7 pb-4 leading-[normal]">
-        <Logo className="text-[22px]" />
+    <div className="not-found">
+      <main className="not-found-conteudo">
+        <Logo className="not-found-logo" />
 
-        <section className="mt-20 flex flex-col items-start gap-3">
-          <span className="flex size-16 items-center justify-center rounded-full bg-line">
+        <section className="not-found-secao">
+          <span className="not-found-rotulo">
             <img src={buscaIcon} alt="" width={28} height={28} />
           </span>
-          <h1 className="text-[30px] leading-[1.1] font-semibold tracking-[-0.9px] text-ink">
-            Não achamos essa agenda.
-          </h1>
-          <p className="text-[15px] leading-[1.45] text-ink-2">
+          <h1 className="not-found-titulo">Não achamos essa agenda.</h1>
+          <p className="not-found-texto">
             O link pode estar com algum erro ou o profissional mudou o endereço. Confira com quem te
             mandou.
           </p>
         </section>
 
-        <Link
-          to="/meus-horarios"
-          className="inline-flex h-13 pressable items-center justify-center rounded-[14px] border border-line bg-surface px-6 text-base font-semibold tracking-[-0.16px] text-ink"
-        >
+        <Link to="/meus-horarios" className="not-found-link">
           Ver meus horários
         </Link>
       </main>
 
-      <footer className="flex flex-col items-center gap-2.5 px-5 pt-3 pb-8.5 leading-[normal]">
-        <Link
-          to="/criar-conta"
-          className="flex w-full pressable flex-col items-center gap-1 rounded-2xl border border-line bg-surface px-4 py-3.5 text-center"
-        >
-          <span className="text-sm font-semibold text-ink">Você atende clientes?</span>
-          <span className="text-[13px] text-ink-2">
-            Crie sua agenda grátis com{" "}
-            <Logo as="span" className="text-[13px] leading-[normal] tracking-[-0.03em]" />
+      <footer className="not-found-rodape">
+        <Link to="/criar-conta" className="not-found-link-2">
+          <span className="not-found-rotulo-2">Você atende clientes?</span>
+          <span className="not-found-rotulo-3">
+            Crie sua agenda grátis com <Logo as="span" className="not-found-logo-2" />
           </span>
         </Link>
         <LinksLegais />

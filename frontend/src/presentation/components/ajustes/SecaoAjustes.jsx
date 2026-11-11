@@ -3,8 +3,7 @@ import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { cn } from "@/presentation/utils/cn";
 import setaIcon from "@/presentation/assets/icons/seta-direita-16-clara.svg";
 
-const linha =
-  "flex pressable items-center gap-2 py-[13px] pr-3 pl-4 text-left active:scale-100 active:bg-paper";
+const linha = "secao-ajustes-linha";
 
 /**
  * Grupo de ajustes com título pequeno em cima.
@@ -13,23 +12,29 @@ const linha =
  */
 export function SecaoAjustes({ titulo, itens }) {
   return (
-    <section className="flex flex-col gap-2 leading-[normal]">
-      <h2 className="text-[13px] font-medium text-ink-2">{titulo}</h2>
+    <section className="secao-ajustes">
+      <h2 className="secao-ajustes-subtitulo">{titulo}</h2>
       <ListGroup inset>
         {itens.map((item) => {
           const conteudo = (
             <>
               <span
                 className={cn(
-                  "min-w-0 flex-1 text-[15px] tracking-[-0.15px]",
-                  item.perigo ? "font-semibold text-danger" : "font-medium text-ink",
+                  "secao-ajustes-rotulo",
+                  item.perigo ? "secao-ajustes-rotulo-perigo" : "secao-ajustes-rotulo-sem-perigo",
                 )}
               >
                 {item.label}
               </span>
-              {item.valor && <span className="truncate text-sm text-ink-2">{item.valor}</span>}
+              {item.valor && <span className="secao-ajustes-rotulo-2">{item.valor}</span>}
               {!item.perigo && (
-                <img src={setaIcon} alt="" width={16} height={16} className="shrink-0" />
+                <img
+                  src={setaIcon}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="secao-ajustes-imagem"
+                />
               )}
             </>
           );

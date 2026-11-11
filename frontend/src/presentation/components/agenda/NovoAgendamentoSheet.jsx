@@ -77,26 +77,35 @@ export function NovoAgendamentoSheet({ open, onClose, dia = DIAS[0], horario = "
         hint="Nome ou WhatsApp — se já for cliente, aparece aqui."
       />
 
-      <ListGroup inset className="leading-[normal]">
+      <ListGroup inset className="novo-agendamento-lista">
         {escolhas.map((e) => {
           const estaAberta = aberta === e.id;
           return (
-            <div key={e.id} className="flex flex-col">
+            <div key={e.id} className="novo-agendamento-bloco">
               <button
                 type="button"
                 aria-expanded={estaAberta}
                 onClick={() => setAberta(estaAberta ? null : e.id)}
-                className="flex pressable items-center gap-2.5 py-[13px] pr-3.5 pl-4 text-left text-sm active:scale-100 active:bg-paper"
+                className="novo-agendamento-botao"
               >
-                <img src={e.icone} alt="" width={18} height={18} className="shrink-0" />
-                <span className="min-w-0 flex-1 text-ink-2">{e.label}</span>
-                <span className="font-semibold text-ink">{e.valor}</span>
+                <img
+                  src={e.icone}
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="novo-agendamento-imagem"
+                />
+                <span className="novo-agendamento-rotulo">{e.label}</span>
+                <span className="novo-agendamento-rotulo-2">{e.valor}</span>
                 <img
                   src={setaIcon}
                   alt=""
                   width={16}
                   height={16}
-                  className={cn("shrink-0 transition-transform", estaAberta && "rotate-90")}
+                  className={cn(
+                    "novo-agendamento-imagem-2",
+                    estaAberta && "novo-agendamento-imagem-esta-aberta",
+                  )}
                 />
               </button>
               {estaAberta && (
@@ -108,7 +117,7 @@ export function NovoAgendamentoSheet({ open, onClose, dia = DIAS[0], horario = "
                     e.onChange(v);
                     setAberta(null);
                   }}
-                  className="px-4 pt-1 pb-3.5"
+                  className="novo-agendamento-opcoes"
                 />
               )}
             </div>
@@ -116,11 +125,11 @@ export function NovoAgendamentoSheet({ open, onClose, dia = DIAS[0], horario = "
         })}
       </ListGroup>
 
-      <Button className="w-full" onClick={onClose}>
+      <Button className="novo-agendamento-botao-2" onClick={onClose}>
         Marcar horário
       </Button>
 
-      <p className="rounded-[14px] bg-paper px-3.5 py-3 text-[13px] leading-[1.45] text-ink-2">
+      <p className="novo-agendamento-texto">
         Depois de salvar, um toque envia a confirmação para o WhatsApp da cliente.
       </p>
     </BottomSheet>

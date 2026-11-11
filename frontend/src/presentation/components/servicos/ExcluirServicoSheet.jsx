@@ -13,13 +13,13 @@ export function ExcluirServicoSheet({ open, onClose, onConfirmar, nome }) {
       onClose={onClose}
       title="Excluir este serviço?"
       description={`“${nome}” sai do seu link. Quem já marcou continua com o horário.`}
-      className="gap-5"
+      className="excluir-servico-folha"
     >
-      <div className="flex flex-col gap-2.5">
-        <Button variant="perigo" className="w-full" onClick={onConfirmar}>
+      <div className="excluir-servico-bloco">
+        <Button variant="perigo" className="excluir-servico-botao" onClick={onConfirmar}>
           Excluir serviço
         </Button>
-        <Button variant="secundario" className="w-full" onClick={onClose}>
+        <Button variant="secundario" className="excluir-servico-botao" onClick={onClose}>
           Manter serviço
         </Button>
       </div>

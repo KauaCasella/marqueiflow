@@ -28,7 +28,7 @@ export function HorariosSemana() {
     <>
       <ListGroup inset>
         {dias.map((dia) => (
-          <div key={dia.id} className="flex items-center gap-3 py-2.5 pr-3.5 pl-4">
+          <div key={dia.id} className="horarios-semana-bloco">
             <Switch
               size="sm"
               label={`Atende ${dia.nome}`}
@@ -37,8 +37,8 @@ export function HorariosSemana() {
             />
             <p
               className={cn(
-                "min-w-0 flex-1 text-[15px] font-semibold tracking-[-0.15px]",
-                dia.aberto ? "text-ink" : "text-ink-2",
+                "horarios-semana-texto",
+                dia.aberto ? "horarios-semana-texto-aberto" : "horarios-semana-texto-sem-aberto",
               )}
             >
               {dia.nome}
@@ -51,25 +51,23 @@ export function HorariosSemana() {
                 onChange={(faixa) => mudarDia(dia.id, faixa)}
               />
             ) : (
-              <p className="text-sm text-ink-2">Fechado</p>
+              <p className="horarios-semana-texto-2">Fechado</p>
             )}
           </div>
         ))}
       </ListGroup>
 
       <ListGroup>
-        <div className="flex items-center gap-3 py-3 pr-3.5 pl-4">
+        <div className="horarios-semana-bloco-2">
           <Switch
             size="sm"
             label="Pausa para almoço"
             checked={pausa.ativa}
             onChange={(ativa) => setPausa((p) => ({ ...p, ativa }))}
           />
-          <div className="flex min-w-0 flex-1 flex-col gap-px">
-            <p className="text-[15px] font-semibold tracking-[-0.15px] whitespace-nowrap text-ink">
-              Pausa para almoço
-            </p>
-            <p className="text-[13px] text-ink-2">Todos os dias</p>
+          <div className="horarios-semana-bloco-3">
+            <p className="horarios-semana-texto-3">Pausa para almoço</p>
+            <p className="horarios-semana-texto-4">Todos os dias</p>
           </div>
           {pausa.ativa && (
             <TimeRangeField

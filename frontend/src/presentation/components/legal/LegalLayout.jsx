@@ -13,26 +13,24 @@ export function LegalLayout({ titulo, atualizadoEm, intro, secoes }) {
   const voltar = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate("/"));
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <header className="flex h-13 items-center gap-3 px-5">
+    <div className="legal-layout">
+      <header className="legal-layout-cabecalho">
         <IconButton icon={voltarIcon} iconSize={18} label="Voltar" onClick={voltar} />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">{titulo}</h1>
+        <h1 className="legal-layout-titulo">{titulo}</h1>
       </header>
 
-      <main className="flex flex-col gap-6 px-5 pt-3 pb-10">
-        <div className="flex flex-col gap-2 text-ink-2">
-          <p className="text-[13px] leading-[1.4] font-medium">Atualizado em {atualizadoEm}</p>
-          <p className="text-[15px] leading-normal">{intro}</p>
+      <main className="legal-layout-conteudo">
+        <div className="legal-layout-bloco">
+          <p className="legal-layout-texto">Atualizado em {atualizadoEm}</p>
+          <p className="legal-layout-texto-2">{intro}</p>
         </div>
 
-        <hr className="border-line" />
+        <hr className="legal-layout-hr" />
 
         {secoes.map((s) => (
-          <section key={s.titulo} className="flex flex-col gap-1.5">
-            <h2 className="text-[17px] leading-[1.4] font-semibold tracking-[-0.17px] text-ink">
-              {s.titulo}
-            </h2>
-            <p className="text-[15px] leading-normal text-ink-2">{s.texto}</p>
+          <section key={s.titulo} className="legal-layout-secao">
+            <h2 className="legal-layout-subtitulo">{s.titulo}</h2>
+            <p className="legal-layout-texto-3">{s.texto}</p>
           </section>
         ))}
       </main>

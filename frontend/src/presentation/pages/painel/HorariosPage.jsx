@@ -11,39 +11,30 @@ export default function HorariosPage() {
   const voltar = () => navigate("/painel/ajustes");
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <header className="flex h-13 items-center gap-3 px-5">
+    <div className="horarios">
+      <header className="horarios-cabecalho">
         <IconButton icon={voltarIcon} iconSize={18} label="Voltar" onClick={voltar} />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">
-          Horários de atendimento
-        </h1>
+        <h1 className="horarios-titulo">Horários de atendimento</h1>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4 px-5 py-4">
-        <p className="text-sm leading-[1.45] text-ink-2">
+      <main className="horarios-conteudo">
+        <p className="horarios-texto">
           Só esses horários aparecem no seu link. Quem já marcou não é afetado.
         </p>
 
         <HorariosSemana />
 
-        <Link
-          to="/painel/ajustes/folgas"
-          className="flex pressable items-center gap-3 rounded-2xl border border-line bg-surface py-3.5 pr-3.5 pl-4 text-left leading-[normal]"
-        >
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-[15px] font-semibold tracking-[-0.15px] text-ink">
-              Folgas e bloqueios
-            </span>
-            <span className="truncate text-[13px] text-ink-2">
-              1 ativa · ter 24/11, 13:00–15:00
-            </span>
+        <Link to="/painel/ajustes/folgas" className="horarios-link">
+          <span className="horarios-rotulo">
+            <span className="horarios-rotulo-2">Folgas e bloqueios</span>
+            <span className="horarios-rotulo-3">1 ativa · ter 24/11, 13:00–15:00</span>
           </span>
-          <img src={setaIcon} alt="" width={16} height={16} className="shrink-0" />
+          <img src={setaIcon} alt="" width={16} height={16} className="horarios-imagem" />
         </Link>
       </main>
 
-      <footer className="sticky bottom-0 bg-paper px-5 pt-3 pb-8.5">
-        <Button className="w-full" onClick={voltar}>
+      <footer className="horarios-rodape">
+        <Button className="horarios-botao" onClick={voltar}>
           Salvar alterações
         </Button>
       </footer>

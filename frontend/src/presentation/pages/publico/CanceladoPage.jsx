@@ -12,7 +12,7 @@ export default function CanceladoPage() {
 
   return (
     <ResultadoAgendamento
-      selo={{ icone: fecharIcon, className: "bg-line" }}
+      selo={{ icone: fecharIcon, className: "cancelado-estilo" }}
       titulo="Horário cancelado."
       texto="O horário voltou para a agenda do Rafa e ele foi avisado."
       linhas={[
@@ -20,17 +20,15 @@ export default function CanceladoPage() {
         { label: "Serviço", valor: "Corte + barba" },
       ]}
       aviso={
-        <p className="rounded-[14px] bg-accent-soft px-3.5 py-3 text-[13px] leading-[1.45] text-ink-2">
-          Pagou sinal? A devolução é combinada direto com o Rafa.
-        </p>
+        <p className="cancelado-texto">Pagou sinal? A devolução é combinada direto com o Rafa.</p>
       }
       acoes={
         <>
-          <Button className="w-full" onClick={() => navigate(`/${SLUG}/agendar`)}>
+          <Button className="cancelado-botao" onClick={() => navigate(`/${SLUG}/agendar`)}>
             Agendar outro horário
           </Button>
           {/* TODO(CLI-04): WhatsApp do profissional. */}
-          <Button variant="texto" className="w-full">
+          <Button variant="texto" className="cancelado-botao">
             Falar com o Rafa no WhatsApp
           </Button>
         </>

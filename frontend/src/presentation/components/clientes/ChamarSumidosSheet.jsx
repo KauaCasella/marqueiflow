@@ -41,55 +41,59 @@ export function ChamarSumidosSheet({ open, onClose }) {
       title="Chamar de volta"
       description={`${SUMIDOS.length} clientes não aparecem há mais de 30 dias. A mensagem abre no WhatsApp, um de cada vez.`}
     >
-      <div className="rounded-2xl bg-paper p-3.5">
-        <div className="flex flex-col gap-1.5 rounded-[14px] rounded-tl-sm bg-success-soft px-3.5 pt-3 pb-2.5">
+      <div className="chamar-sumidos-bloco">
+        <div className="chamar-sumidos-bloco-2">
           {editando ? (
             <>
-              <p className="text-sm leading-[1.45] text-ink-2">{saudacao}</p>
+              <p className="chamar-sumidos-texto">{saudacao}</p>
               <textarea
                 value={texto}
                 onChange={(e) => setTexto(e.target.value)}
                 aria-label="Mensagem para os clientes sumidos"
                 autoFocus
                 onFocus={(e) => e.target.setSelectionRange(texto.length, texto.length)}
-                className="field-sizing-content min-h-[3lh] w-full resize-none bg-transparent text-sm leading-[1.45] text-ink outline-none"
+                className="chamar-sumidos-area-texto"
               />
             </>
           ) : (
-            <p className="text-sm leading-[1.45] whitespace-pre-line text-ink">
+            <p className="chamar-sumidos-texto-2">
               {saudacao} {texto}
             </p>
           )}
-          <p className="self-start text-[11px] leading-[normal] font-medium text-ink-2">16:05</p>
+          <p className="chamar-sumidos-texto-3">16:05</p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 leading-[normal]">
-        <div className="flex" aria-hidden="true">
+      <div className="chamar-sumidos-bloco-3">
+        <div className="chamar-sumidos-bloco-4" aria-hidden="true">
           {SUMIDOS.map((s, i) => (
             <span
               key={s.iniciais}
               className={cn(
-                "-ml-1.5 flex size-8 items-center justify-center rounded-full border-2 border-surface text-[11px] font-semibold first:ml-0",
-                i < vez ? "bg-success-soft text-success" : "bg-line text-ink",
+                "chamar-sumidos-rotulo",
+                i < vez ? "chamar-sumidos-rotulo-i" : "chamar-sumidos-rotulo-sem-i",
               )}
             >
               {s.iniciais}
             </span>
           ))}
         </div>
-        <p className="min-w-0 flex-1 text-sm text-ink-2" aria-live="polite">
+        <p className="chamar-sumidos-texto-4" aria-live="polite">
           {vez === 0
             ? `${SUMIDOS[0].nome}, ${SUMIDOS[1].nome} e mais ${SUMIDOS.length - 2}`
             : `${vez} de ${SUMIDOS.length} chamados`}
         </p>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Button className="w-full" onClick={enviar}>
+      <div className="chamar-sumidos-bloco-5">
+        <Button className="chamar-sumidos-botao" onClick={enviar}>
           {vez === 0 ? `Começar pelo ${cliente.nome}` : `Continuar com o ${cliente.nome}`}
         </Button>
-        <Button variant="texto" className="w-full" onClick={() => setEditando((v) => !v)}>
+        <Button
+          variant="texto"
+          className="chamar-sumidos-botao"
+          onClick={() => setEditando((v) => !v)}
+        >
           {editando ? "Pronto" : "Editar mensagem"}
         </Button>
       </div>

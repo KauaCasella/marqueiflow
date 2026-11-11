@@ -1,0 +1,140 @@
+/*
+ * Páginas legais (privacidade e termos) e os links legais dos rodapés.
+ * As cores vêm das variáveis do global.css (var(--color-...)).
+ * Os nomes começam pelo nome do arquivo da tela ou do componente (ex.: agenda-hoje-...).
+ *
+ * line-height: var(--tw-leading, X) quer dizer "use a altura de linha definida por quem está em
+ * volta; se ninguém definiu, use X". "--tw-leading: normal" é quem define para o que está dentro.
+ */
+
+/* ---------- components/legal/LegalLayout.jsx ---------- */
+.legal-layout {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 430px;
+  flex: 1;
+  flex-direction: column;
+  background-color: var(--color-paper);
+  padding-top: 12px;
+}
+
+.legal-layout-cabecalho {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 20px;
+}
+
+.legal-layout-titulo {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.17px;
+  color: var(--color-ink);
+}
+
+.legal-layout-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-inline: 20px;
+  padding-top: 12px;
+  padding-bottom: 40px;
+}
+
+.legal-layout-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--color-ink-2);
+}
+
+.legal-layout-texto {
+  font-size: 13px;
+  --tw-leading: 1.4;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.legal-layout-texto-2 {
+  font-size: 15px;
+  --tw-leading: 1.5;
+  line-height: 1.5;
+}
+
+.legal-layout-hr {
+  border-color: var(--color-line);
+}
+
+.legal-layout-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legal-layout-subtitulo {
+  font-size: 17px;
+  --tw-leading: 1.4;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.17px;
+  color: var(--color-ink);
+}
+
+.legal-layout-texto-3 {
+  font-size: 15px;
+  --tw-leading: 1.5;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+/* ---------- components/legal/LinksLegais.jsx ---------- */
+.links-legais {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  --tw-leading: normal;
+  line-height: normal;
+  color: var(--color-ink-2);
+}
+
+.links-legais-link {
+  position: relative;
+  font-weight: 500;
+  text-decoration-line: underline;
+}
+
+.links-legais-link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+/* ---------- pages/legal/PrivacidadePage.jsx ---------- */
+.privacidade {
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .privacidade:hover {
+    text-decoration-line: underline;
+  }
+}
+
+/* ---------- pages/legal/TermosPage.jsx ---------- */
+.termos {
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .termos:hover {
+    text-decoration-line: underline;
+  }
+}

@@ -10,12 +10,12 @@ export function PrazoEncerradoSheet({ open, onClose }) {
       onClose={onClose}
       title="Faltam menos de 2 horas"
       description="Por aqui não dá mais para cancelar ou remarcar este horário. Fale direto com o Rafa — ele pode liberar."
-      className="gap-5"
+      className="prazo-encerrado-folha"
     >
-      <div className="flex flex-col gap-2.5">
+      <div className="prazo-encerrado-bloco">
         {/* TODO(CLI-02): WhatsApp do profissional. */}
-        <Button className="w-full">Falar com o Rafa no WhatsApp</Button>
-        <Button variant="texto" className="w-full" onClick={onClose}>
+        <Button className="prazo-encerrado-botao">Falar com o Rafa no WhatsApp</Button>
+        <Button variant="texto" className="prazo-encerrado-botao" onClick={onClose}>
           Fechar
         </Button>
       </div>

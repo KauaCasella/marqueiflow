@@ -32,7 +32,7 @@ export default function EntrarPage() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
-      <div className="flex flex-col gap-1">
+      <div className="entrar-bloco">
         <TextField
           label="Senha"
           type="password"
@@ -41,10 +41,7 @@ export default function EntrarPage() {
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
         />
-        <Link
-          to="/esqueci-senha"
-          className="flex h-11 pressable items-center self-end text-sm font-semibold text-accent-strong"
-        >
+        <Link to="/esqueci-senha" className="entrar-link">
           Esqueci minha senha
         </Link>
       </div>

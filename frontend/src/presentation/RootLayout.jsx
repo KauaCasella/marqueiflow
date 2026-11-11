@@ -11,15 +11,15 @@ export function RootLayout() {
   const matches = useMatches();
   const semLogo = matches.some((m) => m.handle?.semLogo);
   const logoInicio = matches.some((m) => m.handle?.logoInicio);
-  const logo = <Logo as="span" className="text-[15px] leading-none tracking-[-0.04em]" />;
+  const logo = <Logo as="span" className="root-layout-logo" />;
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="root-layout">
       <ScrollRestoration />
       {!semLogo && (
-        <div className="mx-auto flex w-full max-w-[430px] justify-end bg-paper px-5 pt-3">
+        <div className="root-layout-bloco">
           {logoInicio ? (
-            <Link to="/" aria-label="MarqueiFlow, página inicial" className="area-toque pressable">
+            <Link to="/" aria-label="MarqueiFlow, página inicial" className="root-layout-link">
               {logo}
             </Link>
           ) : (

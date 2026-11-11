@@ -40,7 +40,7 @@ export function SeuNegocioStep() {
         autoCapitalize="none"
         autoCorrect="off"
         spellCheck={false}
-        inputClassName="font-semibold"
+        inputClassName="seu-negocio-step-campo-entrada"
         value={link}
         onChange={(e) => setLink(e.target.value)}
         suffix={link ? <img src={checkIcon} alt="" width={18} height={18} /> : undefined}

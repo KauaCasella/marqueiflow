@@ -87,18 +87,16 @@ export default function AgendaHojePage() {
 
   return (
     <PainelLayout aba="agenda">
-      <header className="flex items-center justify-between">
-        <div className="flex flex-col gap-0.5">
-          <p className="text-[13px] font-medium text-ink-2">Segunda, 9 de novembro</p>
-          <h1 className="text-[32px] leading-[1.1] font-semibold tracking-[-0.96px] text-ink">
-            Hoje
-          </h1>
+      <header className="agenda-hoje-cabecalho">
+        <div className="agenda-hoje-bloco">
+          <p className="agenda-hoje-texto">Segunda, 9 de novembro</p>
+          <h1 className="agenda-hoje-titulo">Hoje</h1>
         </div>
         <IconButton
           icon={maisIcon}
           label="Novo agendamento"
           onClick={() => setNovoEm("17:30")}
-          className="size-11 border-0 bg-ink before:hidden"
+          className="agenda-hoje-botao-icone"
         />
       </header>
 
@@ -106,7 +104,9 @@ export default function AgendaHojePage() {
         <AgendaVazia />
       ) : (
         <>
-          <p className="text-sm text-ink-2">6 atendimentos · R$ 340 previstos · 1 sinal pendente</p>
+          <p className="agenda-hoje-texto-2">
+            6 atendimentos · R$ 340 previstos · 1 sinal pendente
+          </p>
 
           <ProximoAtendimento
             quando="em 25 min"
@@ -117,13 +117,10 @@ export default function AgendaHojePage() {
             onDetalhes={() => setAberto(PROXIMO)}
           />
 
-          <section className="flex flex-col gap-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">Mais tarde</h2>
-              <Link
-                to="/painel/semana"
-                className="-my-3 flex h-11 pressable items-center text-sm font-semibold text-accent-strong"
-              >
+          <section className="agenda-hoje-secao">
+            <div className="agenda-hoje-cabecalho">
+              <h2 className="agenda-hoje-subtitulo">Mais tarde</h2>
+              <Link to="/painel/semana" className="agenda-hoje-link">
                 Ver semana
               </Link>
             </div>

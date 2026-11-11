@@ -31,8 +31,8 @@ export function LembreteSheet({ open, onClose, cliente, mensagem }) {
       title={`Lembrete para ${cliente}`}
       description="A mensagem abre pronta no seu WhatsApp. É só enviar."
     >
-      <div className="rounded-2xl bg-paper p-3.5">
-        <div className="flex flex-col gap-1.5 rounded-[14px] rounded-tl-sm bg-success-soft px-3.5 pt-3 pb-2.5">
+      <div className="lembrete-bloco">
+        <div className="lembrete-bloco-2">
           {editando ? (
             <textarea
               value={texto}
@@ -40,25 +40,21 @@ export function LembreteSheet({ open, onClose, cliente, mensagem }) {
               aria-label="Mensagem do lembrete"
               autoFocus
               onFocus={(e) => e.target.setSelectionRange(texto.length, texto.length)}
-              className="field-sizing-content min-h-[4lh] w-full resize-none bg-transparent text-sm leading-[1.45] text-ink outline-none"
+              className="lembrete-area-texto"
             />
           ) : (
-            <p className="text-sm leading-[1.45] whitespace-pre-line text-ink">{texto}</p>
+            <p className="lembrete-texto">{texto}</p>
           )}
-          <p className="self-start text-[11px] leading-[normal] font-medium text-ink-2">16:05</p>
+          <p className="lembrete-texto-2">16:05</p>
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => setEditando((v) => !v)}
-        className="-my-3 flex h-11 pressable items-center gap-1.5 self-start text-sm font-semibold text-accent-strong"
-      >
+      <button type="button" onClick={() => setEditando((v) => !v)} className="lembrete-botao">
         <img src={lapisIcon} alt="" width={16} height={16} />
         {editando ? "Pronto" : "Editar mensagem"}
       </button>
 
-      <Button className="w-full" onClick={abrirWhatsApp}>
+      <Button className="lembrete-botao-2" onClick={abrirWhatsApp}>
         Abrir no WhatsApp
       </Button>
     </BottomSheet>

@@ -96,26 +96,35 @@ export function BloquearHorarioSheet({ open, onClose, bloqueio, onRemover }) {
     >
       <ChoiceChips label="Tipo de bloqueio" options={tipos} value={tipo} onChange={trocarTipo} />
 
-      <ListGroup inset className="leading-[normal]">
+      <ListGroup inset className="bloquear-horario-lista">
         {quando.map((q) => {
           const estaAberta = aberta === q.id;
           return (
-            <div key={q.id} className="flex flex-col">
+            <div key={q.id} className="bloquear-horario-bloco">
               <button
                 type="button"
                 aria-expanded={estaAberta}
                 onClick={() => setAberta(estaAberta ? null : q.id)}
-                className="flex pressable items-center gap-2.5 py-[13px] pr-3.5 pl-4 text-left active:scale-100 active:bg-paper"
+                className="bloquear-horario-botao"
               >
-                <img src={q.icone} alt="" width={18} height={18} className="shrink-0" />
-                <span className="min-w-0 flex-1 text-sm text-ink-2">{q.label}</span>
-                <span className="text-sm font-semibold tracking-[-0.14px] text-ink">{q.valor}</span>
+                <img
+                  src={q.icone}
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="bloquear-horario-imagem"
+                />
+                <span className="bloquear-horario-rotulo">{q.label}</span>
+                <span className="bloquear-horario-rotulo-2">{q.valor}</span>
                 <img
                   src={setaIcon}
                   alt=""
                   width={16}
                   height={16}
-                  className={cn("shrink-0 transition-transform", estaAberta && "rotate-90")}
+                  className={cn(
+                    "bloquear-horario-imagem-2",
+                    estaAberta && "bloquear-horario-imagem-esta-aberta",
+                  )}
                 />
               </button>
               {estaAberta && (
@@ -127,7 +136,7 @@ export function BloquearHorarioSheet({ open, onClose, bloqueio, onRemover }) {
                     q.onChange(v);
                     setAberta(null);
                   }}
-                  className="px-4 pt-1 pb-3.5"
+                  className="bloquear-horario-opcoes"
                 />
               )}
             </div>
@@ -142,12 +151,12 @@ export function BloquearHorarioSheet({ open, onClose, bloqueio, onRemover }) {
         onChange={(e) => setMotivo(e.target.value)}
       />
 
-      <div className="flex flex-col gap-1.5">
-        <Button className="w-full" onClick={onClose}>
+      <div className="bloquear-horario-bloco-2">
+        <Button className="bloquear-horario-botao-2" onClick={onClose}>
           {bloqueio ? "Salvar alterações" : "Bloquear horário"}
         </Button>
         {bloqueio && (
-          <Button variant="texto" className="w-full text-danger" onClick={onRemover}>
+          <Button variant="texto" className="bloquear-horario-botao-3" onClick={onRemover}>
             Remover bloqueio
           </Button>
         )}

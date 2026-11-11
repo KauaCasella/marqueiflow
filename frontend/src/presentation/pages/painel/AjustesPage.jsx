@@ -45,22 +45,16 @@ export default function AjustesPage() {
   ];
 
   return (
-    <PainelLayout aba="ajustes" className="gap-4 pt-4">
-      <h1 className="text-[32px] leading-[1.1] font-semibold tracking-[-0.96px] text-ink">
-        Ajustes
-      </h1>
+    <PainelLayout aba="ajustes" className="ajustes-painel-layout">
+      <h1 className="ajustes-titulo">Ajustes</h1>
 
-      <section className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 leading-[normal]">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-[17px] font-semibold tracking-[-0.34px] text-surface">
-          RB
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <p className="truncate text-[17px] font-semibold tracking-[-0.17px] text-ink">
-            Rafa Barber
-          </p>
-          <p className="truncate text-[13px]">
-            <span className="text-ink-2">marqueiflow.com.br/</span>
-            <span className="font-semibold text-ink">{SLUG}</span>
+      <section className="ajustes-secao">
+        <span className="ajustes-rotulo">RB</span>
+        <div className="ajustes-bloco">
+          <p className="ajustes-texto">Rafa Barber</p>
+          <p className="ajustes-texto-2">
+            <span className="ajustes-rotulo-2">marqueiflow.com.br/</span>
+            <span className="ajustes-rotulo-3">{SLUG}</span>
           </p>
         </div>
         <IconButton
@@ -68,7 +62,7 @@ export default function AjustesPage() {
           iconSize={15}
           label="Copiar link"
           onClick={copiarLink}
-          className="border-0 bg-paper"
+          className="ajustes-botao-icone"
         />
       </section>
 

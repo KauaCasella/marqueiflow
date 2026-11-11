@@ -1,13 +1,22 @@
 @import "@fontsource-variable/geist";
 @import "tailwindcss";
 
-/* Estilos por área: um arquivo para cada parte do app. Os componentes base vêm primeiro. */
+/*
+ * Estilos por área: um arquivo para cada parte do app.
+ * A ordem importa: quem vem depois ganha de quem vem antes quando os dois mexem na mesma coisa.
+ * Componentes base primeiro; depois as áreas; a landing por último (ela ajusta peças das outras).
+ */
 @import "./componentes.css";
+@import "./legal.css";
+@import "./cliente.css";
+@import "./painel.css";
+@import "./acesso.css";
+@import "./geral.css";
 @import "./landing.css";
 
 /*
  * Tokens do MarqueiFlow — tirados do Figma (Identidade Visual · Paleta / Tipografia).
- * Nas telas, use só as classes geradas (bg-paper, text-ink-2, bg-accent...), nunca hex solto.
+ * Nos CSS de cada área, use sempre as variáveis (var(--color-ink), var(--color-paper)...), nunca hex solto.
  * Laranja (accent) só no "aqui"; texto laranja = accent-strong.
  */
 @theme {
