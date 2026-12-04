@@ -1077,4 +1077,158 @@
     border-radius: 9999px;
     background-color: var(--color-success);
   }
+
+  /* ---------- Caixa de marcar ---------- */
+  .marcar {
+    position: relative;
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  /* O checkbox de verdade fica por cima, invisível, e ganha 12 px de área de toque em volta. */
+  .marcar-entrada {
+    position: absolute;
+    inset: -12px;
+    z-index: 1;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .marcar-caixa {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1.5px solid var(--color-ink-3);
+    background-color: var(--color-surface);
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+
+  .marcar-caixa img {
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  .marcar-entrada:checked + .marcar-caixa {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+  }
+
+  .marcar-entrada:checked + .marcar-caixa img {
+    opacity: 1;
+    transform: none;
+  }
+
+  .marcar-entrada:focus-visible + .marcar-caixa {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Cartão de escolha única ---------- */
+  .cartao-opcao {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: 14px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    padding: 14px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 120ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+
+  .cartao-opcao:active {
+    transform: scale(0.98);
+  }
+
+  /* Escolhido: borda de 1,5 px preta (a sombra soma o meio pixel sem mexer no tamanho). */
+  .cartao-opcao:has(:checked) {
+    border-color: var(--color-ink);
+    box-shadow: inset 0 0 0 0.5px var(--color-ink);
+  }
+
+  .cartao-opcao:has(:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .cartao-opcao-entrada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cartao-opcao-texto {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cartao-opcao-titulo {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+    color: var(--color-ink);
+  }
+
+  .cartao-opcao-descricao {
+    font-size: 13px;
+    color: var(--color-ink-2);
+  }
+
+  .cartao-opcao-marca {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1.5px solid var(--color-line);
+    background-color: var(--color-surface);
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+
+  .cartao-opcao-marca img {
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+
+  .cartao-opcao:has(:checked) .cartao-opcao-marca {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+  }
+
+  .cartao-opcao:has(:checked) .cartao-opcao-marca img {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cartao-opcao,
+    .marcar-caixa,
+    .marcar-caixa img {
+      transition: none;
+    }
+  }
 }

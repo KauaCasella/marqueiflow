@@ -235,27 +235,569 @@
   width: 100%;
 }
 
-/* ---------- components/cadastro/HorariosStep.jsx ---------- */
-.horarios-step-cadastro-layout {
-  gap: 16px;
+/* Etiqueta laranja acima do título (ex.: "Extra opcional · 7 dias grátis"). */
+.cadastro-layout-selo {
+  align-self: flex-start;
+  border-radius: 6px;
+  background-color: var(--color-accent-soft);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.44px;
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
 }
 
-/* ---------- components/cadastro/ServicosStep.jsx ---------- */
-.servicos-step-cadastro-layout {
-  gap: 20px;
-  padding-top: 20px;
+.cadastro-layout-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.servicos-step-texto {
+.cadastro-layout-botao-2 {
+  height: 44px;
+  width: 100%;
+  font-size: 15px;
+}
+
+.cadastro-layout-botao-perigo {
+  color: var(--color-danger);
+}
+
+/* Observação pequena no fim do conteúdo. */
+.cadastro-nota {
   font-size: 13px;
   --tw-leading: 1.45;
   line-height: 1.45;
   color: var(--color-ink-2);
 }
 
-/* ---------- components/cadastro/SeuNegocioStep.jsx ---------- */
-.seu-negocio-step-campo-entrada {
+/* Link de texto laranja ao lado de um subtítulo ("Trocar área", "Marcar todos"). */
+.cadastro-link-laranja {
+  cursor: pointer;
+  font-size: 14px;
   font-weight: 600;
+  color: var(--color-accent-strong);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cadastro-link-laranja:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Botão redondo com lápis no fim da linha (editar). */
+.cadastro-botao-lapis {
+  position: relative;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-paper);
+  transition: transform 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cadastro-botao-lapis::before {
+  position: absolute;
+  inset: -8px;
+  content: "";
+}
+
+.cadastro-botao-lapis:active {
+  transform: scale(0.94);
+}
+
+.cadastro-botao-lapis:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Pílulas com check na escolhida (duração, "Onde você atende?"). */
+.opcao-com-check {
+  gap: 6px;
+  border-radius: 9999px;
+  padding-inline: 16px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ---------- components/cadastro/AreaStep.jsx ---------- */
+.area-step-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ---------- components/cadastro/SeuNegocioStep.jsx ---------- */
+.seu-negocio-step-locais {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.seu-negocio-step-subtitulo {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ---------- components/cadastro/ServicosStep.jsx ---------- */
+.servicos-step-sugestoes,
+.servico-cadastro-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.servicos-step-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.servicos-step-subtitulo,
+.servico-cadastro-subtitulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.servicos-step-linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.servicos-step-rotulo {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+  align-items: center;
+  gap: 12px;
+}
+
+.servicos-step-texto-linha {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.servicos-step-nome,
+.servicos-step-preco {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+  transition: color 150ms ease-out;
+}
+
+.servicos-step-detalhe {
+  font-size: 12px;
+  color: var(--color-ink-2);
+}
+
+.servicos-step-preco {
+  white-space: nowrap;
+}
+
+/* Desmarcado: nome e preço apagados, como no Figma. */
+.servicos-step-linha-desmarcada .servicos-step-nome {
+  color: var(--color-ink-2);
+}
+
+.servicos-step-linha-desmarcada .servicos-step-preco {
+  color: var(--color-ink-3);
+}
+
+/* ---------- components/cadastro/ServicoCadastroForm.jsx ---------- */
+.servico-cadastro-sinal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  padding: 14px 16px;
+}
+
+.servico-cadastro-sinal-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.servico-cadastro-sinal-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.servico-cadastro-sinal-descricao {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+/* ---------- components/cadastro/EquipeStep.jsx ---------- */
+.equipe-step-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.equipe-step-cartao {
+  align-items: center;
+  gap: 12px;
+  border-radius: 16px;
+  padding: 16px 14px;
+}
+
+.equipe-step-icone {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-paper);
+}
+
+.equipe-step-icone-destaque {
+  background-color: var(--color-accent-soft);
+}
+
+/* ---------- components/cadastro/ProfissionaisStep.jsx ---------- */
+.profissionais-step-linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.profissionais-step-linha:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.profissionais-step-divisoria {
+  padding-left: 68px;
+}
+
+.profissionais-step-avatar {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.profissionais-step-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profissionais-step-nome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.profissionais-step-voce {
+  border-radius: 6px;
+  background-color: var(--color-paper);
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+.profissionais-step-servicos {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+/* ---------- components/cadastro/ProfissionalCadastroForm.jsx ---------- */
+.profissional-cadastro-linha {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.profissional-cadastro-nome {
+  min-width: 0;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.profissional-cadastro-duracao {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+/* ---------- components/cadastro/HorariosStep.jsx ---------- */
+.horarios-step-cadastro-layout {
+  gap: 16px;
+}
+
+/* Com a faixa de botão (mais larga), "Pausa para almoço" quebra em duas linhas, como no Figma. */
+.horarios-step-cadastro-layout .horarios-semana-texto-3 {
+  white-space: normal;
+}
+
+/* ---------- components/cadastro/WhatsAppStep.jsx ---------- */
+.whatsapp-step-numero,
+.whatsapp-step-qr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  padding: 16px;
+}
+
+.whatsapp-step-icone {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-paper);
+}
+
+.whatsapp-step-icone-conectado {
+  background-color: var(--color-success-soft);
+}
+
+.whatsapp-step-numero-texto {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.whatsapp-step-rotulo {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.whatsapp-step-telefone {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.17px;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.whatsapp-step-estado {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.whatsapp-step-ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+.whatsapp-step-estado-conectado {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.whatsapp-step-qr img {
+  flex-shrink: 0;
+}
+
+.whatsapp-step-passos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.whatsapp-step-passo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  --tw-leading: 1.4;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.whatsapp-step-passo-numero {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-surface);
+}
+
+.whatsapp-step-mensagem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.whatsapp-step-check {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-success-soft);
+}
+
+.whatsapp-step-mensagem-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.whatsapp-step-mensagem-quando {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+/* ---------- components/horarios/EditarDiaSheet.jsx ---------- */
+.editar-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editar-dia-periodo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editar-dia-periodo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editar-dia-periodo-nome {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.editar-dia-remover {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.editar-dia-remover:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.editar-dia-horas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.editar-dia-campo .campo-caixa {
+  position: relative;
+}
+
+.editar-dia-hora {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* O seletor de hora do navegador cobre a caixa toda, invisível: o relógio desenhado fica à vista. */
+.editar-dia-hora::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.editar-dia-adicionar {
+  height: 48px;
+}
+
+.editar-dia-semana {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  background-color: var(--color-paper);
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.editar-dia-salvar {
+  width: 100%;
 }
 
 /* ---------- pages/auth/CadastroProntoPage.jsx ---------- */
@@ -495,8 +1037,7 @@
 
 /* ---------- Entrada e cadastro no computador ---------- */
 /* Celular: a caixa da tela não conta no layout e o painel da marca não aparece. */
-.auth-layout-tela,
-.cadastro-novo-servico {
+.auth-layout-tela {
   display: contents;
 }
 
@@ -763,14 +1304,12 @@
 
   /* Passos do cadastro: coluna de 640 px no meio, com o botão logo depois do conteúdo. */
   .cadastro-layout,
-  .cadastro-pronto,
-  .cadastro-novo-servico .servico-form-2 {
+  .cadastro-pronto {
     max-width: 640px;
     padding: 48px 0 64px;
   }
 
-  .cadastro-layout-cabecalho,
-  .cadastro-novo-servico .servico-form-cabecalho {
+  .cadastro-layout-cabecalho {
     padding-inline: 0;
   }
 
@@ -780,19 +1319,28 @@
   }
 
   .cadastro-layout-conteudo,
-  .cadastro-layout-conteudo.horarios-step-cadastro-layout,
-  .cadastro-novo-servico .servico-form-conteudo {
+  .cadastro-layout-conteudo.horarios-step-cadastro-layout {
     flex: none;
     gap: 20px;
     padding: 20px 0 0;
   }
 
-  .cadastro-layout-rodape,
-  .cadastro-novo-servico .servico-form-rodape {
+  .cadastro-layout-rodape {
     position: static;
     border-top-width: 0;
     background-color: transparent;
     padding: 20px 0 0;
+  }
+
+  /* Sua área: 3 cartões por linha. */
+  .area-step-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* WhatsApp: QR menor, com os passos ao lado. */
+  .whatsapp-step-qr img {
+    width: 104px;
+    height: 104px;
   }
 
   /* Link pronto: selo de ponta a ponta e os botões logo depois do QR. */

@@ -1,24 +1,37 @@
-// ONB-01 — Cadastro 1/4: seu negócio (só a tela; sem regra por enquanto)
+// ONB — Cadastro 2/8: seu negócio (só a tela; sem regra por enquanto)
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { PhotoInput } from "@/presentation/components/ui/PhotoInput";
 import { TextField } from "@/presentation/components/ui/TextField";
-import checkIcon from "@/presentation/assets/icons/check.svg";
+import { cn } from "@/presentation/utils/cn";
+import checkIcon from "@/presentation/assets/icons/check-14.svg";
 import { CadastroLayout } from "./CadastroLayout";
+
+const LOCAIS = [
+  { id: "espaco", label: "No meu espaço" },
+  { id: "domicilio", label: "Vou até o cliente" },
+  { id: "online", label: "Online" },
+];
 
 export function SeuNegocioStep() {
   const navigate = useNavigate();
   const [foto, setFoto] = useState(null);
   const [nome, setNome] = useState("");
-  const [link, setLink] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [instagram, setInstagram] = useState("");
   const [endereco, setEndereco] = useState("");
+  const [locais, setLocais] = useState(["espaco"]);
+
+  const alternarLocal = (id) =>
+    setLocais((atual) => (atual.includes(id) ? atual.filter((l) => l !== id) : [...atual, id]));
 
   return (
     <CadastroLayout
-      passo={1}
-      title="Como seus clientes te encontram?"
-      onSubmit={() => navigate("/cadastro/2")}
+      passo={2}
+      title="Cadastre seu negócio"
+      description="É assim que seus clientes vão te encontrar e falar com você."
+      onSubmit={() => navigate("/cadastro/3")}
+      onBack={() => navigate("/cadastro/1")}
     >
       <PhotoInput
         title="Foto ou logo"
@@ -34,20 +47,6 @@ export function SeuNegocioStep() {
         onChange={(e) => setNome(e.target.value)}
       />
       <TextField
-        label="Seu link"
-        prefix="marqueiflow.com.br/"
-        placeholder="rafabarber"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        inputClassName="seu-negocio-step-campo-entrada"
-        value={link}
-        onChange={(e) => setLink(e.target.value)}
-        suffix={link ? <img src={checkIcon} alt="" width={18} height={18} /> : undefined}
-        hint={link ? "Disponível. Dá para mudar depois." : "Dá para mudar depois."}
-        hintTone={link ? "sucesso" : "neutro"}
-      />
-      <TextField
         label="WhatsApp do negócio"
         type="tel"
         autoComplete="tel-national"
@@ -57,12 +56,49 @@ export function SeuNegocioStep() {
         hint="Os clientes falam com você por aqui."
       />
       <TextField
+        label="Instagram (opcional)"
+        placeholder="@rafabarber"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        value={instagram}
+        onChange={(e) => setInstagram(e.target.value)}
+        hint="Vira um botão na sua página."
+      />
+      <TextField
         label="Endereço (opcional)"
         autoComplete="street-address"
         placeholder="R. Barão de Jaguara, 1200 · Centro"
         value={endereco}
         onChange={(e) => setEndereco(e.target.value)}
       />
+
+      <fieldset className="seu-negocio-step-locais">
+        <legend className="seu-negocio-step-subtitulo">Onde você atende?</legend>
+        <div className="opcoes">
+          {LOCAIS.map((l) => {
+            const marcado = locais.includes(l.id);
+            return (
+              <button
+                key={l.id}
+                type="button"
+                role="checkbox"
+                aria-checked={marcado}
+                onClick={() => alternarLocal(l.id)}
+                className={cn(
+                  "opcao",
+                  marcado ? "opcao-ativa" : "opcao-inativa",
+                  "opcao-com-check",
+                )}
+              >
+                {marcado && <img src={checkIcon} alt="" width={14} height={14} />}
+                {l.label}
+              </button>
+            );
+          })}
+        </div>
+        <p className="cadastro-nota">Pode marcar mais de um.</p>
+      </fieldset>
     </CadastroLayout>
   );
 }

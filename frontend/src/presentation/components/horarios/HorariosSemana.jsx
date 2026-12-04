@@ -1,10 +1,13 @@
 // ONB-03 / AJ-04 — Lista dos dias da semana + pausa para almoço (só a tela).
-// Usado no cadastro (passo 3) e, depois, em Ajustes › Horários.
+// Usado no cadastro (passo 6) e em Ajustes › Horários.
+// onEditar: quando existe, cada faixa vira um botão com lápis que chama onEditar(id do dia ou "pausa")
+// (Figma · Cadastro 6/8, que abre a folha de editar o dia). Sem ele, as horas se editam ali mesmo.
 import { useState } from "react";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { Switch } from "@/presentation/components/ui/Switch";
 import { TimeRangeField } from "@/presentation/components/ui/TimeRangeField";
 import { cn } from "@/presentation/utils/cn";
+import lapisIcon from "@/presentation/assets/icons/lapis-18.svg";
 
 // Valores de exemplo do Figma até existir back-end.
 const semanaExemplo = [
@@ -17,7 +20,22 @@ const semanaExemplo = [
   { id: "dom", nome: "Dom", aberto: false, inicio: "09:00", fim: "13:00" },
 ];
 
-export function HorariosSemana() {
+/** Faixa "09:00 – 19:00" com lápis, que abre a edição. */
+function FaixaBotao({ label, inicio, fim, onClick }) {
+  return (
+    <button
+      type="button"
+      aria-label={`Editar ${label}: ${inicio} às ${fim}`}
+      onClick={onClick}
+      className="faixa-botao"
+    >
+      {inicio} – {fim}
+      <img src={lapisIcon} alt="" width={14} height={14} />
+    </button>
+  );
+}
+
+export function HorariosSemana({ onEditar }) {
   const [dias, setDias] = useState(semanaExemplo);
   const [pausa, setPausa] = useState({ ativa: true, inicio: "12:00", fim: "13:00" });
 
@@ -43,7 +61,14 @@ export function HorariosSemana() {
             >
               {dia.nome}
             </p>
-            {dia.aberto ? (
+            {dia.aberto && onEditar ? (
+              <FaixaBotao
+                label={dia.nome}
+                inicio={dia.inicio}
+                fim={dia.fim}
+                onClick={() => onEditar(dia.id)}
+              />
+            ) : dia.aberto ? (
               <TimeRangeField
                 label={`Horário de ${dia.nome}`}
                 start={dia.inicio}
@@ -69,7 +94,15 @@ export function HorariosSemana() {
             <p className="horarios-semana-texto-3">Pausa para almoço</p>
             <p className="horarios-semana-texto-4">Todos os dias</p>
           </div>
-          {pausa.ativa && (
+          {pausa.ativa && onEditar && (
+            <FaixaBotao
+              label="pausa para almoço"
+              inicio={pausa.inicio}
+              fim={pausa.fim}
+              onClick={() => onEditar("pausa")}
+            />
+          )}
+          {pausa.ativa && !onEditar && (
             <TimeRangeField
               label="Pausa para almoço"
               start={pausa.inicio}

@@ -1383,6 +1383,36 @@
   color: var(--color-ink-2);
 }
 
+/* Faixa com lápis que abre a edição do dia (cadastro 6/8). */
+.faixa-botao {
+  display: flex;
+  height: 34px;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  padding-inline: 12px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: transform 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faixa-botao:active {
+  transform: scale(0.97);
+}
+
+.faixa-botao:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 /* ---------- components/pagamento/PixCampos.jsx ---------- */
 .pix-campos {
   display: flex;
