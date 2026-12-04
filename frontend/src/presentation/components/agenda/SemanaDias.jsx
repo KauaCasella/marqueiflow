@@ -11,26 +11,31 @@ import setaIcon from "@/presentation/assets/icons/seta-direita-16-clara.svg";
  */
 export function SemanaDias({ dias }) {
   return (
-    <ListGroup dividerClassName="pl-[72px]" className="leading-[normal]">
+    <ListGroup dividerClassName="semana-dias-lista-divisoria" className="semana-dias-lista">
       {dias.map((d) => (
         <Link
           key={d.id}
           to={d.hoje ? "/painel" : `/painel/semana/${d.dia}`}
-          className="flex pressable items-center gap-3.5 py-3 pr-3 pl-3.5 active:scale-100 active:bg-paper"
+          className="semana-dias-link"
         >
           <span
             className={cn(
-              "flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-xl",
-              d.hoje ? "bg-ink" : "bg-paper",
+              "semana-dias-rotulo",
+              d.hoje ? "semana-dias-rotulo-hoje" : "semana-dias-rotulo-sem-hoje",
             )}
           >
-            <span className={cn("text-[11px] font-medium", d.hoje ? "text-ink-3" : "text-ink-2")}>
+            <span
+              className={cn(
+                "semana-dias-rotulo-2",
+                d.hoje ? "semana-dias-rotulo-hoje-2" : "semana-dias-rotulo-sem-hoje-2",
+              )}
+            >
               {d.semana}
             </span>
             <span
               className={cn(
-                "text-[17px] font-semibold tracking-[-0.34px] tabular-nums",
-                d.hoje ? "text-surface" : "text-ink",
+                "semana-dias-rotulo-3",
+                d.hoje ? "semana-dias-rotulo-hoje-3" : "semana-dias-rotulo-sem-hoje-3",
               )}
             >
               {d.dia}
@@ -38,25 +43,26 @@ export function SemanaDias({ dias }) {
           </span>
 
           {d.fechado ? (
-            <span className="min-w-0 flex-1 text-sm text-ink-2">Fechado</span>
+            <span className="semana-dias-rotulo-4">Fechado</span>
           ) : (
-            <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-              <span className="text-sm font-semibold tracking-[-0.14px] text-ink">
+            <span className="semana-dias-rotulo-5">
+              <span className="semana-dias-rotulo-6">
                 {d.ocupados} de {d.total} horários
               </span>
-              <span className="h-1.5 overflow-hidden rounded-[3px] bg-line">
+              <span className="semana-dias-rotulo-7">
                 <span
-                  className={cn("block h-full rounded-[3px]", d.aviso ? "bg-accent" : "bg-ink")}
+                  className={cn(
+                    "semana-dias-rotulo-8",
+                    d.aviso ? "semana-dias-rotulo-aviso" : "semana-dias-rotulo-hoje",
+                  )}
                   style={{ width: `${(d.ocupados / d.total) * 100}%` }}
                 />
               </span>
             </span>
           )}
 
-          {d.aviso && (
-            <span className="shrink-0 text-xs font-semibold text-accent-strong">{d.aviso}</span>
-          )}
-          <img src={setaIcon} alt="" width={16} height={16} className="shrink-0" />
+          {d.aviso && <span className="semana-dias-rotulo-9">{d.aviso}</span>}
+          <img src={setaIcon} alt="" width={16} height={16} className="semana-dias-imagem" />
         </Link>
       ))}
     </ListGroup>

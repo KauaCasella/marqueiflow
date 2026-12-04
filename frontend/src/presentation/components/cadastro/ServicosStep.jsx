@@ -24,7 +24,7 @@ export function ServicosStep() {
       submitLabel="Continuar para horários"
       onSubmit={() => navigate("/cadastro/3")}
       onBack={() => navigate("/cadastro/1")}
-      contentClassName="gap-5 pt-5"
+      contentClassName="servicos-step-cadastro-layout"
     >
       <ListGroup>
         {servicosExemplo.map((s) => (
@@ -34,7 +34,7 @@ export function ServicosStep() {
       <DashedButton icon={maisIcon} onClick={() => navigate("/cadastro/servicos/novo")}>
         Adicionar serviço
       </DashedButton>
-      <p className="text-[13px] leading-[1.45] text-ink-2">
+      <p className="servicos-step-texto">
         Combos, como corte + barba, entram como um serviço só. Assim a agenda calcula o tempo certo.
       </p>
     </CadastroLayout>

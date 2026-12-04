@@ -8,21 +8,13 @@ import maisIcon from "@/presentation/assets/icons/mais-16.svg";
  */
 export function AgendaDoDia({ itens, onAbrir, onMarcar }) {
   return (
-    <ListGroup className="leading-[normal]">
+    <ListGroup className="agenda-do-dia-lista">
       {itens.map((item) =>
         item.livre ? (
-          <div key={item.hora} className="flex items-center gap-3.5 py-3.5 pr-3.5 pl-4">
-            <p className="w-[46px] shrink-0 text-[15px] font-semibold tracking-[-0.15px] text-ink-2 tabular-nums">
-              {item.hora}
-            </p>
-            <p className="min-w-0 flex-1 text-[15px] tracking-[-0.15px] text-ink-2">
-              Horário livre
-            </p>
-            <button
-              type="button"
-              onClick={() => onMarcar?.(item)}
-              className="-my-3.5 flex h-11 shrink-0 pressable items-center gap-1 text-sm font-semibold text-accent-strong"
-            >
+          <div key={item.hora} className="agenda-do-dia-bloco">
+            <p className="agenda-do-dia-texto">{item.hora}</p>
+            <p className="agenda-do-dia-texto-2">Horário livre</p>
+            <button type="button" onClick={() => onMarcar?.(item)} className="agenda-do-dia-botao">
               <img src={maisIcon} alt="" width={16} height={16} />
               Marcar
             </button>
@@ -32,16 +24,12 @@ export function AgendaDoDia({ itens, onAbrir, onMarcar }) {
             key={item.hora}
             type="button"
             onClick={() => onAbrir?.(item)}
-            className="flex pressable items-center gap-3.5 py-3.5 pr-3.5 pl-4 text-left active:scale-100 active:bg-paper"
+            className="agenda-do-dia-botao-2"
           >
-            <p className="w-[46px] shrink-0 text-[15px] font-semibold tracking-[-0.15px] text-ink tabular-nums">
-              {item.hora}
-            </p>
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <p className="truncate text-[15px] font-semibold tracking-[-0.15px] text-ink">
-                {item.cliente}
-              </p>
-              <p className="truncate text-[13px] text-ink-2">{item.servico}</p>
+            <p className="agenda-do-dia-texto-3">{item.hora}</p>
+            <div className="agenda-do-dia-bloco-2">
+              <p className="agenda-do-dia-texto-4">{item.cliente}</p>
+              <p className="agenda-do-dia-texto-5">{item.servico}</p>
             </div>
             <StatusBadge status={item.status} />
           </button>

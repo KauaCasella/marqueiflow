@@ -12,7 +12,7 @@ export function DiasMaisCheios({ dias }) {
   const [escolhido, setEscolhido] = useState(() => dias.find((d) => d.destaque)?.id);
 
   return (
-    <div className="flex h-35 items-end gap-2.5 leading-[normal]">
+    <div className="dias-mais-cheios">
       {dias.map((d) => {
         const ativo = d.id === escolhido;
         return (
@@ -22,20 +22,21 @@ export function DiasMaisCheios({ dias }) {
             onClick={() => setEscolhido(d.id)}
             aria-pressed={ativo}
             aria-label={`${d.label}: ${d.valor} atendimentos`}
-            className="group flex h-full min-w-0 flex-1 cursor-pointer flex-col items-center justify-end gap-1.5 rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="dias-mais-cheios-botao group"
           >
-            {ativo && (
-              <span className="text-xs font-semibold text-ink tabular-nums">{d.valor}</span>
-            )}
+            {ativo && <span className="dias-mais-cheios-rotulo">{d.valor}</span>}
             <span
               className={cn(
-                "w-full rounded-t-md rounded-b-[2px] transition-colors",
-                ativo ? "bg-accent" : "bg-line group-hover:bg-ink-3 group-active:bg-ink-3",
+                "dias-mais-cheios-rotulo-2",
+                ativo ? "dias-mais-cheios-rotulo-ativo" : "dias-mais-cheios-rotulo-sem-ativo",
               )}
               style={{ height: d.altura }}
             />
             <span
-              className={cn("text-xs", ativo ? "font-semibold text-ink" : "font-medium text-ink-2")}
+              className={cn(
+                "dias-mais-cheios-rotulo-3",
+                ativo ? "dias-mais-cheios-rotulo-ativo-2" : "dias-mais-cheios-rotulo-sem-ativo-2",
+              )}
             >
               {d.label}
             </span>

@@ -14,7 +14,7 @@ export function HorariosStep() {
       onSubmit={() => navigate("/cadastro/4")}
       onBack={() => navigate("/cadastro/2")}
       backIcon="18"
-      contentClassName="gap-4"
+      contentClassName="horarios-step-cadastro-layout"
     >
       <HorariosSemana />
     </CadastroLayout>

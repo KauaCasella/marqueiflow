@@ -8,28 +8,26 @@ import { cn } from "@/presentation/utils/cn";
  */
 export function ResultadoAgendamento({ selo, titulo, texto, linhas, aviso, acoes }) {
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <main className="flex flex-1 flex-col gap-4.5 px-5 pt-10 pb-4 leading-[normal]">
-        <header className="flex flex-col items-center gap-2.5 pb-2 text-center">
-          <span
-            className={cn("flex size-16 items-center justify-center rounded-full", selo.className)}
-          >
+    <div className="resultado-agendamento">
+      <main className="resultado-agendamento-conteudo">
+        <header className="resultado-agendamento-cabecalho">
+          <span className={cn("resultado-agendamento-rotulo", selo.className)}>
             <img src={selo.icone} alt="" width={28} height={28} />
           </span>
-          <h1 className="text-[30px] leading-[1.1] font-semibold tracking-[-0.9px] text-ink">
-            {titulo}
-          </h1>
-          <p className="text-[15px] leading-[1.45] text-ink-2">{texto}</p>
+          <h1 className="resultado-agendamento-titulo">{titulo}</h1>
+          <p className="resultado-agendamento-texto">{texto}</p>
         </header>
 
-        <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface px-4.5 py-4 text-[15px]">
+        <section className="resultado-agendamento-secao">
           {linhas.map((l) => (
-            <p key={l.label} className="flex justify-between gap-3">
-              <span className="text-ink-2">{l.label}</span>
+            <p key={l.label} className="resultado-agendamento-texto-2">
+              <span className="resultado-agendamento-rotulo-2">{l.label}</span>
               <span
                 className={cn(
-                  "font-medium tracking-[-0.15px]",
-                  l.riscado ? "text-ink-2 line-through" : "text-ink",
+                  "resultado-agendamento-rotulo-3",
+                  l.riscado
+                    ? "resultado-agendamento-rotulo-riscado"
+                    : "resultado-agendamento-rotulo-sem-riscado",
                 )}
               >
                 {l.valor}
@@ -41,7 +39,7 @@ export function ResultadoAgendamento({ selo, titulo, texto, linhas, aviso, acoes
         {aviso}
       </main>
 
-      <footer className="flex flex-col gap-2.5 px-5 pt-3 pb-8.5">{acoes}</footer>
+      <footer className="resultado-agendamento-rodape">{acoes}</footer>
     </div>
   );
 }

@@ -23,13 +23,15 @@ export function TrocarServicoSheet({ open, onClose, servicos, atual, onTrocar })
       title="Trocar serviço"
       description="Seu horário continua seg, 17:00 — se o novo serviço couber."
     >
-      <ListGroup dividerClassName="pl-[50px]" className="leading-[normal]">
+      <ListGroup dividerClassName="trocar-servico-lista-divisoria" className="trocar-servico-lista">
         {servicos.map((s) => (
           <label
             key={s.id}
             className={cn(
-              "flex items-center gap-3 px-4 py-3.5",
-              s.naoCabe ? "opacity-45" : "cursor-pointer active:bg-paper",
+              "trocar-servico-rotulo-campo",
+              s.naoCabe
+                ? "trocar-servico-rotulo-campo-nao-cabe"
+                : "trocar-servico-rotulo-campo-sem-nao-cabe",
             )}
           >
             <input
@@ -39,38 +41,39 @@ export function TrocarServicoSheet({ open, onClose, servicos, atual, onTrocar })
               checked={escolhido === s.id}
               disabled={s.naoCabe}
               onChange={() => setEscolhido(s.id)}
-              className="peer sr-only"
+              className="trocar-servico-entrada peer"
             />
             <span
               aria-hidden="true"
               className={cn(
-                "flex size-[22px] shrink-0 items-center justify-center rounded-full border-[1.5px] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink",
-                escolhido === s.id ? "border-ink bg-ink" : "border-line bg-surface",
+                "trocar-servico-rotulo",
+                escolhido === s.id
+                  ? "trocar-servico-rotulo-escolhido"
+                  : "trocar-servico-rotulo-sem-escolhido",
               )}
             >
-              {escolhido === s.id && <span className="size-2 rounded-full bg-surface" />}
+              {escolhido === s.id && <span className="trocar-servico-rotulo-2" />}
             </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="truncate text-[15px] font-semibold tracking-[-0.15px] text-ink">
-                {s.nome}
-              </span>
-              <span className="truncate text-[13px] text-ink-2">
+            <span className="trocar-servico-rotulo-3">
+              <span className="trocar-servico-rotulo-4">{s.nome}</span>
+              <span className="trocar-servico-rotulo-5">
                 {s.detalhe}
                 {s.id === atual && " · atual"}
               </span>
             </span>
-            <span className="shrink-0 text-[15px] font-semibold tracking-[-0.15px] text-ink tabular-nums">
-              {s.preco}
-            </span>
+            <span className="trocar-servico-rotulo-6">{s.preco}</span>
           </label>
         ))}
       </ListGroup>
 
-      <p className="rounded-[14px] bg-paper px-3.5 py-3 text-[13px] leading-[1.45] text-ink-2">
+      <p className="trocar-servico-texto">
         Serviços que não cabem no seu horário aparecem apagados. Para eles, use Remarcar.
       </p>
 
-      <Button className="w-full" onClick={() => (mantem ? onClose() : onTrocar(servico))}>
+      <Button
+        className="trocar-servico-botao"
+        onClick={() => (mantem ? onClose() : onTrocar(servico))}
+      >
         {mantem ? `Manter ${servico.nome}` : `Trocar para ${servico.nome}`}
       </Button>
     </BottomSheet>

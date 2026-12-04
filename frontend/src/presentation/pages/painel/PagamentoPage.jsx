@@ -14,21 +14,21 @@ export default function PagamentoPage() {
   const voltar = () => navigate("/painel/ajustes");
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <header className="flex h-13 items-center gap-3 px-5">
+    <div className="pagamento">
+      <header className="pagamento-cabecalho">
         <IconButton icon={voltarIcon} iconSize={18} label="Voltar" onClick={voltar} />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">Pagamento</h1>
+        <h1 className="pagamento-titulo">Pagamento</h1>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4.5 px-5 py-4">
-        <p className="text-sm leading-[1.45] text-ink-2">
+      <main className="pagamento-conteudo">
+        <p className="pagamento-texto">
           O cliente paga direto para você. A gente não toca no dinheiro.
         </p>
         <PixCampos inicial={EXEMPLO} />
       </main>
 
-      <footer className="sticky bottom-0 bg-paper px-5 pt-3 pb-8.5">
-        <Button className="w-full" onClick={voltar}>
+      <footer className="pagamento-rodape">
+        <Button className="pagamento-botao" onClick={voltar}>
           Salvar alterações
         </Button>
       </footer>

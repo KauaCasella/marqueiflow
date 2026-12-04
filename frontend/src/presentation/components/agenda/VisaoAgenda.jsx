@@ -9,7 +9,7 @@ const VISOES = [
 /** Alternância Dia / Semana da agenda (controle segmentado). */
 export function VisaoAgenda({ ativa }) {
   return (
-    <nav aria-label="Visão da agenda" className="flex gap-1 rounded-xl bg-line p-1">
+    <nav aria-label="Visão da agenda" className="visao-agenda">
       {VISOES.map((visao) => {
         const isAtiva = visao.id === ativa;
         return (
@@ -18,9 +18,9 @@ export function VisaoAgenda({ ativa }) {
             to={visao.to}
             aria-current={isAtiva ? "page" : undefined}
             className={cn(
-              "relative flex h-9 flex-1 pressable items-center justify-center rounded-[9px] text-sm",
-              "before:absolute before:inset-x-0 before:-inset-y-1",
-              isAtiva ? "bg-surface font-semibold text-ink" : "font-medium text-ink-2",
+              "visao-agenda-link",
+              "visao-agenda-link-2",
+              isAtiva ? "visao-agenda-link-is-ativa" : "visao-agenda-link-sem-is-ativa",
             )}
           >
             {visao.label}

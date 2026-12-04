@@ -33,9 +33,9 @@ const intervalos = [
 
 function Secao({ titulo, descricao, children }) {
   return (
-    <section className="flex w-full flex-col gap-2">
-      <h2 className="text-sm font-semibold text-ink">{titulo}</h2>
-      {descricao && <p className="text-[13px] leading-[1.4] text-ink-2">{descricao}</p>}
+    <section className="servico-form">
+      <h2 className="servico-form-subtitulo">{titulo}</h2>
+      {descricao && <p className="servico-form-texto">{descricao}</p>}
       {children}
     </section>
   );
@@ -71,17 +71,13 @@ export function ServicoForm({
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3"
-    >
-      <header className="flex h-13 items-center gap-3 px-5">
+    <form onSubmit={handleSubmit} noValidate className="servico-form-2">
+      <header className="servico-form-cabecalho">
         <IconButton icon={voltarIcon} iconSize={18} label="Voltar" onClick={onBack} />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">{titulo}</h1>
+        <h1 className="servico-form-titulo">{titulo}</h1>
       </header>
 
-      <main className="flex flex-1 flex-col gap-6 px-5 pt-3 pb-6">
+      <main className="servico-form-conteudo">
         <TextField
           label="Nome do serviço"
           placeholder="Sobrancelha na navalha"
@@ -108,7 +104,7 @@ export function ServicoForm({
               placeholder="Ex.: 40"
               value={duracaoOutro}
               onChange={(e) => setDuracaoOutro(e.target.value)}
-              suffix={<span className="text-base text-ink-2">min</span>}
+              suffix={<span className="servico-form-rotulo">min</span>}
             />
           )}
         </Secao>
@@ -116,7 +112,7 @@ export function ServicoForm({
         <TextField
           label="Preço"
           prefix="R$"
-          prefixClassName="mr-1 text-ink"
+          prefixClassName="servico-form-campo-prefixo"
           inputMode="decimal"
           placeholder="25"
           value={preco}
@@ -137,8 +133,8 @@ export function ServicoForm({
             }
           />
           {cobrarSinal && (
-            <div className="flex flex-col gap-2.5 px-4 pt-3.5 pb-4">
-              <h2 className="text-sm font-semibold text-ink">Quanto do valor</h2>
+            <div className="servico-form-bloco">
+              <h2 className="servico-form-subtitulo">Quanto do valor</h2>
               <ChoiceChips
                 label="Quanto do valor"
                 options={sinais}
@@ -149,7 +145,7 @@ export function ServicoForm({
                 <TextField
                   aria-label="Valor do sinal"
                   prefix="R$"
-                  prefixClassName="mr-1 text-ink"
+                  prefixClassName="servico-form-campo-prefixo"
                   inputMode="decimal"
                   placeholder="10"
                   value={sinalFixo}
@@ -157,9 +153,9 @@ export function ServicoForm({
                 />
               )}
               {/* Texto de exemplo do Figma; o valor real vem quando houver regra. */}
-              <p className="rounded-xl bg-accent-soft px-3 py-2.5 text-[13px] leading-[1.4] text-ink-2">
-                O cliente paga <strong className="font-semibold text-ink">R$ 7,50</strong> ao
-                agendar e o resto no dia.
+              <p className="servico-form-texto-2">
+                O cliente paga <strong className="servico-form-destaque">R$ 7,50</strong> ao agendar
+                e o resto no dia.
               </p>
             </div>
           )}
@@ -195,11 +191,11 @@ export function ServicoForm({
           />
         </ListGroup>
 
-        <section className="flex flex-col gap-2.5">
-          <h2 className="text-sm font-semibold text-ink">Assim o cliente vê</h2>
+        <section className="servico-form-secao">
+          <h2 className="servico-form-subtitulo">Assim o cliente vê</h2>
           <ListGroup>
             <ListRow
-              rowClassName="py-4.5"
+              rowClassName="servico-form-linha-linha"
               title={nome || "Sobrancelha na navalha"}
               description="20 min · sinal de R$ 7,50"
               trailing={preco ? `R$ ${preco}` : "R$ 25"}
@@ -208,12 +204,12 @@ export function ServicoForm({
         </section>
       </main>
 
-      <footer className="sticky bottom-0 flex flex-col items-center gap-1 border-t border-line bg-surface px-5 pt-3 pb-8.5">
-        <Button type="submit" className="w-full">
+      <footer className="servico-form-rodape">
+        <Button type="submit" className="servico-form-botao">
           {submitLabel}
         </Button>
         {onExcluir && (
-          <Button variant="texto" className="text-danger" onClick={onExcluir}>
+          <Button variant="texto" className="servico-form-botao-2" onClick={onExcluir}>
             Excluir serviço
           </Button>
         )}

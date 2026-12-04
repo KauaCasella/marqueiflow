@@ -40,8 +40,7 @@ const SERVICOS = [
   },
 ];
 
-const linha =
-  "flex pressable items-center gap-3 px-3.5 py-[13px] text-left active:scale-100 active:bg-paper";
+const linha = "seu-agendamento-linha";
 
 export default function SeuAgendamentoPage() {
   const { token } = useParams();
@@ -84,75 +83,67 @@ export default function SeuAgendamentoPage() {
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <header className="flex h-13 items-center gap-3 px-5">
+    <div className="seu-agendamento">
+      <header className="seu-agendamento-cabecalho">
         <IconButton
           icon={voltarIcon}
           iconSize={18}
           label="Voltar"
           onClick={() => navigate("/meus-horarios")}
         />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">
-          Seu agendamento
-        </h1>
+        <h1 className="seu-agendamento-titulo">Seu agendamento</h1>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4.5 px-5 pt-3 pb-4 leading-[normal]">
-        <section className="flex flex-col items-start gap-1.5">
+      <main className="seu-agendamento-conteudo">
+        <section className="seu-agendamento-secao">
           <StatusBadge status="confirmado" />
-          <p className="text-[15px] font-medium text-ink-2">Segunda, 9 de novembro</p>
-          <p className="text-4xl leading-[1.05] font-semibold tracking-[-1.08px] text-ink tabular-nums">
-            17:00 – {servico.fim}
-          </p>
-          <p className="text-sm text-ink-2">
+          <p className="seu-agendamento-texto">Segunda, 9 de novembro</p>
+          <p className="seu-agendamento-texto-2">17:00 – {servico.fim}</p>
+          <p className="seu-agendamento-texto-3">
             {servico.nome} · {servico.preco} · sinal de {servico.sinal} pago
           </p>
         </section>
 
-        <section className="flex items-center gap-3 rounded-2xl border border-line bg-surface py-3 pr-3 pl-3.5">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink text-[15px] font-semibold tracking-[-0.3px] text-surface">
-            RB
-          </span>
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <p className="truncate text-[15px] font-semibold tracking-[-0.15px] text-ink">
-              Rafa Barber
-            </p>
-            <p className="truncate text-[13px] text-ink-2">R. Barão de Jaguara, 1200</p>
+        <section className="seu-agendamento-secao-2">
+          <span className="seu-agendamento-rotulo">RB</span>
+          <div className="seu-agendamento-bloco">
+            <p className="seu-agendamento-texto-4">Rafa Barber</p>
+            <p className="seu-agendamento-texto-5">R. Barão de Jaguara, 1200</p>
           </div>
           {/* TODO(CLI-02): WhatsApp e mapa do profissional. */}
           <IconButton
             icon={whatsappIcon}
             iconSize={18}
             label="Falar no WhatsApp"
-            className="border-0 bg-paper"
+            className="seu-agendamento-botao-icone"
           />
           <IconButton
             icon={mapaIcon}
             iconSize={18}
             label="Abrir no mapa"
-            className="border-0 bg-paper"
+            className="seu-agendamento-botao-icone"
           />
         </section>
 
-        <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">
-          Precisa mudar algo?
-        </h2>
-        <ListGroup dividerClassName="pl-[62px]">
+        <h2 className="seu-agendamento-subtitulo">Precisa mudar algo?</h2>
+        <ListGroup dividerClassName="seu-agendamento-lista-divisoria">
           {ALTERACOES.map((a) => {
             const conteudo = (
               <>
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-paper">
+                <span className="seu-agendamento-rotulo-2">
                   <img src={a.icone} alt="" width={18} height={18} />
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col gap-px">
-                  <span className="truncate text-[15px] font-semibold tracking-[-0.15px] text-ink">
-                    {a.titulo}
-                  </span>
-                  {a.detalhe && (
-                    <span className="truncate text-[13px] text-ink-2">{a.detalhe}</span>
-                  )}
+                <span className="seu-agendamento-rotulo-3">
+                  <span className="seu-agendamento-texto-4">{a.titulo}</span>
+                  {a.detalhe && <span className="seu-agendamento-texto-5">{a.detalhe}</span>}
                 </span>
-                <img src={setaIcon} alt="" width={16} height={16} className="shrink-0" />
+                <img
+                  src={setaIcon}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="seu-agendamento-imagem"
+                />
               </>
             );
             return a.to ? (
@@ -167,15 +158,15 @@ export default function SeuAgendamentoPage() {
           })}
         </ListGroup>
 
-        <p className="text-[13px] leading-[1.4] text-ink-2">
+        <p className="seu-agendamento-texto-6">
           Você pode alterar ou cancelar até seg, 15:00 (2h antes).
         </p>
       </main>
 
-      <footer className="flex flex-col px-5 pt-3 pb-8.5">
+      <footer className="seu-agendamento-rodape">
         <Button
           variant="texto"
-          className="w-full text-danger"
+          className="seu-agendamento-botao"
           onClick={() => (prazoEncerrado ? setAvisoPrazo(true) : setCancelando(true))}
         >
           Cancelar agendamento

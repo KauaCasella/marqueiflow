@@ -10,7 +10,7 @@ export default function RemarcadoPage() {
 
   return (
     <ResultadoAgendamento
-      selo={{ icone: trocarIcon, className: "bg-success-soft" }}
+      selo={{ icone: trocarIcon, className: "remarcado-estilo" }}
       titulo="Horário remarcado."
       texto="O Rafa já foi avisado. O sinal pago continua valendo."
       linhas={[
@@ -20,11 +20,11 @@ export default function RemarcadoPage() {
       ]}
       acoes={
         <>
-          <Button className="w-full" onClick={() => navigate(`/a/${token}`)}>
+          <Button className="remarcado-botao" onClick={() => navigate(`/a/${token}`)}>
             Ver meu agendamento
           </Button>
           {/* TODO(CLI-03): gerar o evento para a agenda do celular. */}
-          <Button variant="texto" className="w-full">
+          <Button variant="texto" className="remarcado-botao">
             Pôr na agenda do celular
           </Button>
         </>

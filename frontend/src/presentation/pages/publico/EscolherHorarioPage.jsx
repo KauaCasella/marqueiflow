@@ -58,47 +58,45 @@ export default function EscolherHorarioPage() {
   const diaEscolhido = DIAS.find((d) => d.id === dia);
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <header className="flex h-13 items-center gap-3 px-5">
+    <div className="escolher-horario">
+      <header className="escolher-horario-cabecalho">
         <IconButton
           icon={voltarIcon}
           iconSize={18}
           label="Voltar"
           onClick={() => navigate(`/${slug}`)}
-          className="rounded-2xl"
+          className="escolher-horario-botao-icone"
         />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">
-          Escolha o horário
-        </h1>
+        <h1 className="escolher-horario-titulo">Escolha o horário</h1>
       </header>
-      <StepProgress current={1} total={3} className="px-5 py-1" />
+      <StepProgress current={1} total={3} className="escolher-horario-passos" />
 
-      <main className="flex flex-1 flex-col gap-4 overflow-x-hidden px-5 pt-3 pb-4 leading-[normal]">
+      <main className="escolher-horario-conteudo">
         <ListGroup>
           <ListRow
-            rowClassName="py-4.5"
+            rowClassName="escolher-horario-linha-linha"
             title="Corte + barba"
             description="50 min · Rafa Barber"
             trailing="R$ 60"
           />
         </ListGroup>
 
-        <div className="flex items-center justify-between">
-          <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">Novembro</h2>
-          <p className="text-[13px] font-medium text-ink-2">Próximos 14 dias</p>
+        <div className="escolher-horario-bloco">
+          <h2 className="escolher-horario-subtitulo">Novembro</h2>
+          <p className="escolher-horario-texto">Próximos 14 dias</p>
         </div>
 
         <SeletorDias dias={DIAS} value={dia} onChange={setDia} />
 
         {lotado ? (
-          <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface px-4.5 pt-5 pb-4.5">
-            <h2 className="text-xl font-semibold tracking-[-0.4px] text-ink">Hoje está lotado.</h2>
-            <p className="text-sm leading-[1.45] text-ink-2">
+          <section className="escolher-horario-secao">
+            <h2 className="escolher-horario-subtitulo-2">Hoje está lotado.</h2>
+            <p className="escolher-horario-texto-2">
               O próximo horário livre para Corte + barba é amanhã, ter 10/11, às 09:00.
             </p>
             <Button
               variant="secundario"
-              className="w-full"
+              className="escolher-horario-botao"
               onClick={() => {
                 setDia("10");
                 setHora(null);
@@ -110,16 +108,14 @@ export default function EscolherHorarioPage() {
         ) : (
           <>
             {PERIODOS.map((p) => (
-              <section key={p.id} className="flex flex-col gap-4">
-                <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">
-                  {p.titulo}
-                </h2>
-                <div className="grid grid-cols-4 gap-2">
+              <section key={p.id} className="escolher-horario-secao-2">
+                <h2 className="escolher-horario-subtitulo">{p.titulo}</h2>
+                <div className="escolher-horario-bloco-2">
                   {p.horarios.map((h) => (
                     <TimeSlot
                       key={h.hora}
                       time={h.hora}
-                      className="w-full"
+                      className="escolher-horario-botao"
                       state={h.ocupado ? "indisponivel" : h.hora === hora ? "selecionado" : "livre"}
                       onSelect={() => setHora(h.hora)}
                     />
@@ -128,16 +124,16 @@ export default function EscolherHorarioPage() {
               </section>
             ))}
 
-            <p className="text-[13px] leading-[1.4] text-ink-2">
+            <p className="escolher-horario-texto-3">
               Só aparecem horários livres para os 50 min deste serviço.
             </p>
           </>
         )}
       </main>
 
-      <footer className="sticky bottom-0 bg-paper px-5 pt-3 pb-8.5">
+      <footer className="escolher-horario-rodape">
         <Button
-          className="w-full disabled:opacity-35"
+          className="escolher-horario-botao-2"
           disabled={semHora}
           onClick={() => navigate(`/${slug}/agendar/dados`)}
         >

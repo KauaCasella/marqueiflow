@@ -25,7 +25,7 @@ export function MeusDadosSheet({ open, onClose, dados, onSalvar }) {
       title="Meus dados"
       description="O Rafa usa esses dados para falar com você sobre este horário."
     >
-      <form onSubmit={salvar} noValidate className="flex flex-col gap-4.5">
+      <form onSubmit={salvar} noValidate className="meus-dados-formulario">
         <TextField
           label="Seu nome"
           autoComplete="name"
@@ -40,16 +40,12 @@ export function MeusDadosSheet({ open, onClose, dados, onSalvar }) {
           value={whatsapp}
           onChange={(e) => setWhatsapp(e.target.value)}
         />
-        <div className="flex flex-col items-center gap-1">
-          <Button type="submit" className="w-full">
+        <div className="meus-dados-bloco">
+          <Button type="submit" className="meus-dados-botao">
             Salvar alterações
           </Button>
           {/* TODO(CLI-02): apagar os dados guardados no aparelho quando eles existirem. */}
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex h-11 pressable items-center text-sm font-medium text-ink-2 underline"
-          >
+          <button type="button" onClick={onClose} className="meus-dados-botao-2">
             Apagar meus dados deste celular
           </button>
         </div>

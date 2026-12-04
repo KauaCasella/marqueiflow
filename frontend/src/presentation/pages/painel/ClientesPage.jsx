@@ -52,15 +52,13 @@ export default function ClientesPage() {
   const encontrados = buscar(CLIENTES.filter(FILTRAR[filtro]), busca);
 
   return (
-    <PainelLayout aba="clientes" className="gap-4 pt-5">
-      <header className="flex items-end justify-between">
-        <h1 className="text-[32px] leading-[1.1] font-semibold tracking-[-0.96px] text-ink">
-          Clientes
-        </h1>
-        <p className="text-sm font-medium text-ink-2">128 no total</p>
+    <PainelLayout aba="clientes" className="clientes-painel-layout">
+      <header className="clientes-cabecalho">
+        <h1 className="clientes-titulo">Clientes</h1>
+        <p className="clientes-texto">128 no total</p>
       </header>
 
-      <label className="flex h-12 items-center gap-2.5 rounded-[14px] border border-line bg-surface px-3.5 focus-within:border-ink">
+      <label className="clientes-rotulo-campo">
         <img src={buscaIcon} alt="" width={18} height={18} />
         {/* O X azul do navegador fica escondido; o de limpar é o botão cinza logo depois. */}
         <input
@@ -70,7 +68,7 @@ export default function ClientesPage() {
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar por nome ou WhatsApp"
           aria-label="Buscar cliente"
-          className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-2 [&::-webkit-search-cancel-button]:hidden"
+          className="clientes-entrada"
         />
         {busca && (
           <button
@@ -80,7 +78,7 @@ export default function ClientesPage() {
               setBusca("");
               campoBusca.current?.focus();
             }}
-            className="relative -mr-1.5 flex size-7 shrink-0 pressable items-center justify-center rounded-full before:absolute before:-inset-2"
+            className="clientes-botao"
           >
             <img src={limparIcon} alt="" width={16} height={16} />
           </button>
@@ -94,20 +92,12 @@ export default function ClientesPage() {
         onChange={setFiltro}
       />
 
-      <section className="flex items-center gap-3 rounded-2xl bg-accent-soft px-4 py-3.5">
-        <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
-          <p className="text-sm leading-[1.35] font-semibold text-ink">
-            4 clientes não voltam há mais de 30 dias
-          </p>
-          <p className="text-[13px] leading-[normal] text-ink-2">
-            Uma mensagem costuma trazer metade de volta.
-          </p>
+      <section className="clientes-secao">
+        <div className="clientes-bloco">
+          <p className="clientes-texto-2">4 clientes não voltam há mais de 30 dias</p>
+          <p className="clientes-texto-3">Uma mensagem costuma trazer metade de volta.</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setChamando(true)}
-          className="relative flex h-10 shrink-0 pressable items-center rounded-xl bg-ink px-3.5 text-sm font-semibold tracking-[-0.14px] text-surface before:absolute before:inset-x-0 before:-inset-y-0.5"
-        >
+        <button type="button" onClick={() => setChamando(true)} className="clientes-botao-2">
           Chamar
         </button>
       </section>
@@ -118,11 +108,11 @@ export default function ClientesPage() {
           onAbrir={(c) => navigate(`/painel/clientes/${c.id}`)}
         />
       ) : (
-        <p className="rounded-2xl border border-line bg-surface px-4 py-6 text-center text-sm leading-[1.45] text-ink-2">
+        <p className="clientes-texto-4">
           {busca.trim() ? `Nenhum cliente encontrado para “${busca.trim()}”.` : VAZIO[filtro]}
         </p>
       )}
-      <p className="sr-only" aria-live="polite">
+      <p className="clientes-texto-5" aria-live="polite">
         {(busca.trim() || filtro !== "todos") && `${encontrados.length} clientes na lista`}
       </p>
       <ChamarSumidosSheet

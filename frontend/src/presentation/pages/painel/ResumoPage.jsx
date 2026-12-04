@@ -70,22 +70,19 @@ export default function ResumoPage() {
   }));
 
   return (
-    <PainelLayout aba="resumo" className="gap-5.5 pt-5">
-      <header className="flex items-end justify-between">
-        <h1
-          className="text-[32px] leading-[1.1] font-semibold tracking-[-0.96px] text-ink"
-          aria-live="polite"
-        >
+    <PainelLayout aba="resumo" className="resumo-painel-layout">
+      <header className="resumo-cabecalho">
+        <h1 className="resumo-titulo" aria-live="polite">
           {mes.nome}
         </h1>
-        <div className="flex gap-2">
+        <div className="resumo-bloco">
           <IconButton
             icon={setaEsquerda}
             iconSize={16}
             label="Mês anterior"
             onClick={() => setIndice((i) => i - 1)}
             disabled={indice === 0}
-            className="size-9 before:-inset-1"
+            className="resumo-botao-icone"
           />
           <IconButton
             icon={setaDireita}
@@ -93,63 +90,55 @@ export default function ResumoPage() {
             label="Próximo mês"
             onClick={() => setIndice((i) => i + 1)}
             disabled={indice === MESES.length - 1}
-            className="size-9 before:-inset-1"
+            className="resumo-botao-icone"
           />
         </div>
       </header>
 
-      <section className="flex flex-col gap-1.5 leading-[normal]">
-        <p className="text-sm font-medium text-ink-2">{mes.rotulo}</p>
-        <p className="text-[48px] leading-[1.05] font-semibold tracking-[-1.92px] text-ink tabular-nums">
-          {mes.valor}
-        </p>
-        <p className="flex gap-1.5 text-sm">
+      <section className="resumo-secao">
+        <p className="resumo-texto">{mes.rotulo}</p>
+        <p className="resumo-texto-2">{mes.valor}</p>
+        <p className="resumo-texto-3">
           <span
             className={cn(
-              "font-semibold",
-              mes.comparacao.positivo ? "text-success" : "text-danger",
+              "resumo-rotulo",
+              mes.comparacao.positivo ? "resumo-rotulo-positivo" : "resumo-rotulo-sem-positivo",
             )}
           >
             {mes.comparacao.texto}
           </span>
-          <span className="text-ink-2">{mes.comparacao.resto}</span>
+          <span className="resumo-rotulo-2">{mes.comparacao.resto}</span>
         </p>
       </section>
 
-      <section className="flex rounded-2xl border border-line bg-surface leading-[normal]">
+      <section className="resumo-secao-2">
         {mes.numeros.map((valor, i) => (
           <Fragment key={ROTULOS_NUMEROS[i]}>
-            {i > 0 && <div className="w-px self-stretch bg-line" aria-hidden="true" />}
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5 py-3.5 pr-3 pl-4">
-              <p className="text-[22px] font-semibold tracking-[-0.44px] text-ink tabular-nums">
-                {valor}
-              </p>
-              <p className="text-[13px] text-ink-2">{ROTULOS_NUMEROS[i]}</p>
+            {i > 0 && <div className="resumo-bloco-2" aria-hidden="true" />}
+            <div className="resumo-bloco-3">
+              <p className="resumo-texto-4">{valor}</p>
+              <p className="resumo-texto-5">{ROTULOS_NUMEROS[i]}</p>
             </div>
           </Fragment>
         ))}
       </section>
 
-      <section className="flex flex-col gap-3.5">
-        <div className="flex items-center justify-between leading-[normal]">
-          <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">
-            Dias mais cheios
-          </h2>
-          <p className="text-sm font-medium text-ink-2">{mes.destaque.lider}</p>
+      <section className="resumo-secao-3">
+        <div className="resumo-bloco-4">
+          <h2 className="resumo-subtitulo">Dias mais cheios</h2>
+          <p className="resumo-texto">{mes.destaque.lider}</p>
         </div>
         <DiasMaisCheios key={mes.nome} dias={dias} />
       </section>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="text-[17px] leading-[normal] font-semibold tracking-[-0.17px] text-ink">
-          Mais vendidos
-        </h2>
-        <ListGroup inset className="leading-[normal]">
+      <section className="resumo-secao-4">
+        <h2 className="resumo-subtitulo-2">Mais vendidos</h2>
+        <ListGroup inset className="resumo-lista">
           {mes.maisVendidos.map((s) => (
             <ListRow
               key={s.id}
               size="md"
-              rowClassName="py-[13px]"
+              rowClassName="resumo-linha-linha"
               title={s.nome}
               description={s.vezes}
               trailing={s.total}

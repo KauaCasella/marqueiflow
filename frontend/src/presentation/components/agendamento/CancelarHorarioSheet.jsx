@@ -18,29 +18,29 @@ export function CancelarHorarioSheet({ open, onClose, onConfirmar }) {
       onClose={onClose}
       title="Cancelar este horário?"
       description="O horário volta para a agenda do Rafa e ele recebe um aviso."
-      className="gap-5"
+      className="cancelar-horario-folha"
     >
-      <section className="flex flex-col gap-2.5 rounded-2xl border border-line px-4 py-3.5 text-sm leading-[normal]">
+      <section className="cancelar-horario-secao">
         {RESUMO.map((r) => (
-          <p key={r.label} className="flex justify-between gap-3">
-            <span className="text-ink-2">{r.label}</span>
-            <span className="font-semibold tracking-[-0.14px] text-ink">{r.valor}</span>
+          <p key={r.label} className="cancelar-horario-texto">
+            <span className="cancelar-horario-rotulo">{r.label}</span>
+            <span className="cancelar-horario-rotulo-2">{r.valor}</span>
           </p>
         ))}
       </section>
 
-      <section className="flex items-start gap-2.5 rounded-[14px] bg-paper px-3.5 py-3">
-        <img src={whatsappIcon} alt="" width={18} height={18} className="shrink-0" />
-        <p className="min-w-0 flex-1 text-[13px] leading-[1.45] text-ink-2">
+      <section className="cancelar-horario-secao-2">
+        <img src={whatsappIcon} alt="" width={18} height={18} className="cancelar-horario-imagem" />
+        <p className="cancelar-horario-texto-2">
           Sobre o sinal, vale o combinado com o Rafa. Na dúvida, fale com ele antes de cancelar.
         </p>
       </section>
 
-      <div className="flex flex-col gap-2.5">
-        <Button variant="perigo" className="w-full" onClick={onConfirmar}>
+      <div className="cancelar-horario-bloco">
+        <Button variant="perigo" className="cancelar-horario-botao" onClick={onConfirmar}>
           Cancelar horário
         </Button>
-        <Button variant="secundario" className="w-full" onClick={onClose}>
+        <Button variant="secundario" className="cancelar-horario-botao" onClick={onClose}>
           Manter horário
         </Button>
       </div>

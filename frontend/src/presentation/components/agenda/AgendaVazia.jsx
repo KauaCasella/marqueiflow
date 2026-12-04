@@ -48,57 +48,53 @@ export function AgendaVazia() {
 
   return (
     <>
-      <section className="flex flex-col gap-3.5 rounded-2xl bg-ink px-4.5 pt-5 pb-4.5">
-        <h2 className="text-[22px] leading-[1.2] font-semibold tracking-[-0.44px] text-surface">
-          Nenhum horário marcado ainda.
-        </h2>
-        <p className="text-sm leading-[1.45] text-ink-3">
+      <section className="agenda-vazia">
+        <h2 className="agenda-vazia-subtitulo">Nenhum horário marcado ainda.</h2>
+        <p className="agenda-vazia-texto">
           Seu link já está no ar. Os primeiros clientes chegam quando você divulga.
         </p>
-        <div className="flex items-center gap-2 rounded-full bg-white/8 py-1.5 pr-1.5 pl-3.5">
-          <p className="min-w-0 flex-1 truncate text-[13px]">
-            <span className="text-ink-3">marqueiflow.com.br/</span>
-            <span className="font-semibold text-surface">{SLUG}</span>
+        <div className="agenda-vazia-bloco">
+          <p className="agenda-vazia-texto-2">
+            <span className="agenda-vazia-rotulo">marqueiflow.com.br/</span>
+            <span className="agenda-vazia-rotulo-2">{SLUG}</span>
           </p>
           <button
             type="button"
             onClick={abrirWhatsApp}
             aria-label="Mandar o link no WhatsApp"
-            className="relative flex size-9 shrink-0 pressable items-center justify-center rounded-full bg-accent before:absolute before:-inset-1"
+            className="agenda-vazia-botao"
           >
             <img src={whatsappIcon} alt="" width={16} height={16} />
           </button>
         </div>
       </section>
 
-      <section className="flex flex-col gap-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">
-            Primeiros passos
-          </h2>
-          <p className="text-sm font-medium text-ink-2">
+      <section className="agenda-vazia-2">
+        <div className="agenda-vazia-bloco-2">
+          <h2 className="agenda-vazia-subtitulo-2">Primeiros passos</h2>
+          <p className="agenda-vazia-texto-3">
             {feitos} de {passos.length}
           </p>
         </div>
 
-        <ListGroup dividerClassName="pl-[50px]">
+        <ListGroup dividerClassName="agenda-vazia-lista-divisoria">
           {passos.map((passo) => (
-            <div key={passo.id} className="flex items-center gap-3 p-3.5">
+            <div key={passo.id} className="agenda-vazia-bloco-3">
               {passo.feito ? (
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-success">
+                <span className="agenda-vazia-rotulo-3">
                   <img src={checkIcon} alt="" width={14} height={14} />
                 </span>
               ) : (
-                <span className="size-6 shrink-0 rounded-full border-[1.5px] border-ink-3" />
+                <span className="agenda-vazia-rotulo-4" />
               )}
               <p
                 className={cn(
-                  "min-w-0 flex-1 text-[15px] tracking-[-0.15px]",
-                  passo.feito ? "text-ink-2 line-through" : "font-semibold text-ink",
+                  "agenda-vazia-texto-4",
+                  passo.feito ? "agenda-vazia-texto-feito" : "agenda-vazia-texto-sem-feito",
                 )}
               >
                 {passo.titulo}
-                {passo.feito && <span className="sr-only"> (feito)</span>}
+                {passo.feito && <span className="agenda-vazia-rotulo-5"> (feito)</span>}
               </p>
               {passo.acao && !passo.feito && (
                 <button
@@ -107,7 +103,7 @@ export function AgendaVazia() {
                     passo.onClick();
                     setMarcados((m) => [...m, passo.id]);
                   }}
-                  className="-my-3.5 flex h-11 shrink-0 pressable items-center text-sm font-semibold text-accent-strong"
+                  className="agenda-vazia-botao-2"
                 >
                   {passo.acao}
                 </button>

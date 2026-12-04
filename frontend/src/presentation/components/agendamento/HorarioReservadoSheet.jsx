@@ -20,26 +20,26 @@ export function HorarioReservadoSheet({ open, onClose, onFicar, onOutrosDias }) 
       onClose={onClose}
       title="Esse horário acabou de ser reservado"
       description="Alguém confirmou 17:00 antes de você. Estes ainda estão livres hoje:"
-      className="gap-5"
+      className="horario-reservado-folha"
       semFechar
     >
-      <div className="grid grid-cols-3 gap-2">
+      <div className="horario-reservado-bloco">
         {LIVRES.map((h) => (
           <TimeSlot
             key={h}
             time={h}
-            className="w-full"
+            className="horario-reservado-horario"
             state={h === hora ? "selecionado" : "livre"}
             onSelect={() => setHora(h)}
           />
         ))}
       </div>
 
-      <div className="flex flex-col gap-2.5">
-        <Button className="w-full" onClick={() => onFicar(hora)}>
+      <div className="horario-reservado-bloco-2">
+        <Button className="horario-reservado-horario" onClick={() => onFicar(hora)}>
           Ficar com {hora}
         </Button>
-        <Button variant="texto" className="w-full" onClick={onOutrosDias}>
+        <Button variant="texto" className="horario-reservado-horario" onClick={onOutrosDias}>
           Ver outros dias
         </Button>
       </div>

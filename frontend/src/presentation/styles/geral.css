@@ -1,0 +1,231 @@
+/*
+ * Moldura de todas as telas (faixa da logo) e a página de link não encontrado.
+ * As cores vêm das variáveis do global.css (var(--color-...)).
+ * Os nomes começam pelo nome do arquivo da tela ou do componente (ex.: agenda-hoje-...).
+ *
+ * line-height: var(--tw-leading, X) quer dizer "use a altura de linha definida por quem está em
+ * volta; se ninguém definiu, use X". "--tw-leading: normal" é quem define para o que está dentro.
+ */
+
+/* ---------- RootLayout.jsx ---------- */
+.root-layout-logo {
+  font-size: 15px;
+  --tw-leading: 1;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.root-layout {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.root-layout-bloco {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 430px;
+  justify-content: flex-end;
+  background-color: var(--color-paper);
+  padding-inline: 20px;
+  padding-top: 12px;
+}
+
+.root-layout-link {
+  position: relative;
+  transition:
+    transform 120ms ease-out,
+    opacity 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.root-layout-link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.root-layout-link:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.root-layout-link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.root-layout-link:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ---------- pages/NotFoundPage.jsx ---------- */
+.not-found {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 430px;
+  flex: 1;
+  flex-direction: column;
+  background-color: var(--color-paper);
+  padding-top: 12px;
+}
+
+.not-found-conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  padding-inline: 20px;
+  padding-top: 28px;
+  padding-bottom: 16px;
+  --tw-leading: normal;
+  line-height: normal;
+}
+
+.not-found-logo {
+  font-size: 22px;
+}
+
+.not-found-secao {
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.not-found-rotulo {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-line);
+}
+
+.not-found-titulo {
+  font-size: 30px;
+  --tw-leading: 1.1;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.9px;
+  color: var(--color-ink);
+}
+
+.not-found-texto {
+  font-size: 15px;
+  --tw-leading: 1.45;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.not-found-link {
+  display: inline-flex;
+  height: 52px;
+  transition:
+    transform 120ms ease-out,
+    opacity 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-line);
+  background-color: var(--color-surface);
+  padding-inline: 24px;
+  font-size: 16px;
+  line-height: var(--tw-leading, 1.5);
+  font-weight: 600;
+  letter-spacing: -0.16px;
+  color: var(--color-ink);
+}
+
+.not-found-link:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.not-found-link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.not-found-link:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.not-found-rodape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 20px;
+  padding-top: 12px;
+  padding-bottom: 34px;
+  --tw-leading: normal;
+  line-height: normal;
+}
+
+.not-found-link-2 {
+  display: flex;
+  width: 100%;
+  transition:
+    transform 120ms ease-out,
+    opacity 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-radius: 16px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-line);
+  background-color: var(--color-surface);
+  padding-inline: 16px;
+  padding-block: 14px;
+  text-align: center;
+}
+
+.not-found-link-2:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.not-found-link-2:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.not-found-link-2:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.not-found-rotulo-2 {
+  font-size: 14px;
+  line-height: var(--tw-leading, calc(20 / 14));
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.not-found-rotulo-3 {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.not-found-logo-2 {
+  font-size: 13px;
+  --tw-leading: normal;
+  line-height: normal;
+  letter-spacing: -0.03em;
+}

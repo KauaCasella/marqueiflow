@@ -67,47 +67,45 @@ export default function FolgasPage() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <header className="flex h-13 items-center gap-3 px-5">
+    <div className="folgas">
+      <header className="folgas-cabecalho">
         <IconButton
           icon={voltarIcon}
           iconSize={18}
           label="Voltar"
           onClick={() => navigate("/painel/ajustes")}
         />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">
-          Folgas e bloqueios
-        </h1>
+        <h1 className="folgas-titulo">Folgas e bloqueios</h1>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4 px-5 pt-3 pb-4">
-        <p className="text-sm leading-[1.45] text-ink-2">
+      <main className="folgas-conteudo">
+        <p className="folgas-texto">
           Os horários bloqueados somem do seu link. Quem já marcou não é afetado.
         </p>
 
         {grupos.map((g) => (
-          <section key={g.id} className="flex flex-col gap-2 leading-[normal]">
-            <h2 className="text-[13px] font-medium text-ink-2">{g.titulo}</h2>
+          <section key={g.id} className="folgas-secao">
+            <h2 className="folgas-subtitulo">{g.titulo}</h2>
             <ListGroup inset>
               {g.itens.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => editar(item)}
-                  className="flex pressable items-center gap-3 py-[13px] pr-3.5 pl-4 text-left active:scale-100 active:bg-paper"
+                  className="folgas-botao"
                 >
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="folgas-rotulo">
                     <span
                       className={cn(
-                        "truncate text-[15px] font-semibold tracking-[-0.15px]",
-                        g.passado ? "text-ink-2" : "text-ink",
+                        "folgas-rotulo-2",
+                        g.passado ? "folgas-rotulo-passado" : "folgas-rotulo-sem-passado",
                       )}
                     >
                       {item.dia}
                     </span>
-                    <span className="truncate text-[13px] text-ink-2">{item.detalhe}</span>
+                    <span className="folgas-rotulo-3">{item.detalhe}</span>
                   </span>
-                  <img src={setaIcon} alt="" width={16} height={16} className="shrink-0" />
+                  <img src={setaIcon} alt="" width={16} height={16} className="folgas-imagem" />
                 </button>
               ))}
             </ListGroup>

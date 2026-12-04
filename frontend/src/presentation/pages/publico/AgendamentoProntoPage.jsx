@@ -35,85 +35,82 @@ export default function AgendamentoProntoPage() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <main className="flex flex-1 flex-col gap-4 px-5 pt-7 leading-[normal]">
-        <header className="flex flex-col items-center gap-2.5 pb-2 text-center">
-          <span className="flex size-16 items-center justify-center rounded-full bg-success-soft">
+    <div className="agendamento-pronto">
+      <main className="agendamento-pronto-conteudo">
+        <header className="agendamento-pronto-cabecalho">
+          <span className="agendamento-pronto-rotulo">
             <img src={checkIcon} alt="" width={28} height={28} />
           </span>
-          <h1 className="text-[30px] leading-[1.1] font-semibold tracking-[-0.9px] text-ink">
+          <h1 className="agendamento-pronto-titulo">
             {comSinal ? "Horário reservado." : "Horário confirmado."}
           </h1>
-          <p className="text-[15px] text-ink-2">
+          <p className="agendamento-pronto-texto">
             {comSinal ? "Falta só o sinal para confirmar." : "Te esperamos segunda, às 17:00."}
           </p>
         </header>
 
-        <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-4.5 text-[15px]">
+        <section className="agendamento-pronto-secao">
           {RESUMO.map((r) => (
-            <p key={r.label} className="flex justify-between gap-3">
-              <span className="text-ink-2">{r.label}</span>
-              <span className="font-medium tracking-[-0.15px] text-ink">{r.valor}</span>
+            <p key={r.label} className="agendamento-pronto-texto-2">
+              <span className="agendamento-pronto-rotulo-2">{r.label}</span>
+              <span className="agendamento-pronto-rotulo-3">{r.valor}</span>
             </p>
           ))}
-          <hr className="border-line" />
-          <p className="flex justify-between gap-3">
-            <span className="text-ink-2">Total</span>
-            <span className="font-semibold tracking-[-0.15px] text-ink">R$ 60</span>
+          <hr className="agendamento-pronto-hr" />
+          <p className="agendamento-pronto-texto-2">
+            <span className="agendamento-pronto-rotulo-2">Total</span>
+            <span className="agendamento-pronto-rotulo-4">R$ 60</span>
           </p>
         </section>
 
         {comSinal ? (
-          <section className="flex flex-col gap-2.5 rounded-2xl bg-accent-soft px-4.5 pt-4 pb-4.5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[15px] font-semibold text-ink">Sinal via Pix</h2>
+          <section className="agendamento-pronto-secao-2">
+            <div className="agendamento-pronto-bloco">
+              <h2 className="agendamento-pronto-subtitulo">Sinal via Pix</h2>
               <StatusBadge status="aguardando-sinal" />
             </div>
-            <p className="text-[30px] leading-[1.1] font-semibold tracking-[-0.9px] text-ink">
-              R$ 18
-            </p>
-            <div className="flex h-12 items-center justify-between gap-3 rounded-xl bg-surface pr-1 pl-3.5 text-sm">
-              <span className="min-w-0 truncate font-medium text-ink">{CHAVE_PIX}</span>
-              <button
-                type="button"
-                onClick={copiarChave}
-                className="flex h-11 shrink-0 pressable items-center px-2.5 font-semibold text-accent-strong"
-              >
+            <p className="agendamento-pronto-titulo">R$ 18</p>
+            <div className="agendamento-pronto-bloco-2">
+              <span className="agendamento-pronto-rotulo-5">{CHAVE_PIX}</span>
+              <button type="button" onClick={copiarChave} className="agendamento-pronto-botao">
                 Copiar
               </button>
             </div>
-            <p className="text-[13px] leading-[1.4] text-ink-2">
+            <p className="agendamento-pronto-texto-3">
               O Rafa confirma assim que receber. O restante você paga no dia.
             </p>
           </section>
         ) : (
-          <section className="flex items-start gap-2.5 rounded-[14px] border border-line bg-surface px-3.5 py-3">
-            <img src={calendarioIcon} alt="" width={18} height={18} className="shrink-0" />
-            <p className="min-w-0 flex-1 text-[13px] leading-[1.45] text-ink-2">
+          <section className="agendamento-pronto-secao-3">
+            <img
+              src={calendarioIcon}
+              alt=""
+              width={18}
+              height={18}
+              className="agendamento-pronto-imagem"
+            />
+            <p className="agendamento-pronto-texto-4">
               Salve o link desta página: é por ele que você remarca ou cancela, até 2h antes.
             </p>
           </section>
         )}
 
-        <div className="flex gap-2.5">
+        <div className="agendamento-pronto-bloco-3">
           {/* TODO(BOOK-05): gerar o evento para a agenda do celular. */}
-          <Button variant="secundario" className="flex-1 px-3">
+          <Button variant="secundario" className="agendamento-pronto-botao-2">
             Pôr na agenda
           </Button>
-          <Link
-            to="/a/exemplo"
-            className="inline-flex h-13 flex-1 pressable items-center justify-center rounded-[14px] border border-line bg-surface px-3 text-base font-semibold tracking-[-0.16px] text-ink"
-          >
+          <Link to="/a/exemplo" className="agendamento-pronto-link">
             Ver agendamento
           </Link>
         </div>
       </main>
 
-      <footer className="flex flex-col items-center gap-2.5 px-5 pt-12 pb-8.5 leading-[normal]">
-        <p className="flex items-center gap-1.5 text-[13px] text-ink-2">
+      <footer className="agendamento-pronto-rodape">
+        <p className="agendamento-pronto-texto-5">
           Você também atende? Crie grátis no
           <Link to="/criar-conta">
-            <Logo as="span" className="text-[13px] leading-[normal] tracking-[-0.03em]" />
+            <Logo as="span" className="agendamento-pronto-logo" />
           </Link>
         </p>
         <LinksLegais />

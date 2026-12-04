@@ -36,7 +36,7 @@ const SECOES = [
   {
     titulo: "Fale com a gente",
     texto: (
-      <a href={`mailto:${EMAIL}`} className="underline-offset-2 hover:underline">
+      <a href={`mailto:${EMAIL}`} className="privacidade">
         {EMAIL}
       </a>
     ),

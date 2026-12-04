@@ -51,23 +51,23 @@ export default function ServicosPage() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col bg-paper pt-3">
-      <header className="flex h-13 items-center gap-3 px-5">
+    <div className="servicos">
+      <header className="servicos-cabecalho">
         <IconButton
           icon={voltarIcon}
           iconSize={18}
           label="Voltar"
           onClick={() => navigate("/painel/ajustes")}
         />
-        <h1 className="flex-1 text-[17px] font-semibold tracking-[-0.17px] text-ink">Serviços</h1>
+        <h1 className="servicos-titulo">Serviços</h1>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4 px-5 pt-3 pb-4">
-        <p className="text-sm leading-[1.45] text-ink-2">
+      <main className="servicos-conteudo">
+        <p className="servicos-texto">
           Arraste para mudar a ordem na sua página. Toque para editar.
         </p>
 
-        <ListGroup dividerClassName="pl-[42px]" className="leading-[normal]">
+        <ListGroup dividerClassName="servicos-lista-divisoria" className="servicos-lista">
           {lista.map((s, i) => (
             <div
               key={s.id}
@@ -75,10 +75,7 @@ export default function ServicosPage() {
                 if (el) linhas.current.set(s.id, el);
                 else linhas.current.delete(s.id);
               }}
-              className={cn(
-                "flex items-center transition-colors",
-                arrastando === s.id && "bg-paper",
-              )}
+              className={cn("servicos-bloco", arrastando === s.id && "servicos-bloco-arrastando")}
             >
               <button
                 type="button"
@@ -98,26 +95,23 @@ export default function ServicosPage() {
                   }
                 }}
                 className={cn(
-                  "flex h-11 w-[30px] shrink-0 touch-none items-center justify-end outline-none select-none focus-visible:outline-2 focus-visible:outline-ink",
-                  arrastando === s.id ? "cursor-grabbing" : "cursor-grab",
+                  "servicos-botao",
+                  arrastando === s.id
+                    ? "servicos-botao-arrastando"
+                    : "servicos-botao-sem-arrastando",
                 )}
               >
                 <img src={arrastarIcon} alt="" width={20} height={20} draggable={false} />
               </button>
-              <Link
-                to={`/painel/ajustes/servicos/${s.id}`}
-                className="flex min-w-0 flex-1 pressable items-center gap-3 py-[13px] pr-3.5 pl-3 active:scale-100 active:bg-paper"
-              >
+              <Link to={`/painel/ajustes/servicos/${s.id}`} className="servicos-link">
                 <span
                   className={cn(
-                    "flex min-w-0 flex-1 flex-col gap-0.5",
-                    s.oculto ? "text-ink-2" : "text-ink",
+                    "servicos-rotulo",
+                    s.oculto ? "servicos-rotulo-oculto" : "servicos-rotulo-sem-oculto",
                   )}
                 >
-                  <span className="truncate text-[15px] font-semibold tracking-[-0.15px]">
-                    {s.nome}
-                  </span>
-                  <span className="truncate text-[13px] text-ink-2">{s.detalhe}</span>
+                  <span className="servicos-rotulo-2">{s.nome}</span>
+                  <span className="servicos-rotulo-3">{s.detalhe}</span>
                 </span>
                 {s.oculto && (
                   <img
@@ -125,18 +119,18 @@ export default function ServicosPage() {
                     alt="Oculto na sua página"
                     width={18}
                     height={18}
-                    className="shrink-0"
+                    className="servicos-imagem"
                   />
                 )}
-                <img src={setaIcon} alt="" width={16} height={16} className="shrink-0" />
+                <img src={setaIcon} alt="" width={16} height={16} className="servicos-imagem" />
               </Link>
             </div>
           ))}
         </ListGroup>
-        <p id="ordem-dica" className="sr-only">
+        <p id="ordem-dica" className="servicos-texto-2">
           Use as setas para cima e para baixo para mover.
         </p>
-        <p className="sr-only" aria-live="polite">
+        <p className="servicos-texto-2" aria-live="polite">
           {aviso}
         </p>
 

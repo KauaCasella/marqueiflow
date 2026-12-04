@@ -25,41 +25,52 @@ export function DetalhesAgendamentoSheet({ agendamento, onClose }) {
     <BottomSheet open={Boolean(a)} onClose={onClose} title={a?.cliente} description={a?.contato}>
       {a && (
         <>
-          <div className="flex">
+          <div className="detalhes-agendamento-bloco">
             <StatusBadge status={a.status} />
           </div>
 
-          <ListGroup inset className="leading-[normal]">
+          <ListGroup inset className="detalhes-agendamento-lista">
             {linhas.map((l) => (
-              <div
-                key={l.label}
-                className="flex items-center gap-2.5 py-[13px] pr-3.5 pl-4 text-sm"
-              >
+              <div key={l.label} className="detalhes-agendamento-bloco-2">
                 {l.icone && (
-                  <img src={l.icone} alt="" width={18} height={18} className="shrink-0" />
+                  <img
+                    src={l.icone}
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="detalhes-agendamento-imagem"
+                  />
                 )}
-                <span className="min-w-0 flex-1 text-ink-2">{l.label}</span>
-                <span className="font-semibold text-ink">{l.valor}</span>
+                <span className="detalhes-agendamento-rotulo">{l.label}</span>
+                <span className="detalhes-agendamento-rotulo-2">{l.valor}</span>
               </div>
             ))}
           </ListGroup>
 
           {/* TODO(AG-01): ações de verdade quando houver back-end. */}
-          <div className="flex flex-col gap-2.5">
+          <div className="detalhes-agendamento-bloco-3">
             {a.status === "aguardando-sinal" && (
-              <Button className="w-full" onClick={onClose}>
+              <Button className="detalhes-agendamento-botao" onClick={onClose}>
                 Marcar sinal recebido
               </Button>
             )}
-            <div className="flex gap-2.5">
-              <Button variant="secundario" className="flex-1" onClick={onClose}>
+            <div className="detalhes-agendamento-bloco-4">
+              <Button
+                variant="secundario"
+                className="detalhes-agendamento-botao-2"
+                onClick={onClose}
+              >
                 Atendido
               </Button>
-              <Button variant="secundario" className="flex-1" onClick={onClose}>
+              <Button
+                variant="secundario"
+                className="detalhes-agendamento-botao-2"
+                onClick={onClose}
+              >
                 Faltou
               </Button>
             </div>
-            <Button variant="texto" className="w-full text-danger" onClick={onClose}>
+            <Button variant="texto" className="detalhes-agendamento-botao-3" onClick={onClose}>
               Cancelar horário
             </Button>
           </div>

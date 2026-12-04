@@ -43,42 +43,45 @@ export default function DiaPage() {
 
   return (
     <PainelLayout aba="agenda">
-      <header className="flex items-center gap-3">
+      <header className="dia-cabecalho">
         <IconButton
           icon={voltarIcon}
           iconSize={18}
           label="Voltar para a semana"
           onClick={() => navigate("/painel/semana")}
         />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <p className="text-[13px] font-medium text-ink-2">{dia.dia} de novembro</p>
-          <h1 className="text-[32px] leading-[1.1] font-semibold tracking-[-0.96px] text-ink">
-            {dia.nome}
-          </h1>
+        <div className="dia-bloco">
+          <p className="dia-texto">{dia.dia} de novembro</p>
+          <h1 className="dia-titulo">{dia.nome}</h1>
         </div>
         {livre && (
           <IconButton
             icon={maisIcon}
             label="Novo agendamento"
             onClick={() => setNovo(true)}
-            className="size-11 border-0 bg-ink before:hidden"
+            className="dia-botao-icone"
           />
         )}
       </header>
 
       {dia.fechado ? (
-        <section className="flex flex-col items-start gap-3 rounded-2xl border border-line bg-surface p-4.5">
-          <h2 className="text-[17px] font-semibold tracking-[-0.17px] text-ink">Fechado</h2>
-          <p className="text-sm leading-[1.45] text-ink-2">
+        <section className="dia-secao">
+          <h2 className="dia-subtitulo">Fechado</h2>
+          <p className="dia-texto-2">
             Você não atende aos {dia.nome.toLowerCase()}s, então ninguém consegue marcar nesse dia.
           </p>
-          <Button as={Link} to="/painel/ajustes/horarios" variant="secundario" className="w-full">
+          <Button
+            as={Link}
+            to="/painel/ajustes/horarios"
+            variant="secundario"
+            className="dia-botao"
+          >
             Mudar horários
           </Button>
         </section>
       ) : (
         <>
-          <p className="text-sm text-ink-2">
+          <p className="dia-texto-3">
             {passou
               ? plural(itens.length, "atendimento realizado", "atendimentos realizados")
               : `${plural(itens.length, "atendimento", "atendimentos")} · ${plural(livres, "horário livre", "horários livres")}`}

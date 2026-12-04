@@ -17,24 +17,22 @@ export default function SemanaPage() {
   const semana = SEMANAS[indice];
 
   return (
-    <PainelLayout aba="agenda" className="gap-4.5">
-      <header className="flex items-center justify-between">
-        <div className="flex flex-col gap-0.5">
-          <p className="text-[13px] font-medium text-ink-2" aria-live="polite">
+    <PainelLayout aba="agenda" className="semana-painel-layout">
+      <header className="semana-cabecalho">
+        <div className="semana-bloco">
+          <p className="semana-texto" aria-live="polite">
             {semana.periodo}
           </p>
-          <h1 className="text-[32px] leading-[1.1] font-semibold tracking-[-0.96px] text-ink">
-            Semana
-          </h1>
+          <h1 className="semana-titulo">Semana</h1>
         </div>
-        <div className="flex gap-2">
+        <div className="semana-bloco-2">
           <IconButton
             icon={setaEsquerda}
             iconSize={16}
             label="Semana anterior"
             onClick={() => setIndice((i) => i - 1)}
             disabled={indice === 0}
-            className="size-9 before:-inset-1"
+            className="semana-botao-icone"
           />
           <IconButton
             icon={setaDireita}
@@ -42,14 +40,14 @@ export default function SemanaPage() {
             label="Próxima semana"
             onClick={() => setIndice((i) => i + 1)}
             disabled={indice === SEMANAS.length - 1}
-            className="size-9 before:-inset-1"
+            className="semana-botao-icone"
           />
         </div>
       </header>
 
       <VisaoAgenda ativa="semana" />
 
-      <p className="text-sm text-ink-2">{semana.resumo}</p>
+      <p className="semana-texto-2">{semana.resumo}</p>
 
       <SemanaDias dias={semana.dias} />
     </PainelLayout>
