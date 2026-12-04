@@ -31,6 +31,8 @@ export function MenuLateral({ ativa, onNotificacoes }) {
               aria-current={isAtiva ? "page" : undefined}
               className={cn("menu-lateral-item", isAtiva && "menu-lateral-item-ativo")}
             >
+              {/* Fundo do item ativo: peça própria para deslizar até o item novo ao trocar de seção. */}
+              {isAtiva && <span className="menu-lateral-indicador" aria-hidden="true" />}
               <img src={isAtiva ? aba.iconeAtivo : aba.icone} alt="" width={22} height={22} />
               {aba.label}
             </Link>

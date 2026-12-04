@@ -5,7 +5,9 @@
 // Computador: menu lateral à esquerda e a tela numa coluna de 720 px (MolduraAjustes).
 import { useNavigate } from "react-router";
 import { MolduraAjustes } from "@/presentation/components/ajustes/MolduraAjustes";
+import { avisar } from "@/presentation/utils/avisos";
 import { Button } from "@/presentation/components/ui/Button";
+import { useCarregando } from "@/presentation/hooks/useCarregando";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { cn } from "@/presentation/utils/cn";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
@@ -15,7 +17,8 @@ import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
  * descricao: texto cinza logo abaixo do topo (opcional).
  * botao: { label, onClick } — botão principal do rodapé. secundario: { label, onClick } — ação em
  * texto vermelho embaixo do botão (ex.: "Remover da equipe").
- * onSubmit: com ele, a tela vira um formulário e o botão principal envia.
+ * onSubmit: com ele, a tela vira um formulário e o botão principal envia (mostra "carregando" um
+ * instante e depois o aviso `aviso`, que por padrão é "Salvo").
  * className: ajustes do conteúdo (ex.: outro espaçamento).
  */
 export function TelaAjustes({
@@ -25,15 +28,20 @@ export function TelaAjustes({
   botao,
   secundario,
   onSubmit,
+  aviso = "Salvo",
   className,
   children,
 }) {
   const navigate = useNavigate();
+  const [carregando, executar] = useCarregando();
   const Tag = onSubmit ? "form" : "div";
   const enviar = onSubmit
     ? (e) => {
         e.preventDefault();
-        onSubmit();
+        executar(() => {
+          onSubmit();
+          avisar(aviso);
+        });
       }
     : undefined;
 
@@ -61,6 +69,7 @@ export function TelaAjustes({
               <Button
                 type={onSubmit ? "submit" : "button"}
                 onClick={onSubmit ? undefined : botao.onClick}
+                carregando={carregando}
                 className="tela-ajustes-botao"
               >
                 {botao.label}

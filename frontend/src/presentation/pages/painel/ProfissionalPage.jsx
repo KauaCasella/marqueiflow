@@ -23,6 +23,7 @@ export default function ProfissionalPage() {
       titulo={novo ? "Novo profissional" : profissional.nome}
       voltarPara={LISTA}
       onSubmit={voltar}
+      aviso={novo ? "Convite enviado" : "Salvo"}
       botao={{ label: novo ? "Enviar convite" : "Salvar alterações" }}
       secundario={
         novo || profissional.dono ? undefined : { label: "Remover da equipe", onClick: voltar }

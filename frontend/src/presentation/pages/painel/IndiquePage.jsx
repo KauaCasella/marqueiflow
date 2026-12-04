@@ -1,6 +1,6 @@
 // 13g — Ajustes › Indique e ganhe (só a tela; dados de exemplo do Figma).
 // Copiar e os atalhos abrem o app com a mensagem pronta; o botão de baixo abre o 13i.
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ConviteSheet } from "@/presentation/components/ajustes/ConviteSheet";
 import { TelaAjustes } from "@/presentation/components/ajustes/TelaAjustes";
@@ -15,6 +15,7 @@ import {
 } from "@/presentation/components/ajustes/indiqueExemplo";
 import { Toast } from "@/presentation/components/ui/Toast";
 import { cn } from "@/presentation/utils/cn";
+import { NumeroAnimado } from "@/presentation/components/ui/NumeroAnimado";
 import presenteIcon from "@/presentation/assets/icons/presente-22-branco.svg";
 import linkIcon from "@/presentation/assets/icons/link-18.svg";
 import copiarBrancoIcon from "@/presentation/assets/icons/copiar-14-branco.svg";
@@ -33,6 +34,16 @@ export default function IndiquePage() {
   const copiar = async (texto, mensagem) => {
     await copiarTexto(texto);
     setAviso(mensagem);
+  };
+  // O botão Copiar do link vira "Copiado ✓" (fundo verde) por 2 s.
+  const [linkCopiado, marcarCopiado] = useState(false);
+  const timerCopiado = useRef(null);
+  useEffect(() => () => clearTimeout(timerCopiado.current), []);
+  const copiarLink = () => {
+    copiar(`https://${LINK_CONVITE}`, "Link copiado");
+    marcarCopiado(true);
+    clearTimeout(timerCopiado.current);
+    timerCopiado.current = setTimeout(() => marcarCopiado(false), 2000);
   };
   const texto = encodeURIComponent(MENSAGEM_CONVITE);
 
@@ -98,11 +109,14 @@ export default function IndiquePage() {
             <span className="indique-link-texto">{LINK_CONVITE}</span>
             <button
               type="button"
-              onClick={() => copiar(`https://${LINK_CONVITE}`, "Link copiado")}
+              onClick={copiarLink}
               className="indique-copiar"
+              data-copiado={linkCopiado || undefined}
             >
               <img src={copiarBrancoIcon} alt="" width={14} height={14} />
-              Copiar
+              <span key={String(linkCopiado)} className="troca-suave">
+                {linkCopiado ? "Copiado ✓" : "Copiar"}
+              </span>
             </button>
           </div>
           <div className="indique-codigo-linha">
@@ -164,7 +178,7 @@ export default function IndiquePage() {
               <div key={n.id} className="indique-numero">
                 <dt className="indique-numero-rotulo">{n.rotulo}</dt>
                 <dd className={cn("indique-numero-valor", n.destaque && "indique-numero-ganho")}>
-                  {n.valor}
+                  <NumeroAnimado texto={String(n.valor)} />
                 </dd>
               </div>
             ))}
@@ -187,7 +201,7 @@ export default function IndiquePage() {
             </div>
           </div>
 
-          <ul className="indique-lista">
+          <ul className="indique-lista mov-lista">
             {INDICACOES.map((i) => (
               <li key={i.id} className="indique-item">
                 <span className="indique-avatar" aria-hidden="true">

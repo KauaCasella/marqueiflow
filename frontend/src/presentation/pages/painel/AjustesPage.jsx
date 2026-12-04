@@ -78,7 +78,7 @@ export default function AjustesPage() {
   ];
 
   return (
-    <PainelLayout aba="ajustes" className="ajustes-painel-layout">
+    <PainelLayout aba="ajustes" className="ajustes-painel-layout mov-lista">
       <h1 className="ajustes-titulo">Ajustes</h1>
 
       <section className="ajustes-secao">
@@ -99,7 +99,7 @@ export default function AjustesPage() {
         />
       </section>
 
-      <Link to="/painel/ajustes/indique" className="ajustes-indique">
+      <Link to="/painel/ajustes/indique" className="ajustes-indique mov-brilho">
         <span className="ajustes-indique-icone" aria-hidden="true">
           <img src={presenteIcon} alt="" width={20} height={20} />
         </span>

@@ -89,14 +89,14 @@ export default function EscolherHorarioPage() {
         <SeletorDias dias={DIAS} value={dia} onChange={setDia} />
 
         {lotado ? (
-          <section className="escolher-horario-secao">
+          <section className="escolher-horario-secao mov-entra">
             <h2 className="escolher-horario-subtitulo-2">Hoje está lotado.</h2>
             <p className="escolher-horario-texto-2">
               O próximo horário livre para Corte + barba é amanhã, ter 10/11, às 09:00.
             </p>
             <Button
               variant="secundario"
-              className="escolher-horario-botao"
+              className="escolher-horario-botao mov-pulso"
               onClick={() => {
                 setDia("10");
                 setHora(null);
@@ -108,9 +108,10 @@ export default function EscolherHorarioPage() {
         ) : (
           <>
             {PERIODOS.map((p) => (
-              <section key={p.id} className="escolher-horario-secao-2">
+              <section key={`${dia}-${p.id}`} className="escolher-horario-secao-2">
                 <h2 className="escolher-horario-subtitulo">{p.titulo}</h2>
-                <div className="escolher-horario-bloco-2">
+                {/* Os horários do dia entram em sequência (de novo a cada dia escolhido). */}
+                <div className="escolher-horario-bloco-2 mov-lista">
                   {p.horarios.map((h) => (
                     <TimeSlot
                       key={h.hora}
@@ -137,7 +138,9 @@ export default function EscolherHorarioPage() {
           disabled={semHora}
           onClick={() => navigate(`/${slug}/agendar/dados`)}
         >
-          {semHora ? "Escolha um horário" : `Continuar · ${diaEscolhido.curto}, ${hora}`}
+          <span key={semHora ? "sem" : `${dia}-${hora}`} className="troca-suave">
+            {semHora ? "Escolha um horário" : `Continuar · ${diaEscolhido.curto}, ${hora}`}
+          </span>
         </Button>
       </footer>
     </div>

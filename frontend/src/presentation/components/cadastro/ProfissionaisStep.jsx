@@ -24,7 +24,7 @@ export function ProfissionaisStep() {
       onSubmit={() => navigate("/cadastro/6")}
       onBack={() => navigate("/cadastro/4")}
     >
-      <ListGroup dividerClassName="profissionais-step-divisoria">
+      <ListGroup dividerClassName="profissionais-step-divisoria" className="mov-lista">
         {EQUIPE.map((p) => (
           <Link key={p.id} to="/cadastro/profissionais/novo" className="profissionais-step-linha">
             <span className="profissionais-step-avatar" aria-hidden="true">

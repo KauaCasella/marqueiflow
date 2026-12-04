@@ -42,12 +42,16 @@ export function PainelCalendario() {
   const [recolhido, setRecolhido] = useState(false);
   const [mes, setMes] = useState({ ano: 2026, mes: 10 });
   const [compartilhando, setCompartilhando] = useState(false);
+  // Para onde o mês desliza: próximo entra pela direita, anterior pela esquerda.
+  const [direcao, setDirecao] = useState(null);
 
-  const mudarMes = (passo) =>
+  const mudarMes = (passo) => {
+    setDirecao(passo > 0 ? "avanca" : "volta");
     setMes(({ ano, mes: m }) => {
       const d = new Date(ano, m + passo, 1);
       return { ano: d.getFullYear(), mes: d.getMonth() };
     });
+  };
 
   return (
     <aside className="painel-calendario" data-recolhido={recolhido || undefined}>
@@ -87,7 +91,10 @@ export function PainelCalendario() {
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody
+              key={`${mes.ano}-${mes.mes}`}
+              className={direcao ? `mov-etapa-${direcao}` : undefined}
+            >
               {semanasDoMes(mes.ano, mes.mes).map((semana, si) => (
                 <tr key={si}>
                   {semana.map((data, di) => {

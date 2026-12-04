@@ -278,6 +278,8 @@
 }
 
 .seletor-dias-botao {
+  position: relative;
+  isolation: isolate;
   display: flex;
   height: 72px;
   width: 64px;
@@ -308,7 +310,12 @@
   opacity: 0.5;
 }
 
-.seletor-dias-botao-escolhido {
+/* O fundo escuro do escolhido é uma peça à parte: desliza até o dia novo (ver SeletorDias). */
+.seletor-dias-indicador {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background-color: var(--color-ink);
 }
 
@@ -623,7 +630,8 @@
   flex-shrink: 0;
   transition:
     transform 120ms ease-out,
-    opacity 120ms ease-out;
+    opacity 120ms ease-out,
+    color var(--mov-rapido) ease-out;
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
   align-items: center;
@@ -914,6 +922,11 @@
 
 .escolher-horario-botao-2:disabled {
   opacity: 35%;
+}
+
+/* Copiar → "Copiado ✓" por 2 s, em verde. */
+.agendamento-pronto-copiado {
+  color: var(--color-success);
 }
 
 /* ---------- pages/publico/MeusHorariosPage.jsx ---------- */
@@ -1612,6 +1625,16 @@
 
 .seu-agendamento-linha:active:not(:disabled) {
   transform: scale(0.97);
+}
+
+/* A seta da linha anda 3 px para a direita ao passar o mouse ou tocar. */
+.seu-agendamento-linha .seu-agendamento-imagem {
+  transition: transform var(--mov-rapido) var(--mov-entra);
+}
+
+.seu-agendamento-linha:hover .seu-agendamento-imagem,
+.seu-agendamento-linha:active .seu-agendamento-imagem {
+  transform: translateX(3px);
 }
 
 .seu-agendamento-linha:focus-visible {

@@ -2,6 +2,7 @@
 // Com ?estado=erro, mostra o WhatsApp incompleto com a mensagem de erro (Figma 12).
 // Com ?estado=reservado, confirmar abre o aviso C3 (alguém pegou o horário antes).
 import { useState } from "react";
+import { useCarregando } from "@/presentation/hooks/useCarregando";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { HorarioReservadoSheet } from "@/presentation/components/agendamento/HorarioReservadoSheet";
 import { Button } from "@/presentation/components/ui/Button";
@@ -21,10 +22,14 @@ export default function SeusDadosPage() {
   const horarioTomado = params.get("estado") === "reservado";
   const [avisoReservado, setAvisoReservado] = useState(false);
 
+  const [carregando, executar] = useCarregando();
   const confirmar = (e) => {
     e.preventDefault();
-    if (horarioTomado) setAvisoReservado(true);
-    else navigate(`/${slug}/agendar/pronto`);
+    // O botão mostra "carregando" enquanto confirma (o tempo imita o servidor).
+    executar(() => {
+      if (horarioTomado) setAvisoReservado(true);
+      else navigate(`/${slug}/agendar/pronto`);
+    });
   };
 
   return (
@@ -84,7 +89,7 @@ export default function SeusDadosPage() {
 
       <footer className="seus-dados-rodape">
         <p className="seus-dados-texto-4">Você pode cancelar ou remarcar até 2h antes.</p>
-        <Button type="submit" className="seus-dados-botao">
+        <Button type="submit" className="seus-dados-botao" carregando={carregando}>
           Confirmar agendamento
         </Button>
         <p className="seus-dados-texto-5">

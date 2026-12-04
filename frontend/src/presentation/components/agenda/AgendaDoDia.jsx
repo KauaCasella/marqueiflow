@@ -8,7 +8,7 @@ import maisIcon from "@/presentation/assets/icons/mais-16.svg";
  */
 export function AgendaDoDia({ itens, onAbrir, onMarcar }) {
   return (
-    <ListGroup className="agenda-do-dia-lista">
+    <ListGroup className="agenda-do-dia-lista mov-lista">
       {itens.map((item) =>
         item.livre ? (
           <div key={item.hora} className="agenda-do-dia-bloco">

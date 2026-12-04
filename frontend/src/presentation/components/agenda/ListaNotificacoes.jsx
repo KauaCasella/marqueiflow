@@ -1,6 +1,7 @@
 // 08d — Lista de notificações (só a tela; exemplos do Figma).
 // No celular vira a tela /painel/notificacoes; no computador abre numa gaveta à direita.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { trocarComTransicao } from "@/presentation/utils/transicoes";
 import { cn } from "@/presentation/utils/cn";
 import novoIcon from "@/presentation/assets/icons/calendario-mais-18-laranja.svg";
 import novoLidoIcon from "@/presentation/assets/icons/calendario-mais-18-escuro.svg";
@@ -24,7 +25,10 @@ function Item({ n }) {
   // Lida: ícone sem fundo colorido (só o "confirmado" mantém o verde, como no Figma).
   const tom = n.lida && n.tipo !== "confirmado" ? undefined : config.tom;
   return (
-    <li className={cn("notificacao", n.lida && "notificacao-lida")}>
+    <li
+      className={cn("notificacao", n.lida && "notificacao-lida")}
+      style={{ viewTransitionName: `notificacao-${n.id}` }}
+    >
       <span
         className={cn("notificacao-icone", tom && `notificacao-icone-${tom}`)}
         aria-hidden="true"
@@ -48,6 +52,10 @@ function Item({ n }) {
 
 export function ListaNotificacoes() {
   const [itens, setItens] = useState(NOTIFICACOES);
+  // "Marcar todas": os pontos laranja somem um depois do outro e só então os itens descem para Lidas.
+  const [marcando, setMarcando] = useState(false);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const naoLidas = itens.filter((n) => !n.lida);
   const lidas = itens.filter((n) => n.lida);
 
@@ -63,7 +71,17 @@ export function ListaNotificacoes() {
           <button
             type="button"
             className="notificacoes-marcar"
-            onClick={() => setItens((atual) => atual.map((n) => ({ ...n, lida: true })))}
+            onClick={() => {
+              if (marcando) return;
+              setMarcando(true);
+              const espera = Math.min(naoLidas.length, 8) * 35 + 150;
+              timer.current = setTimeout(() => {
+                trocarComTransicao(() => {
+                  setMarcando(false);
+                  setItens((atual) => atual.map((n) => ({ ...n, lida: true })));
+                });
+              }, espera);
+            }}
           >
             <img src={marcarIcon} alt="" width={16} height={16} />
             Marcar todas como lidas
@@ -76,7 +94,7 @@ export function ListaNotificacoes() {
           <h2 className="notificacoes-subtitulo">
             Não lidas <span className="notificacoes-contador">{naoLidas.length}</span>
           </h2>
-          <ul className="notificacoes-lista">
+          <ul className="notificacoes-lista" data-marcando={marcando || undefined}>
             {naoLidas.map((n) => (
               <Item key={n.id} n={n} />
             ))}

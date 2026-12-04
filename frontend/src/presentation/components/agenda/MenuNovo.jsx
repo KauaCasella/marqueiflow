@@ -59,9 +59,21 @@ const ITENS = [
   },
 ];
 
-export function MenuNovo() {
+/** destacar: o + pulsa uma vez ao aparecer (agenda ainda vazia). */
+export function MenuNovo({ destacar = false }) {
   const navigate = useNavigate();
   const [aberto, setAberto] = useState(false);
+  // Fechando: o menu continua na tela só o tempo da saída (o inverso da entrada).
+  const [fechando, setFechando] = useState(false);
+  const abrir = () => {
+    setFechando(false);
+    setAberto(true);
+  };
+  const fechar = () => {
+    if (!aberto) return;
+    setAberto(false);
+    setFechando(true);
+  };
   const [modal, setModal] = useState(null);
   const menuRef = useRef(null);
   const botaoRef = useRef(null);
@@ -73,6 +85,7 @@ export function MenuNovo() {
     const onKey = (e) => {
       if (e.key === "Escape") {
         setAberto(false);
+        setFechando(true);
         botaoRef.current?.focus();
       }
     };
@@ -81,7 +94,7 @@ export function MenuNovo() {
   }, [aberto]);
 
   const escolher = (item) => {
-    setAberto(false);
+    fechar();
     if (item.to) navigate(item.to);
     else setModal(item.id);
   };
@@ -89,16 +102,25 @@ export function MenuNovo() {
   return (
     <>
       <div className="menu-novo" data-aberto={aberto || undefined}>
-        {aberto && (
-          <div className="menu-novo-fundo" aria-hidden="true" onClick={() => setAberto(false)} />
+        {(aberto || fechando) && (
+          <div
+            className="menu-novo-fundo"
+            data-estado={aberto ? "aberto" : "fechando"}
+            aria-hidden="true"
+            onClick={fechar}
+          />
         )}
-        {aberto && (
+        {(aberto || fechando) && (
           <div
             ref={menuRef}
             id="menu-novo-itens"
             role="menu"
             aria-label="Criar"
             className="menu-novo-itens"
+            data-estado={aberto ? "aberto" : "fechando"}
+            onAnimationEnd={(e) => {
+              if (!aberto && e.target === e.currentTarget) setFechando(false);
+            }}
           >
             {ITENS.map((item) => (
               <button
@@ -125,10 +147,20 @@ export function MenuNovo() {
           aria-label={aberto ? "Fechar menu" : "Criar"}
           aria-expanded={aberto}
           aria-controls={aberto ? "menu-novo-itens" : undefined}
-          onClick={() => setAberto((a) => !a)}
-          className="menu-novo-botao"
+          onClick={() => (aberto ? fechar() : abrir())}
+          className={cn("menu-novo-botao", destacar && "mov-pulso")}
         >
-          <img src={aberto ? fecharIcon : maisIcon} alt="" width={22} height={22} />
+          {/* O + gira 45° e vira ×; ao fechar, gira de volta. */}
+          <img
+            key={String(aberto)}
+            src={aberto ? fecharIcon : maisIcon}
+            alt=""
+            width={22}
+            height={22}
+            className={
+              aberto ? "menu-novo-gira-abre" : fechando ? "menu-novo-gira-fecha" : undefined
+            }
+          />
         </button>
       </div>
 

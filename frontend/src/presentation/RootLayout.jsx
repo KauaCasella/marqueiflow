@@ -1,4 +1,5 @@
 import { Link, Outlet, ScrollRestoration, useMatches } from "react-router";
+import { AvisoGlobal } from "@/presentation/components/ui/AvisoGlobal";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { cn } from "@/presentation/utils/cn";
 
@@ -30,6 +31,7 @@ export function RootLayout() {
         </div>
       )}
       <Outlet />
+      <AvisoGlobal />
     </div>
   );
 }

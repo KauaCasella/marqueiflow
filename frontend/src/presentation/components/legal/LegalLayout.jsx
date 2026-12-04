@@ -19,7 +19,7 @@ export function LegalLayout({ titulo, atualizadoEm, intro, secoes }) {
         <h1 className="legal-layout-titulo">{titulo}</h1>
       </header>
 
-      <main className="legal-layout-conteudo">
+      <main className="legal-layout-conteudo mov-aparece">
         <div className="legal-layout-bloco">
           <p className="legal-layout-texto">Atualizado em {atualizadoEm}</p>
           <p className="legal-layout-texto-2">{intro}</p>

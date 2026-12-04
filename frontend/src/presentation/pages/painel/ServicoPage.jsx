@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { MolduraAjustes } from "@/presentation/components/ajustes/MolduraAjustes";
 import { ServicoForm } from "@/presentation/components/servicos/ServicoForm";
+import { avisar } from "@/presentation/utils/avisos";
 import { ExcluirServicoSheet } from "@/presentation/components/servicos/ExcluirServicoSheet";
 
 // Exemplo até existir back-end: todo serviço abre como no Figma (15b).
@@ -38,7 +39,10 @@ export default function ServicoPage() {
         open={excluindo}
         nome={EXEMPLO.nome}
         onClose={() => setExcluindo(false)}
-        onConfirmar={voltar}
+        onConfirmar={() => {
+          avisar("Serviço excluído");
+          voltar();
+        }}
       />
     </MolduraAjustes>
   );

@@ -1,232 +1,699 @@
 /*
  * Movimento do MarqueiFlow: tokens e animações de uso comum.
+ * Fica na camada "movimento", a mais fraca: se um componente já tem animação própria, a dele vale.
  * Regras: só transform e opacity; até 400 ms (o sucesso pode 450 ms); a saída leva ~70% da
  * entrada; nada bloqueia clique. Parado, nada muda: as classes daqui só agem quando algo entra,
  * sai ou é escolhido.
  */
-:root {
-  --mov-rapido: 150ms;
-  --mov-base: 220ms;
-  --mov-lento: 320ms;
-  --mov-sucesso: 450ms;
-  /* Saídas: ~70% da entrada correspondente. */
-  --mov-rapido-sai: 100ms;
-  --mov-base-sai: 150ms;
-  --mov-lento-sai: 220ms;
+@layer movimento {
+  :root {
+    --mov-rapido: 150ms;
+    --mov-base: 220ms;
+    --mov-lento: 320ms;
+    --mov-sucesso: 450ms;
+    /* Saídas: ~70% da entrada correspondente. */
+    --mov-rapido-sai: 100ms;
+    --mov-base-sai: 150ms;
+    --mov-lento-sai: 220ms;
 
-  --mov-entra: cubic-bezier(0.2, 0, 0, 1);
-  --mov-sai: cubic-bezier(0.4, 0, 1, 1);
-  /* Mola (stiffness 500, damping 32): passa ~4% do ponto e assenta em 350 ms. */
-  --mov-mola: linear(
-    0,
-    0.063,
-    0.208,
-    0.382,
-    0.553,
-    0.703,
-    0.822,
-    0.911,
-    0.973,
-    1.011,
-    1.031,
-    1.039,
-    1.039,
-    1.035,
-    1.028,
-    1.021,
-    1.015,
-    1.009,
-    1.005,
-    1.002,
-    1
-  );
-  --mov-mola-duracao: 350ms;
+    --mov-entra: cubic-bezier(0.2, 0, 0, 1);
+    --mov-sai: cubic-bezier(0.4, 0, 1, 1);
+    /* Mola (stiffness 500, damping 32): passa ~4% do ponto e assenta em 350 ms. */
+    --mov-mola: linear(
+      0,
+      0.063,
+      0.208,
+      0.382,
+      0.553,
+      0.703,
+      0.822,
+      0.911,
+      0.973,
+      1.011,
+      1.031,
+      1.039,
+      1.039,
+      1.035,
+      1.028,
+      1.021,
+      1.015,
+      1.009,
+      1.005,
+      1.002,
+      1
+    );
+    --mov-mola-duracao: 350ms;
 
-  /* Intervalo entre itens de uma lista (até 8 itens). */
-  --mov-intervalo: 35ms;
-}
-
-/* ---------- Escolhido agora: pulinho de 0.9 → 1 (chips, caixas, cartões) ---------- */
-/* Duas classes iguais para o pulo repetir quando a mesma opção é escolhida de novo. */
-.mov-pop,
-.mov-pop-2 {
-  animation: mov-pop var(--mov-mola-duracao) var(--mov-mola);
-}
-
-.mov-pop-2 {
-  animation-name: mov-pop-2;
-}
-
-@keyframes mov-pop {
-  from {
-    transform: scale(0.9);
-  }
-}
-
-@keyframes mov-pop-2 {
-  from {
-    transform: scale(0.9);
-  }
-}
-
-/* ---------- Erro: treme 6 px para os lados, 3 vezes em 300 ms ---------- */
-.mov-tremer {
-  animation: mov-tremer 300ms var(--mov-sai);
-}
-
-@keyframes mov-tremer {
-  16%,
-  50%,
-  83% {
-    transform: translateX(-6px);
+    /* Intervalo entre itens de uma lista (até 8 itens). */
+    --mov-intervalo: 35ms;
   }
 
-  33%,
-  66% {
-    transform: translateX(6px);
-  }
-}
-
-/* ---------- Aparecer (fade) e entrar subindo 8 px ---------- */
-.mov-aparece {
-  animation: mov-aparece var(--mov-base) var(--mov-entra) backwards;
-}
-
-.mov-entra {
-  animation: mov-entra var(--mov-lento) var(--mov-entra) backwards;
-}
-
-@keyframes mov-aparece {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes mov-entra {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-/* ---------- Lista em sequência: cada filho entra 35 ms depois do anterior (até o 8º) ---------- */
-.mov-lista > * {
-  animation: mov-entra var(--mov-lento) var(--mov-entra) backwards;
-}
-
-.mov-lista > :nth-child(2) {
-  animation-delay: calc(var(--mov-intervalo) * 1);
-}
-
-.mov-lista > :nth-child(3) {
-  animation-delay: calc(var(--mov-intervalo) * 2);
-}
-
-.mov-lista > :nth-child(4) {
-  animation-delay: calc(var(--mov-intervalo) * 3);
-}
-
-.mov-lista > :nth-child(5) {
-  animation-delay: calc(var(--mov-intervalo) * 4);
-}
-
-.mov-lista > :nth-child(6) {
-  animation-delay: calc(var(--mov-intervalo) * 5);
-}
-
-.mov-lista > :nth-child(7) {
-  animation-delay: calc(var(--mov-intervalo) * 6);
-}
-
-.mov-lista > :nth-child(n + 8) {
-  animation-delay: calc(var(--mov-intervalo) * 7);
-}
-
-/* ---------- Troca de etapa: avançar entra pela direita, voltar pela esquerda ---------- */
-.mov-etapa-avanca {
-  animation: mov-etapa-avanca var(--mov-base) var(--mov-entra) backwards;
-}
-
-.mov-etapa-volta {
-  animation: mov-etapa-volta var(--mov-base) var(--mov-entra) backwards;
-}
-
-@keyframes mov-etapa-avanca {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-}
-
-@keyframes mov-etapa-volta {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-}
-
-/* ---------- Abre/fecha com altura (sanfona, item que entra ou sai) ---------- */
-/* Use: .mov-altura > .mov-altura-dentro. data-aberto="true" abre; o conteúdo esmaece junto. */
-.mov-altura {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--mov-base-sai) var(--mov-sai);
-}
-
-.mov-altura[data-aberto="true"] {
-  grid-template-rows: 1fr;
-  transition: grid-template-rows var(--mov-base) var(--mov-entra);
-}
-
-.mov-altura-dentro {
-  min-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity var(--mov-rapido-sai) var(--mov-sai);
-}
-
-.mov-altura[data-aberto="true"] > .mov-altura-dentro {
-  opacity: 1;
-  transition: opacity var(--mov-base) var(--mov-entra);
-}
-
-/* ---------- Carregando: anel que gira (no lugar do texto do botão) ---------- */
-@keyframes mov-girar {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-/*
- * Movimento reduzido: nada desliza, cresce ou treme. O que entra só esmaece em 150 ms; o que
- * fica girando para.
- */
-@media (prefers-reduced-motion: reduce) {
+  /* ---------- Escolhido agora: pulinho de 0.9 → 1 (chips, caixas, cartões) ---------- */
+  /* Duas classes iguais para o pulo repetir quando a mesma opção é escolhida de novo. */
   .mov-pop,
-  .mov-pop-2,
+  .mov-pop-2 {
+    animation: mov-pop var(--mov-mola-duracao) var(--mov-mola);
+  }
+
+  .mov-pop-2 {
+    animation-name: mov-pop-2;
+  }
+
+  @keyframes mov-pop {
+    from {
+      transform: scale(0.9);
+    }
+  }
+
+  @keyframes mov-pop-2 {
+    from {
+      transform: scale(0.9);
+    }
+  }
+
+  /* ---------- Erro: treme 6 px para os lados, 3 vezes em 300 ms ---------- */
   .mov-tremer {
+    animation: mov-tremer 300ms var(--mov-sai);
+  }
+
+  @keyframes mov-tremer {
+    16%,
+    50%,
+    83% {
+      transform: translateX(-6px);
+    }
+
+    33%,
+    66% {
+      transform: translateX(6px);
+    }
+  }
+
+  /* ---------- Aparecer (fade) e entrar subindo 8 px ---------- */
+  .mov-aparece {
+    animation: mov-aparece var(--mov-base) var(--mov-entra) backwards;
+  }
+
+  .mov-entra {
+    animation: mov-entra var(--mov-lento) var(--mov-entra) backwards;
+  }
+
+  @keyframes mov-aparece {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mov-entra {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  /* ---------- Lista em sequência: cada filho entra 35 ms depois do anterior (até o 8º) ---------- */
+  .mov-lista > * {
+    animation: mov-entra var(--mov-lento) var(--mov-entra) backwards;
+  }
+
+  .mov-lista > :nth-child(2) {
+    animation-delay: calc(var(--mov-intervalo) * 1);
+  }
+
+  .mov-lista > :nth-child(3) {
+    animation-delay: calc(var(--mov-intervalo) * 2);
+  }
+
+  .mov-lista > :nth-child(4) {
+    animation-delay: calc(var(--mov-intervalo) * 3);
+  }
+
+  .mov-lista > :nth-child(5) {
+    animation-delay: calc(var(--mov-intervalo) * 4);
+  }
+
+  .mov-lista > :nth-child(6) {
+    animation-delay: calc(var(--mov-intervalo) * 5);
+  }
+
+  .mov-lista > :nth-child(7) {
+    animation-delay: calc(var(--mov-intervalo) * 6);
+  }
+
+  .mov-lista > :nth-child(n + 8) {
+    animation-delay: calc(var(--mov-intervalo) * 7);
+  }
+
+  /* No ListGroup (.lista) os filhos se alternam com as divisórias: conta só os itens. */
+
+  .lista.mov-lista > :nth-child(2) {
+    animation-delay: calc(var(--mov-intervalo) * 0);
+  }
+
+  .lista.mov-lista > :nth-child(3) {
+    animation-delay: calc(var(--mov-intervalo) * 1);
+  }
+
+  .lista.mov-lista > :nth-child(4) {
+    animation-delay: calc(var(--mov-intervalo) * 1);
+  }
+
+  .lista.mov-lista > :nth-child(5) {
+    animation-delay: calc(var(--mov-intervalo) * 2);
+  }
+
+  .lista.mov-lista > :nth-child(6) {
+    animation-delay: calc(var(--mov-intervalo) * 2);
+  }
+
+  .lista.mov-lista > :nth-child(7) {
+    animation-delay: calc(var(--mov-intervalo) * 3);
+  }
+
+  .lista.mov-lista > :nth-child(8) {
+    animation-delay: calc(var(--mov-intervalo) * 3);
+  }
+
+  .lista.mov-lista > :nth-child(9) {
+    animation-delay: calc(var(--mov-intervalo) * 4);
+  }
+
+  .lista.mov-lista > :nth-child(10) {
+    animation-delay: calc(var(--mov-intervalo) * 4);
+  }
+
+  .lista.mov-lista > :nth-child(11) {
+    animation-delay: calc(var(--mov-intervalo) * 5);
+  }
+
+  .lista.mov-lista > :nth-child(12) {
+    animation-delay: calc(var(--mov-intervalo) * 5);
+  }
+
+  .lista.mov-lista > :nth-child(13) {
+    animation-delay: calc(var(--mov-intervalo) * 6);
+  }
+
+  .lista.mov-lista > :nth-child(14) {
+    animation-delay: calc(var(--mov-intervalo) * 6);
+  }
+
+  .lista.mov-lista > :nth-child(15) {
+    animation-delay: calc(var(--mov-intervalo) * 7);
+  }
+
+  .lista.mov-lista > :nth-child(n + 16) {
+    animation-delay: calc(var(--mov-intervalo) * 7);
+  }
+
+  /* ---------- Troca de etapa: avançar entra pela direita, voltar pela esquerda ---------- */
+  .mov-etapa-avanca {
+    animation: mov-etapa-avanca var(--mov-base) var(--mov-entra) backwards;
+  }
+
+  .mov-etapa-volta {
+    animation: mov-etapa-volta var(--mov-base) var(--mov-entra) backwards;
+  }
+
+  @keyframes mov-etapa-avanca {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+  }
+
+  @keyframes mov-etapa-volta {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+  }
+
+  /* ---------- Abre/fecha com altura (sanfona, item que entra ou sai) ---------- */
+  /* Use: .mov-altura > .mov-altura-dentro. data-aberto="true" abre; o conteúdo esmaece junto. */
+  .mov-altura {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--mov-base-sai) var(--mov-sai);
+  }
+
+  .mov-altura[data-aberto="true"] {
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--mov-base) var(--mov-entra);
+  }
+
+  .mov-altura-dentro {
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--mov-rapido-sai) var(--mov-sai);
+  }
+
+  .mov-altura[data-aberto="true"] > .mov-altura-dentro {
+    opacity: 1;
+    transition: opacity var(--mov-base) var(--mov-entra);
+  }
+
+  /* ---------- Carregando: anel que gira (no lugar do texto do botão) ---------- */
+  @keyframes mov-girar {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /* ---------- Destaques que acontecem uma vez só ---------- */
+  /* Brilho: um reflexo claro passa pelo cartão e some (só opacidade). */
+  .mov-brilho {
+    position: relative;
+  }
+
+  .mov-brilho::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      color-mix(in oklab, var(--color-surface) 45%, transparent) 50%,
+      transparent 75%
+    );
+    opacity: 0;
+    animation: mov-brilho 600ms ease-out 450ms;
+  }
+
+  @keyframes mov-brilho {
+    40% {
+      opacity: 1;
+    }
+  }
+
+  /* Pulso: cresce 4% e volta, para chamar atenção (ex.: "Mais cedo disponível", o +). */
+  .mov-pulso {
+    animation: mov-pulso 400ms var(--mov-entra) 300ms;
+  }
+
+  @keyframes mov-pulso {
+    45% {
+      transform: scale(1.04);
+    }
+  }
+
+  /* Sino: balança uma vez (±12°). */
+  .mov-balanca {
+    transform-origin: 50% 10%;
+    animation: mov-balanca 400ms var(--mov-entra) 300ms;
+  }
+
+  @keyframes mov-balanca {
+    20% {
+      transform: rotate(12deg);
+    }
+
+    45% {
+      transform: rotate(-10deg);
+    }
+
+    70% {
+      transform: rotate(6deg);
+    }
+  }
+
+  /* Ícone de sucesso: círculo cresce com mola; o conteúdo vem depois (use .mov-lista com atraso). */
+  .mov-sucesso {
+    animation: mov-sucesso var(--mov-sucesso) var(--mov-mola) backwards;
+  }
+
+  @keyframes mov-sucesso {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  /* Ícone que gira meia volta ao entrar (Remarcado). */
+  .mov-gira {
+    animation: mov-gira var(--mov-sucesso) var(--mov-entra) backwards;
+  }
+
+  @keyframes mov-gira {
+    from {
+      opacity: 0;
+      transform: rotate(-180deg) scale(0.8);
+    }
+  }
+
+  /* Ícone que entra sem comemorar (Cancelado): cresce pouco e aparece. */
+  .mov-discreto {
+    animation: mov-discreto var(--mov-base) var(--mov-entra) backwards;
+  }
+
+  @keyframes mov-discreto {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+
+  /* Ponto de "aguardando": pisca leve em loop (0.4 ↔ 1 em 1,2 s). */
+  .mov-aguardando {
+    animation: mov-aguardando 1.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes mov-aguardando {
+    from {
+      opacity: 0.4;
+    }
+  }
+
+  /* Lista que começa depois de outro elemento (ex.: depois do ícone de sucesso). */
+  .mov-lista-depois > * {
+    animation-delay: calc(var(--mov-intervalo) * 0 + 250ms);
+  }
+
+  .mov-lista-depois > :nth-child(2) {
+    animation-delay: calc(var(--mov-intervalo) * 1 + 250ms);
+  }
+
+  .mov-lista-depois > :nth-child(3) {
+    animation-delay: calc(var(--mov-intervalo) * 2 + 250ms);
+  }
+
+  .mov-lista-depois > :nth-child(4) {
+    animation-delay: calc(var(--mov-intervalo) * 3 + 250ms);
+  }
+
+  .mov-lista-depois > :nth-child(5) {
+    animation-delay: calc(var(--mov-intervalo) * 4 + 250ms);
+  }
+
+  .mov-lista-depois > :nth-child(6) {
+    animation-delay: calc(var(--mov-intervalo) * 5 + 250ms);
+  }
+
+  .mov-lista-depois > :nth-child(7) {
+    animation-delay: calc(var(--mov-intervalo) * 6 + 250ms);
+  }
+
+  .mov-lista-depois > :nth-child(n + 8) {
+    animation-delay: calc(var(--mov-intervalo) * 7 + 250ms);
+  }
+
+  /* Seta de sanfona: gira 180° ao abrir. */
+  .mov-seta {
+    transition: transform var(--mov-base) var(--mov-entra);
+  }
+
+  [aria-expanded="true"] > .mov-seta {
+    transform: rotate(180deg);
+  }
+
+  /* ================================================================
+ * Transições entre telas (View Transitions; o tipo vem de utils/transicoes.js em html[data-nav]).
+ * Menu lateral, barra de abas, faixa da logo e o rodapé/topo dos fluxos em passos têm nome próprio:
+ * ficam parados enquanto só o conteúdo (root) anima.
+ * ================================================================ */
+  .menu-lateral {
+    view-transition-name: menu-painel;
+  }
+
+  .barra-de-abas {
+    view-transition-name: abas-painel;
+  }
+
+  .root-layout-bloco {
+    view-transition-name: faixa-logo;
+  }
+
+  .passos {
+    view-transition-name: etapa-passos;
+  }
+
+  .cadastro-layout-cabecalho {
+    view-transition-name: etapa-topo;
+  }
+
+  .cadastro-layout-rodape,
+  .escolher-horario-rodape,
+  .seus-dados-rodape {
+    view-transition-name: etapa-rodape;
+  }
+
+  /* Partes paradas: sem fade nem deslize; a barra de passos mostra a versão nova, que enche sozinha. */
+  ::view-transition-group(menu-painel),
+  ::view-transition-group(abas-painel),
+  ::view-transition-group(faixa-logo),
+  ::view-transition-group(etapa-passos),
+  ::view-transition-group(etapa-rodape),
+  ::view-transition-group(etapa-topo) {
     animation: none;
   }
 
-  .mov-entra,
-  .mov-lista > *,
-  .mov-etapa-avanca,
-  .mov-etapa-volta {
-    animation-name: mov-aparece;
-    animation-duration: var(--mov-rapido);
+  ::view-transition-old(menu-painel),
+  ::view-transition-old(abas-painel),
+  ::view-transition-old(faixa-logo),
+  ::view-transition-old(etapa-passos) {
+    display: none;
   }
 
-  .mov-lista > * {
-    animation-delay: 0ms !important;
+  ::view-transition-new(menu-painel),
+  ::view-transition-new(abas-painel),
+  ::view-transition-new(faixa-logo),
+  ::view-transition-new(etapa-passos) {
+    animation: none;
   }
 
-  .mov-altura,
-  .mov-altura[data-aberto="true"] {
-    transition: none;
+  /* Topo ("Passo X de Y") e rodapé (texto do botão) só trocam com crossfade rápido. */
+  ::view-transition-old(etapa-topo),
+  ::view-transition-old(etapa-rodape) {
+    animation: vt-some var(--mov-rapido-sai) var(--mov-sai) both;
   }
 
-  .mov-altura-dentro,
-  .mov-altura[data-aberto="true"] > .mov-altura-dentro {
-    transition: opacity var(--mov-rapido) linear;
+  ::view-transition-new(etapa-topo),
+  ::view-transition-new(etapa-rodape) {
+    animation: vt-aparece var(--mov-rapido) var(--mov-entra) both;
+  }
+
+  /* Fundo do item ativo do menu lateral: desliza até o item novo. */
+  .menu-lateral-indicador {
+    view-transition-name: menu-indicador;
+  }
+
+  ::view-transition-group(menu-indicador) {
+    animation-duration: var(--mov-base);
+    animation-timing-function: var(--mov-entra);
+  }
+
+  /* Ícone da seção nova dá um pulinho (só ao trocar de seção, não ao abrir o app). */
+  html[data-nav="aba"] .barra-de-abas-link[aria-current="page"] img,
+  html[data-nav="aba"] .menu-lateral-item-ativo img {
+    animation: mov-pop var(--mov-mola-duracao) var(--mov-mola);
+  }
+
+  /* Aba (seções irmãs): a tela sai em 120 ms e a nova entra subindo 6 px em 200 ms. */
+  html[data-nav="aba"]::view-transition-old(root) {
+    animation: vt-some 120ms var(--mov-sai) both;
+  }
+
+  html[data-nav="aba"]::view-transition-new(root) {
+    animation: vt-sobe 200ms var(--mov-entra) both;
+  }
+
+  /* Detalhe: entra pela direita e a anterior recua; voltar é o inverso, mais rápido. */
+  html[data-nav="avanca"]::view-transition-old(root) {
+    animation: vt-recua-esquerda 240ms var(--mov-entra) both;
+  }
+
+  html[data-nav="avanca"]::view-transition-new(root) {
+    animation: vt-vem-direita 240ms var(--mov-entra) both;
+  }
+
+  html[data-nav="volta"]::view-transition-old(root) {
+    animation: vt-recua-direita 180ms var(--mov-entra) both;
+  }
+
+  html[data-nav="volta"]::view-transition-new(root) {
+    animation: vt-vem-esquerda 180ms var(--mov-entra) both;
+  }
+
+  /* Troca dentro da mesma tela: crossfade de 150 ms; o que tem nome desliza até o lugar novo. */
+  html[data-nav="troca"]::view-transition-old(root) {
+    animation: vt-some var(--mov-rapido) var(--mov-sai) both;
+  }
+
+  html[data-nav="troca"]::view-transition-new(root) {
+    animation: vt-aparece var(--mov-rapido) var(--mov-entra) both;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--mov-base);
+    animation-timing-function: var(--mov-entra);
+  }
+
+  /* Item que saiu de uma lista (só existe a versão antiga): encolhe e some. */
+  ::view-transition-old(*):only-child {
+    animation: vt-encolhe var(--mov-base-sai) var(--mov-sai) both;
+  }
+
+  /* Item que entrou (só existe a versão nova): aparece crescendo um pouco. */
+  ::view-transition-new(*):only-child {
+    animation: vt-cresce var(--mov-base) var(--mov-entra) both;
+  }
+
+  @keyframes vt-some {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes vt-aparece {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes vt-sobe {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes vt-vem-direita {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+
+  @keyframes vt-recua-esquerda {
+    to {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+
+  @keyframes vt-vem-esquerda {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+
+  @keyframes vt-recua-direita {
+    to {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+
+  @keyframes vt-encolhe {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes vt-cresce {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  /* ---------- Esqueleto (conteúdo carregando): blocos cinza com brilho suave ---------- */
+  /* Use .esqueleto no formato do conteúdo (altura, largura e raio); some com crossfade ao chegar. */
+  .esqueleto {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--color-line);
+  }
+
+  .esqueleto::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-surface) 55%, transparent),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: esqueleto-brilho 1.4s ease-in-out infinite;
+  }
+
+  @keyframes esqueleto-brilho {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  /*
+ * Movimento reduzido: nada desliza, cresce ou treme. O que entra só esmaece em 150 ms; o que
+ * fica girando para.
+ */
+  @media (prefers-reduced-motion: reduce) {
+    .mov-pop,
+    .mov-pop-2,
+    .mov-tremer,
+    .mov-brilho::after,
+    .mov-pulso,
+    .mov-balanca,
+    .mov-aguardando,
+    html[data-nav="aba"] .barra-de-abas-link[aria-current="page"] img,
+    html[data-nav="aba"] .menu-lateral-item-ativo img {
+      animation: none;
+    }
+
+    .mov-entra,
+    .mov-sucesso,
+    .mov-gira,
+    .mov-discreto,
+    .mov-lista > *,
+    .mov-etapa-avanca,
+    .mov-etapa-volta {
+      animation-name: mov-aparece;
+      animation-duration: var(--mov-rapido);
+    }
+
+    .mov-lista > * {
+      animation-delay: 0ms !important;
+    }
+
+    .mov-seta {
+      transition: none;
+    }
+
+    .mov-altura,
+    .mov-altura[data-aberto="true"] {
+      transition: none;
+    }
+
+    .mov-altura-dentro,
+    .mov-altura[data-aberto="true"] > .mov-altura-dentro {
+      transition: opacity var(--mov-rapido) linear;
+    }
+
+    /* Telas: só esmaecem; nada desliza. O brilho do esqueleto para. */
+    html[data-nav]::view-transition-old(root),
+    ::view-transition-old(*):only-child {
+      animation: vt-some var(--mov-rapido) linear both;
+    }
+
+    html[data-nav]::view-transition-new(root),
+    ::view-transition-new(*):only-child {
+      animation: vt-aparece var(--mov-rapido) linear both;
+    }
+
+    ::view-transition-group(*) {
+      animation-duration: 0s;
+    }
+
+    .esqueleto::after {
+      animation: none;
+    }
   }
 }

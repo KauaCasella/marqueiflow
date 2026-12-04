@@ -10,7 +10,7 @@ export default function RemarcadoPage() {
 
   return (
     <ResultadoAgendamento
-      selo={{ icone: trocarIcon, className: "remarcado-estilo" }}
+      selo={{ icone: trocarIcon, className: "remarcado-estilo", animacao: "mov-gira" }}
       titulo="Horário remarcado."
       texto="O Rafa já foi avisado. O sinal pago continua valendo."
       linhas={[

@@ -1,3 +1,5 @@
+/* Camada do movimento antes de todas: o que cada componente ou área define vence as classes mov-*. */
+@layer movimento;
 @import "@fontsource-variable/geist";
 @import "tailwindcss";
 

@@ -1,6 +1,7 @@
 // CLI-04 — Modal C1 · Cancelar horário (só a tela; dados de exemplo do Figma)
 import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
+import { useCarregando } from "@/presentation/hooks/useCarregando";
 import whatsappIcon from "@/presentation/assets/icons/whatsapp-18-cinza.svg";
 
 // Exemplo até existir back-end.
@@ -12,6 +13,8 @@ const RESUMO = [
 
 /** Pede confirmação antes de cancelar. onConfirmar: cancelou; onClose: manteve o horário. */
 export function CancelarHorarioSheet({ open, onClose, onConfirmar }) {
+  // O botão mostra "carregando" um instante antes de concluir.
+  const [carregando, executar] = useCarregando();
   return (
     <BottomSheet
       open={open}
@@ -37,7 +40,12 @@ export function CancelarHorarioSheet({ open, onClose, onConfirmar }) {
       </section>
 
       <div className="cancelar-horario-bloco">
-        <Button variant="perigo" className="cancelar-horario-botao" onClick={onConfirmar}>
+        <Button
+          variant="perigo"
+          className="cancelar-horario-botao"
+          carregando={carregando}
+          onClick={() => executar(onConfirmar)}
+        >
           Cancelar horário
         </Button>
         <Button variant="secundario" className="cancelar-horario-botao" onClick={onClose}>

@@ -58,7 +58,7 @@ export function ServicosStep() {
             Trocar área
           </Link>
         </div>
-        <ListGroup>
+        <ListGroup className="mov-lista">
           {SUGESTOES.map((s) => {
             const marcado = marcados.has(s.id);
             return (

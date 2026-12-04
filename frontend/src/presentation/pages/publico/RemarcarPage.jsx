@@ -73,9 +73,9 @@ export default function RemarcarPage() {
         <SeletorDias dias={DIAS} value={dia} onChange={setDia} />
 
         {PERIODOS.map((p) => (
-          <section key={p.id} className="remarcar-secao-2">
+          <section key={`${dia}-${p.id}`} className="remarcar-secao-2">
             <h2 className="remarcar-subtitulo">{p.titulo}</h2>
-            <div className="remarcar-bloco-2">
+            <div className="remarcar-bloco-2 mov-lista">
               {p.horarios.map((h) => (
                 <TimeSlot
                   key={h.hora}
@@ -93,7 +93,9 @@ export default function RemarcarPage() {
       <footer className="remarcar-rodape">
         <p className="remarcar-texto-4">O Rafa recebe um aviso. O sinal pago continua valendo.</p>
         <Button className="remarcar-horario" onClick={() => navigate(`/a/${token}/remarcado`)}>
-          Trocar para {diaEscolhido.curto}, {hora}
+          <span key={`${dia}-${hora}`} className="troca-suave">
+            Trocar para {diaEscolhido.curto}, {hora}
+          </span>
         </Button>
       </footer>
     </div>

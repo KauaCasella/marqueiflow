@@ -25,7 +25,9 @@ function NumeroDoNegocio({ conectado }) {
     <div className="whatsapp-step-numero">
       <span
         className={
-          conectado ? "whatsapp-step-icone whatsapp-step-icone-conectado" : "whatsapp-step-icone"
+          conectado
+            ? "whatsapp-step-icone whatsapp-step-icone-conectado mov-sucesso"
+            : "whatsapp-step-icone"
         }
         aria-hidden="true"
       >
@@ -41,7 +43,10 @@ function NumeroDoNegocio({ conectado }) {
               : "whatsapp-step-estado"
           }
         >
-          <span className="whatsapp-step-ponto" aria-hidden="true" />
+          <span
+            className={conectado ? "whatsapp-step-ponto" : "whatsapp-step-ponto mov-aguardando"}
+            aria-hidden="true"
+          />
           {conectado ? "Conectado" : "Não conectado"}
         </span>
       </div>
@@ -65,7 +70,7 @@ export function WhatsAppStep() {
         acaoSecundaria={{ label: "Trocar número", onClick: () => navigate("/cadastro/7") }}
       >
         <NumeroDoNegocio conectado />
-        <ListGroup>
+        <ListGroup className="mov-lista">
           {MENSAGENS.map((m) => (
             <div key={m.titulo} className="whatsapp-step-mensagem">
               <span className="whatsapp-step-check" aria-hidden="true">

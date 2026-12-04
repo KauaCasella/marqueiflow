@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       <main className="not-found-conteudo">
         <Logo className="not-found-logo" />
 
-        <section className="not-found-secao">
+        <section className="not-found-secao mov-lista">
           <span className="not-found-rotulo">
             <img src={buscaIcon} alt="" width={28} height={28} />
           </span>

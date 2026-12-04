@@ -356,6 +356,10 @@
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
+    /* Status que muda (ex.: marcar como atendido): a cor troca suave. */
+    transition:
+      background-color var(--mov-base) var(--mov-entra),
+      color var(--mov-base) var(--mov-entra);
   }
 
   .selo-confirmado {
@@ -521,6 +525,11 @@
     background-color: var(--color-surface);
     transform: translateX(calc(var(--i) * (100% + 4px)));
     transition: transform var(--mov-mola-duracao) var(--mov-mola);
+  }
+
+  /* Durante a transição da tela quem anima o fundo é ela (sem somar dois movimentos). */
+  :root:active-view-transition .segmentado-indicador {
+    transition: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -14,6 +14,7 @@ import { Button } from "@/presentation/components/ui/Button";
 import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { cn } from "@/presentation/utils/cn";
+import { NumeroAnimado } from "@/presentation/components/ui/NumeroAnimado";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
 import entradaIcon from "@/presentation/assets/icons/seta-cima-16-verde.svg";
 import saidaIcon from "@/presentation/assets/icons/seta-baixo-16-vermelha.svg";
@@ -54,7 +55,7 @@ export default function FinanceiroPage() {
           {TOTAIS.map((t) => (
             <li key={t.id} className="financeiro-total">
               <span className={cn("financeiro-total-valor", t.tom && `financeiro-valor-${t.tom}`)}>
-                {t.valor}
+                <NumeroAnimado texto={t.valor} />
               </span>
               <span className="financeiro-total-rotulo">{t.rotulo}</span>
             </li>
@@ -67,17 +68,27 @@ export default function FinanceiroPage() {
           value={filtro}
           onChange={setFiltro}
           comCheck
+          filtro
         />
 
         <div className="financeiro-lancamentos" aria-live="polite">
           {grupos.map((g) => (
-            <section key={g.dia} className="financeiro-dia" aria-label={g.dia}>
+            <section
+              key={g.dia}
+              className="financeiro-dia"
+              aria-label={g.dia}
+              style={{ viewTransitionName: `financeiro-dia-${g.dia.replace(/W/g, "")}` }}
+            >
               <h2 className="financeiro-dia-titulo">{g.dia}</h2>
               <ul className="financeiro-lista">
                 {g.itens.map((l) => {
                   const entrada = l.tipo === "entrada";
                   return (
-                    <li key={l.id} className="financeiro-lancamento">
+                    <li
+                      key={l.id}
+                      className="financeiro-lancamento"
+                      style={{ viewTransitionName: `lancamento-${l.id}` }}
+                    >
                       <span
                         className={cn(
                           "financeiro-icone",

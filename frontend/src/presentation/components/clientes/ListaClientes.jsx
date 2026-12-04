@@ -9,7 +9,10 @@ import setaIcon from "@/presentation/assets/icons/seta-direita-16-clara.svg";
  */
 export function ListaClientes({ clientes, onAbrir }) {
   return (
-    <ListGroup dividerClassName="lista-clientes-lista-divisoria" className="lista-clientes-lista">
+    <ListGroup
+      dividerClassName="lista-clientes-lista-divisoria"
+      className="lista-clientes-lista mov-lista"
+    >
       {clientes.map((c) => (
         <button
           key={c.id}

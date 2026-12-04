@@ -10,6 +10,7 @@ import { DiasMaisCheios } from "@/presentation/components/resumo/DiasMaisCheios"
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { ListRow } from "@/presentation/components/ui/ListRow";
+import { NumeroAnimado } from "@/presentation/components/ui/NumeroAnimado";
 import setaEsquerda from "@/presentation/assets/icons/seta-esquerda-16.svg";
 import setaDireita from "@/presentation/assets/icons/seta-direita-16.svg";
 import cartaoIcon from "@/presentation/assets/icons/cartao-18.svg";
@@ -103,7 +104,9 @@ export default function ResumoPage() {
       <div className="resumo-coluna-principal">
         <section className="resumo-secao">
           <p className="resumo-texto">{mes.rotulo}</p>
-          <p className="resumo-texto-2">{mes.valor}</p>
+          <p className="resumo-texto-2">
+            <NumeroAnimado texto={mes.valor} />
+          </p>
           <p className="resumo-texto-3">
             <span
               className={cn(
@@ -122,7 +125,9 @@ export default function ResumoPage() {
             <Fragment key={ROTULOS_NUMEROS[i]}>
               {i > 0 && <div className="resumo-bloco-2" aria-hidden="true" />}
               <div className="resumo-bloco-3">
-                <p className="resumo-texto-4">{valor}</p>
+                <p className="resumo-texto-4">
+                  <NumeroAnimado texto={valor} />
+                </p>
                 <p className="resumo-texto-5">{ROTULOS_NUMEROS[i]}</p>
               </div>
             </Fragment>
@@ -141,7 +146,7 @@ export default function ResumoPage() {
 
         <section className="resumo-secao-4">
           <h2 className="resumo-subtitulo-2">Mais vendidos</h2>
-          <ListGroup inset className="resumo-lista">
+          <ListGroup inset className="resumo-lista mov-lista">
             {mes.maisVendidos.map((s) => (
               <ListRow
                 key={s.id}

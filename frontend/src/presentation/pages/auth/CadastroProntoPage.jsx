@@ -71,8 +71,8 @@ export default function CadastroProntoPage() {
 
   return (
     <div className="cadastro-pronto">
-      <main className="cadastro-pronto-conteudo">
-        <div className="cadastro-pronto-bloco">
+      <main className="cadastro-pronto-conteudo mov-lista">
+        <div className="cadastro-pronto-bloco mov-sucesso">
           <img src={checkIcon} alt="" width={26} height={26} />
         </div>
         <h1 className="cadastro-pronto-titulo">Seu link está no ar.</h1>

@@ -90,7 +90,7 @@ export default function RegrasPage() {
           </span>
         </p>
 
-        <ul className="regras-lista">
+        <ul className="regras-lista mov-lista">
           {REGRAS.map((r) => (
             <li key={r.id} className="regras-item">
               <span className="regras-icone" aria-hidden="true">

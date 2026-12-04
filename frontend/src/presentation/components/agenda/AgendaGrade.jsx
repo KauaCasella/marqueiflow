@@ -128,7 +128,7 @@ export function AgendaGrade({
                   {pausa && variante === "semana" && (
                     <div className="grade-pausa" style={estiloPausa} aria-hidden="true" />
                   )}
-                  {emFaixas(c.eventos).map((e) => {
+                  {emFaixas(c.eventos).map((e, ei) => {
                     const longo = e.duracao >= 45;
                     return (
                       <button
@@ -146,6 +146,8 @@ export function AgendaGrade({
                           "--tam": e.duracao / 60,
                           "--faixa": e.faixa,
                           "--faixas": e.faixas,
+                          // Entrada em onda: coluna + posição na coluna (até o 8º passo).
+                          "--ordem": Math.min(ci + ei, 7),
                         }}
                       >
                         {longo ? (

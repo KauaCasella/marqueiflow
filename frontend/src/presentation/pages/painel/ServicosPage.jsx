@@ -69,7 +69,10 @@ export default function ServicosPage() {
             Arraste para mudar a ordem na sua página. Toque para editar.
           </p>
 
-          <ListGroup dividerClassName="servicos-lista-divisoria" className="servicos-lista">
+          <ListGroup
+            dividerClassName="servicos-lista-divisoria"
+            className="servicos-lista mov-lista"
+          >
             {lista.map((s, i) => (
               <div
                 key={s.id}

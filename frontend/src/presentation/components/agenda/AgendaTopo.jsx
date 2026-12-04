@@ -1,7 +1,7 @@
 // Topo das telas da agenda (Figma · Agenda): data, título e os botões à direita.
 // No celular: setas (semana e mês), compartilhar e notificações. No computador ficam só as setas;
 // o sino vai para o menu lateral e o compartilhar para o painel do calendário.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import setaEsquerda from "@/presentation/assets/icons/seta-esquerda-16.svg";
@@ -13,16 +13,29 @@ import { CompartilharSheet } from "./CompartilharSheet";
 // Exemplo até existir back-end.
 export const NAO_LIDAS = 3;
 
+// O sino balança e o número pula só na primeira vez que aparece (não a cada troca de tela).
+let sinoJaApareceu = false;
+
 /** Sino com o número de notificações não lidas. */
 export function BotaoNotificacoes({ className, onClick }) {
+  const [primeiraVez] = useState(() => !sinoJaApareceu);
+  useEffect(() => {
+    sinoJaApareceu = true;
+  }, []);
   const props = {
     "aria-label": `Notificações, ${NAO_LIDAS} não lidas`,
     className: `agenda-topo-botao agenda-topo-sino ${className ?? ""}`,
   };
   const conteudo = (
     <>
-      <img src={sinoIcon} alt="" width={20} height={20} />
-      <span className="agenda-topo-contador" aria-hidden="true">
+      <img
+        src={sinoIcon}
+        alt=""
+        width={20}
+        height={20}
+        className={primeiraVez ? "mov-balanca" : undefined}
+      />
+      <span className={`agenda-topo-contador ${primeiraVez ? "mov-pop" : ""}`} aria-hidden="true">
         {NAO_LIDAS}
       </span>
     </>

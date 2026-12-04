@@ -1,6 +1,7 @@
 // Todas as rotas do app, separadas por área. Cada arquivo desta pasta cuida de uma área.
 import { createBrowserRouter } from "react-router";
 import { RootLayout } from "@/presentation/RootLayout";
+import { ligarTransicoes } from "@/presentation/utils/transicoes";
 import { HomePage, NotFoundPage } from "@/presentation/pages";
 import { cadastroRoutes } from "./cadastro";
 import { legalRoutes } from "./legal";
@@ -20,3 +21,6 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
+
+// Toda troca de tela anima (aba, detalhe, voltar, passos). Ver presentation/utils/transicoes.js.
+ligarTransicoes(router);

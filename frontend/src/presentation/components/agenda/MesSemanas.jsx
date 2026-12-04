@@ -8,7 +8,7 @@ import { MES_SEMANAS } from "./calendarioExemplo";
 
 export function MesSemanas() {
   return (
-    <ListGroup dividerClassName="mes-semanas-divisoria" className="mes-semanas">
+    <ListGroup dividerClassName="mes-semanas-divisoria" className="mes-semanas mov-lista">
       {MES_SEMANAS.map((s) => {
         const vazia = s.ocupados === 0;
         return (

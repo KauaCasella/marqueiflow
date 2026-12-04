@@ -1562,7 +1562,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* As barras crescem de baixo para cima, uma depois da outra, quando o gráfico aparece. */
 .dias-mais-cheios-rotulo-2 {
+  transform-origin: bottom;
+  animation: dias-mais-cheios-cresce var(--mov-sucesso) var(--mov-entra) backwards;
   width: 100%;
   border-top-left-radius: 6px;
   border-top-right-radius: 6px;
@@ -3388,6 +3391,8 @@
   }
 
   .menu-lateral-item {
+    position: relative;
+    isolation: isolate;
     display: flex;
     height: 42px;
     align-items: center;
@@ -3405,9 +3410,17 @@
   }
 
   .menu-lateral-item-ativo {
-    background-color: var(--color-paper);
     font-weight: 600;
     color: var(--color-ink);
+  }
+
+  /* O fundo cinza do ativo é uma peça à parte (desliza entre os itens ao trocar de seção). */
+  .menu-lateral-indicador {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--color-paper);
   }
 
   .menu-lateral-perfil {
@@ -3543,7 +3556,11 @@
   text-align: left;
   line-height: normal;
   cursor: pointer;
-  animation: aviso-novo-entra 240ms ease-out;
+  animation: aviso-novo-entra var(--mov-mola-duracao) var(--mov-mola);
+}
+
+.aviso-novo[data-estado="saindo"] {
+  animation: aviso-novo-sai var(--mov-base-sai) var(--mov-sai) forwards;
 }
 
 .aviso-novo:focus-visible {
@@ -3554,13 +3571,30 @@
 @keyframes aviso-novo-entra {
   from {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes aviso-novo-sai {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aviso-novo {
-    animation: none;
+    animation: mov-aparece var(--mov-rapido) linear;
+  }
+
+  .aviso-novo[data-estado="saindo"] {
+    animation: aviso-novo-sai-suave var(--mov-rapido) linear forwards;
+  }
+
+  @keyframes aviso-novo-sai-suave {
+    to {
+      opacity: 0;
+    }
   }
 }
 
@@ -4074,6 +4108,8 @@
 }
 
 .grade-bloco {
+  animation: mov-aparece var(--mov-lento) var(--mov-entra) backwards;
+  animation-delay: calc(var(--ordem, 0) * var(--mov-intervalo));
   left: calc(var(--faixa) / var(--faixas) * 100% + 3px);
   display: flex;
   width: calc(100% / var(--faixas) - 6px);
@@ -4541,7 +4577,12 @@
   inset: 0;
   z-index: 40;
   background-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
-  animation: folha-fundo-entra 200ms ease-out;
+  animation: folha-fundo-entra var(--mov-base) var(--mov-entra);
+}
+
+.menu-novo-fundo[data-estado="fechando"] {
+  pointer-events: none;
+  animation: folha-fundo-sai var(--mov-base-sai) var(--mov-sai) forwards;
 }
 
 .menu-novo-itens {
@@ -4558,13 +4599,80 @@
   padding: 8px;
   box-shadow: 0 16px 48px rgb(14 14 12 / 0.18);
   transform-origin: bottom right;
-  animation: menu-novo-abre 180ms ease-out;
+  animation: menu-novo-abre var(--mov-base) var(--mov-entra);
+}
+
+.menu-novo-itens[data-estado="fechando"] {
+  pointer-events: none;
+  animation: menu-novo-fecha var(--mov-base-sai) var(--mov-sai) forwards;
 }
 
 @keyframes menu-novo-abre {
   from {
     opacity: 0;
     transform: scale(0.94) translateY(6px);
+  }
+}
+
+@keyframes menu-novo-fecha {
+  to {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+}
+
+/* Os itens sobem um a um, de baixo para cima (o último primeiro). */
+.menu-novo-itens[data-estado="aberto"] .menu-novo-item {
+  animation: menu-novo-item-sobe var(--mov-base) var(--mov-entra) backwards;
+}
+
+.menu-novo-itens[data-estado="aberto"] .menu-novo-item:nth-last-child(2) {
+  animation-delay: 35ms;
+}
+
+.menu-novo-itens[data-estado="aberto"] .menu-novo-item:nth-last-child(3) {
+  animation-delay: 70ms;
+}
+
+.menu-novo-itens[data-estado="aberto"] .menu-novo-item:nth-last-child(4) {
+  animation-delay: 105ms;
+}
+
+.menu-novo-itens[data-estado="aberto"] .menu-novo-item:nth-last-child(5) {
+  animation-delay: 140ms;
+}
+
+.menu-novo-itens[data-estado="aberto"] .menu-novo-item:nth-last-child(n + 6) {
+  animation-delay: 175ms;
+}
+
+@keyframes menu-novo-item-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* + vira × girando 45°; × vira + girando de volta. */
+.menu-novo-gira-abre {
+  animation: menu-novo-gira-abre var(--mov-base) var(--mov-entra);
+}
+
+.menu-novo-gira-fecha {
+  animation: menu-novo-gira-fecha var(--mov-base-sai) var(--mov-entra);
+}
+
+@keyframes menu-novo-gira-abre {
+  from {
+    opacity: 0;
+    transform: rotate(-45deg);
+  }
+}
+
+@keyframes menu-novo-gira-fecha {
+  from {
+    opacity: 0;
+    transform: rotate(45deg);
   }
 }
 
@@ -4624,8 +4732,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .menu-novo-fundo,
   .menu-novo-itens,
-  .menu-novo-fundo {
+  .menu-novo-itens[data-estado="fechando"],
+  .menu-novo-fundo[data-estado="fechando"] {
+    animation-duration: 1ms;
+  }
+
+  .menu-novo-itens[data-estado="aberto"] .menu-novo-item,
+  .menu-novo-gira-abre,
+  .menu-novo-gira-fecha {
     animation: none;
   }
 }
@@ -4925,6 +5041,43 @@
   height: 7px;
   border-radius: 9999px;
   background-color: var(--color-accent);
+  transition:
+    opacity var(--mov-rapido) var(--mov-sai),
+    transform var(--mov-rapido) var(--mov-sai);
+}
+
+/* "Marcar todas como lidas": os pontos somem em sequência, de cima para baixo. */
+.notificacoes-lista[data-marcando] .notificacao-ponto {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.notificacoes-lista[data-marcando] .notificacao:nth-child(2) .notificacao-ponto {
+  transition-delay: 35ms;
+}
+
+.notificacoes-lista[data-marcando] .notificacao:nth-child(3) .notificacao-ponto {
+  transition-delay: 70ms;
+}
+
+.notificacoes-lista[data-marcando] .notificacao:nth-child(4) .notificacao-ponto {
+  transition-delay: 105ms;
+}
+
+.notificacoes-lista[data-marcando] .notificacao:nth-child(5) .notificacao-ponto {
+  transition-delay: 140ms;
+}
+
+.notificacoes-lista[data-marcando] .notificacao:nth-child(6) .notificacao-ponto {
+  transition-delay: 175ms;
+}
+
+.notificacoes-lista[data-marcando] .notificacao:nth-child(7) .notificacao-ponto {
+  transition-delay: 210ms;
+}
+
+.notificacoes-lista[data-marcando] .notificacao:nth-child(8) .notificacao-ponto {
+  transition-delay: 245ms;
 }
 
 /* ---------- components/agenda/PainelCalendario.jsx (só no computador) ---------- */
@@ -6221,7 +6374,9 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--color-surface);
-  transition: transform 120ms ease-out;
+  transition:
+    transform 120ms ease-out,
+    background-color var(--mov-base) var(--mov-entra);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -6385,8 +6540,11 @@
   background-color: var(--color-paper);
 }
 
+/* A barra enche da esquerda para a direita quando a tela abre. */
 .indique-progresso-barra span {
   display: block;
+  transform-origin: left;
+  animation: indique-enche var(--mov-sucesso) var(--mov-entra) 200ms backwards;
   height: 100%;
   border-radius: 4px;
   background-color: var(--color-success);
@@ -6698,5 +6856,88 @@
 @media (min-width: 1024px) {
   .indique-campanha-titulo {
     font-size: 28px;
+  }
+}
+
+/* ---------- Movimento com redução de movimento: blocos da grade e pontos só esmaecem ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .grade-bloco {
+    animation-duration: var(--mov-rapido);
+    animation-delay: 0ms;
+  }
+
+  .notificacoes-lista[data-marcando] .notificacao-ponto {
+    transform: none;
+  }
+}
+
+/* Gráfico do Resumo: atraso de cada barra (35 ms) e o crescimento. */
+.dias-mais-cheios-botao:nth-child(2) .dias-mais-cheios-rotulo-2 {
+  animation-delay: 35ms;
+}
+
+.dias-mais-cheios-botao:nth-child(3) .dias-mais-cheios-rotulo-2 {
+  animation-delay: 70ms;
+}
+
+.dias-mais-cheios-botao:nth-child(4) .dias-mais-cheios-rotulo-2 {
+  animation-delay: 105ms;
+}
+
+.dias-mais-cheios-botao:nth-child(5) .dias-mais-cheios-rotulo-2 {
+  animation-delay: 140ms;
+}
+
+.dias-mais-cheios-botao:nth-child(6) .dias-mais-cheios-rotulo-2 {
+  animation-delay: 175ms;
+}
+
+.dias-mais-cheios-botao:nth-child(7) .dias-mais-cheios-rotulo-2 {
+  animation-delay: 210ms;
+}
+
+@keyframes dias-mais-cheios-cresce {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dias-mais-cheios-rotulo-2 {
+    animation: mov-aparece var(--mov-rapido) linear backwards;
+  }
+
+  .dias-mais-cheios-botao .dias-mais-cheios-rotulo-2 {
+    animation-delay: 0ms;
+  }
+}
+
+/* Indique: "Copiado ✓" com fundo verde e a barra de progresso enchendo. */
+.indique-copiar[data-copiado] {
+  background-color: var(--color-success);
+}
+
+@keyframes indique-enche {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indique-progresso-barra span {
+    animation: mov-aparece var(--mov-rapido) linear backwards;
+  }
+}
+
+/* Horários: ao ligar/desligar o dia (ou a pausa), a faixa e o "Fechado" trocam com fade. */
+.horarios-semana-bloco > :last-child,
+.horarios-semana-bloco-2 > :nth-child(n + 3) {
+  animation: mov-aparece var(--mov-base) var(--mov-entra);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horarios-semana-bloco > :last-child,
+  .horarios-semana-bloco-2 > :nth-child(n + 3) {
+    animation-duration: var(--mov-rapido);
   }
 }

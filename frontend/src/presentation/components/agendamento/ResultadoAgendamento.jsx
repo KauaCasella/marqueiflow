@@ -2,16 +2,17 @@ import { cn } from "@/presentation/utils/cn";
 
 /**
  * Tela de resultado depois de remarcar ou cancelar (Figma 09 e 10).
- * selo: { icone, className } — círculo de 64 px com o ícone de 28 px.
+ * selo: { icone, className, animacao } — círculo de 64 px com o ícone de 28 px; animacao é a
+ * entrada do círculo (ex.: "mov-gira" no remarcado, "mov-discreto" no cancelado).
  * linhas: [{ label, valor, riscado? }] — riscado deixa a linha cinza e com traço.
  * aviso: bloco opcional embaixo do resumo. acoes: botões do rodapé.
  */
 export function ResultadoAgendamento({ selo, titulo, texto, linhas, aviso, acoes }) {
   return (
     <div className="resultado-agendamento">
-      <main className="resultado-agendamento-conteudo">
+      <main className="resultado-agendamento-conteudo mov-lista">
         <header className="resultado-agendamento-cabecalho">
-          <span className={cn("resultado-agendamento-rotulo", selo.className)}>
+          <span className={cn("resultado-agendamento-rotulo", selo.className, selo.animacao)}>
             <img src={selo.icone} alt="" width={28} height={28} />
           </span>
           <h1 className="resultado-agendamento-titulo">{titulo}</h1>

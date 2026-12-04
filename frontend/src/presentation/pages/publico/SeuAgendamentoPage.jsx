@@ -95,7 +95,7 @@ export default function SeuAgendamentoPage() {
       </header>
 
       <main className="seu-agendamento-conteudo">
-        <section className="seu-agendamento-secao">
+        <section className="seu-agendamento-secao mov-aparece">
           <StatusBadge status="confirmado" />
           <p className="seu-agendamento-texto">Segunda, 9 de novembro</p>
           <p className="seu-agendamento-texto-2">17:00 – {servico.fim}</p>

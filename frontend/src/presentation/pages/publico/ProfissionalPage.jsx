@@ -35,7 +35,7 @@ export default function ProfissionalPage() {
 
   return (
     <div className="profissional">
-      <main className="profissional-conteudo">
+      <main className="profissional-conteudo mov-lista">
         <header className="profissional-cabecalho">
           <span className="profissional-rotulo">{PROFISSIONAL.iniciais}</span>
           <div className="profissional-bloco">
@@ -72,7 +72,7 @@ export default function ProfissionalPage() {
             </div>
           </section>
         ) : (
-          <section className="profissional-secao-3">
+          <section className="profissional-secao-3 mov-brilho">
             <div className="profissional-bloco-4">
               <p className="profissional-texto-5">Próximo horário livre</p>
               <p className="profissional-texto-6">{PROFISSIONAL.proximoLivre}</p>

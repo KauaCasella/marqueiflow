@@ -11,6 +11,7 @@ import { acharCliente } from "@/presentation/components/clientes/clientesExemplo
 import { Button } from "@/presentation/components/ui/Button";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
+import { NumeroAnimado } from "@/presentation/components/ui/NumeroAnimado";
 import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
 import { cn } from "@/presentation/utils/cn";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
@@ -92,7 +93,9 @@ export default function ClientePage() {
           {numeros.map((n, i) => (
             <div key={n.rotulo} className={cn("cliente-bloco-3", i > 0 && "cliente-bloco-i")}>
               <dt className="cliente-termo">{n.rotulo}</dt>
-              <dd className="cliente-valor">{n.valor}</dd>
+              <dd className="cliente-valor">
+                <NumeroAnimado texto={String(n.valor)} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -113,7 +116,7 @@ export default function ClientePage() {
             <h2 className={TITULO}>Histórico</h2>
             <p className="cliente-texto-4">{cliente.visitas} visitas</p>
           </div>
-          <ListGroup inset>
+          <ListGroup inset className="mov-lista">
             {HISTORICO.map((h) => (
               <p key={h.data} className="cliente-texto-5">
                 <span className="cliente-rotulo-2">{h.data}</span>

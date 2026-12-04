@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button } from "@/presentation/components/ui/Button";
 import { Toast } from "@/presentation/components/ui/Toast";
+import { cn } from "@/presentation/utils/cn";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { LinksLegais } from "@/presentation/components/legal/LinksLegais";
 import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
@@ -36,9 +37,9 @@ export default function AgendamentoProntoPage() {
 
   return (
     <div className="agendamento-pronto">
-      <main className="agendamento-pronto-conteudo">
+      <main className="agendamento-pronto-conteudo mov-lista">
         <header className="agendamento-pronto-cabecalho">
-          <span className="agendamento-pronto-rotulo">
+          <span className="agendamento-pronto-rotulo mov-sucesso">
             <img src={checkIcon} alt="" width={28} height={28} />
           </span>
           <h1 className="agendamento-pronto-titulo">
@@ -72,8 +73,14 @@ export default function AgendamentoProntoPage() {
             <p className="agendamento-pronto-titulo">R$ 18</p>
             <div className="agendamento-pronto-bloco-2">
               <span className="agendamento-pronto-rotulo-5">{CHAVE_PIX}</span>
-              <button type="button" onClick={copiarChave} className="agendamento-pronto-botao">
-                Copiar
+              <button
+                type="button"
+                onClick={copiarChave}
+                className={cn("agendamento-pronto-botao", copiado && "agendamento-pronto-copiado")}
+              >
+                <span key={String(copiado)} className="troca-suave">
+                  {copiado ? "Copiado ✓" : "Copiar"}
+                </span>
               </button>
             </div>
             <p className="agendamento-pronto-texto-3">

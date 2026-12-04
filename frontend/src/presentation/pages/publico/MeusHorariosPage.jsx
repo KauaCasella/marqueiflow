@@ -24,7 +24,7 @@ const ANTERIORES = [
 export default function MeusHorariosPage() {
   return (
     <div className="meus-horarios">
-      <main className="meus-horarios-conteudo">
+      <main className="meus-horarios-conteudo mov-lista">
         <header className="meus-horarios-cabecalho">
           <h1 className="meus-horarios-titulo">Meus horários</h1>
           <p className="meus-horarios-texto">Salvos neste celular. Sem senha.</p>

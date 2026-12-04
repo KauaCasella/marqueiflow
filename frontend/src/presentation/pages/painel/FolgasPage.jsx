@@ -1,6 +1,7 @@
 // AJ-06 — Ajustes › Folgas e bloqueios (só a tela; dados de exemplo do Figma 16b)
 // Tocar num bloqueio abre o modal para editar ou remover; remover tira da lista só na tela.
 import { useState } from "react";
+import { trocarComTransicao } from "@/presentation/utils/transicoes";
 import { useNavigate } from "react-router";
 import { MolduraAjustes } from "@/presentation/components/ajustes/MolduraAjustes";
 import { BloquearHorarioSheet } from "@/presentation/components/folgas/BloquearHorarioSheet";
@@ -58,13 +59,16 @@ export default function FolgasPage() {
     setEditando(true);
   };
 
+  // O bloqueio removido encolhe e some; os de baixo sobem para o lugar.
   const remover = () => {
-    setGrupos((gs) =>
-      gs
-        .map((g) => ({ ...g, itens: g.itens.filter((i) => i.id !== escolhido.id) }))
-        .filter((g) => g.itens.length > 0),
-    );
     setEditando(false);
+    trocarComTransicao(() =>
+      setGrupos((gs) =>
+        gs
+          .map((g) => ({ ...g, itens: g.itens.filter((i) => i.id !== escolhido.id) }))
+          .filter((g) => g.itens.length > 0),
+      ),
+    );
   };
 
   return (
@@ -80,13 +84,17 @@ export default function FolgasPage() {
           <h1 className="folgas-titulo">Folgas e bloqueios</h1>
         </header>
 
-        <main className="folgas-conteudo">
+        <main className="folgas-conteudo mov-lista">
           <p className="folgas-texto">
             Os horários bloqueados somem do seu link. Quem já marcou não é afetado.
           </p>
 
           {grupos.map((g) => (
-            <section key={g.id} className="folgas-secao">
+            <section
+              key={g.id}
+              className="folgas-secao"
+              style={{ viewTransitionName: `folgas-${g.id}` }}
+            >
               <h2 className="folgas-subtitulo">{g.titulo}</h2>
               <ListGroup inset>
                 {g.itens.map((item) => (
@@ -95,6 +103,7 @@ export default function FolgasPage() {
                     type="button"
                     onClick={() => editar(item)}
                     className="folgas-botao"
+                    style={{ viewTransitionName: `folga-${item.id}` }}
                   >
                     <span className="folgas-rotulo">
                       <span

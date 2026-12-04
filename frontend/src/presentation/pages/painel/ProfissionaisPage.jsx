@@ -16,7 +16,7 @@ export default function ProfissionaisPage() {
       titulo="Profissionais"
       descricao="Quem atende no seu negócio. Toque em alguém para mudar serviços e horários."
     >
-      <ListGroup inset>
+      <ListGroup inset className="mov-lista">
         {EQUIPE.map((p) => (
           <Link key={p.id} to={`/painel/ajustes/profissionais/${p.id}`} className="equipe-linha">
             <span className="equipe-avatar" aria-hidden="true">

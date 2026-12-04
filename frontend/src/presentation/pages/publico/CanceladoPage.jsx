@@ -12,7 +12,7 @@ export default function CanceladoPage() {
 
   return (
     <ResultadoAgendamento
-      selo={{ icone: fecharIcon, className: "cancelado-estilo" }}
+      selo={{ icone: fecharIcon, className: "cancelado-estilo", animacao: "mov-discreto" }}
       titulo="Horário cancelado."
       texto="O horário voltou para a agenda do Rafa e ele foi avisado."
       linhas={[

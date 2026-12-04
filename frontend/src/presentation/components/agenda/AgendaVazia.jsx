@@ -48,7 +48,7 @@ export function AgendaVazia() {
 
   // Celular: o convite em cima e os passos embaixo. Computador: passos à esquerda, convite à direita.
   return (
-    <div className="agenda-vazia-colunas">
+    <div className="agenda-vazia-colunas mov-aparece">
       <section className="agenda-vazia">
         <h2 className="agenda-vazia-subtitulo">Nenhum horário marcado ainda.</h2>
         <p className="agenda-vazia-texto">
@@ -78,7 +78,7 @@ export function AgendaVazia() {
           </p>
         </div>
 
-        <ListGroup dividerClassName="agenda-vazia-lista-divisoria">
+        <ListGroup dividerClassName="agenda-vazia-lista-divisoria" className="mov-lista">
           {passos.map((passo) => (
             <div key={passo.id} className="agenda-vazia-bloco-3">
               {passo.feito ? (

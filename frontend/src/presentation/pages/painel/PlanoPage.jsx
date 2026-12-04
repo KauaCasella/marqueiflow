@@ -38,7 +38,7 @@ export default function PlanoPage() {
 
           <section className="plano-secao-2">
             <h2 className="plano-subtitulo-2">O que está incluído</h2>
-            <ListGroup dividerClassName="plano-lista-divisoria">
+            <ListGroup dividerClassName="plano-lista-divisoria" className="mov-lista">
               {INCLUIDO.map((item) => (
                 <div key={item} className="plano-bloco">
                   <span className="plano-rotulo">

@@ -182,7 +182,7 @@ export default function AgendaHojePage() {
         </>
       )}
 
-      <MenuNovo />
+      <MenuNovo destacar={vazia} />
       <AvisoNovoAgendamento
         aberto={aviso}
         onFechar={fecharAviso}

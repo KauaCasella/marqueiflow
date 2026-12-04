@@ -11,7 +11,10 @@ import setaIcon from "@/presentation/assets/icons/seta-direita-16-clara.svg";
  */
 export function SemanaDias({ dias }) {
   return (
-    <ListGroup dividerClassName="semana-dias-lista-divisoria" className="semana-dias-lista">
+    <ListGroup
+      dividerClassName="semana-dias-lista-divisoria"
+      className="semana-dias-lista mov-lista"
+    >
       {dias.map((d) => (
         <Link
           key={d.id}

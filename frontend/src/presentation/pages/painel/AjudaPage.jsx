@@ -72,7 +72,7 @@ export default function AjudaPage() {
       />
 
       {lista.length > 0 ? (
-        <ul className="ajuda-lista">
+        <ul className="ajuda-lista mov-lista">
           {lista.map((d) => {
             const estaAberta = aberta === d.id;
             const respostaId = `${base}-${d.id}`;
@@ -86,19 +86,28 @@ export default function AjudaPage() {
                   className="ajuda-pergunta"
                 >
                   {d.pergunta}
-                  <img src={estaAberta ? menosIcon : maisIcon} alt="" width={16} height={16} />
+                  <img
+                    src={estaAberta ? menosIcon : maisIcon}
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="mov-seta"
+                  />
                 </button>
-                {estaAberta && (
-                  <p id={respostaId} className="ajuda-resposta">
-                    {d.resposta}
-                  </p>
-                )}
+                {/* A resposta abre e fecha deslizando (a altura anima); fechada, fica fora do leitor. */}
+                <div className="mov-altura" data-aberto={estaAberta} inert={!estaAberta}>
+                  <div className="mov-altura-dentro">
+                    <p id={respostaId} className="ajuda-resposta">
+                      {d.resposta}
+                    </p>
+                  </div>
+                </div>
               </li>
             );
           })}
         </ul>
       ) : (
-        <p className="ajuda-vazio">Nenhuma dúvida com “{busca.trim()}”.</p>
+        <p className="ajuda-vazio mov-aparece">Nenhuma dúvida com “{busca.trim()}”.</p>
       )}
 
       <section className="ajuda-suporte">
