@@ -526,8 +526,32 @@
     line-height: normal;
   }
 
-  .painel-da-marca-logo {
+  /* Logo clicável: leva para a landing. Área de clique um pouco maior que o texto. */
+  .painel-da-marca-link {
     align-self: flex-start;
+    margin: -8px;
+    border-radius: 10px;
+    padding: 8px;
+    transition:
+      background-color 120ms ease-out,
+      transform 120ms ease-out;
+  }
+
+  .painel-da-marca-link:hover {
+    background-color: rgb(255 255 255 / 0.08);
+  }
+
+  .painel-da-marca-link:active {
+    transform: scale(0.97);
+  }
+
+  .painel-da-marca-link:focus-visible {
+    outline: 2px solid var(--color-surface);
+    outline-offset: 2px;
+  }
+
+  .painel-da-marca-logo {
+    display: block;
     font-size: 24px;
     letter-spacing: -0.04em;
     color: var(--color-surface);

@@ -1,6 +1,7 @@
 // Painel escuro à esquerda das telas de entrada no computador (Figma · Telas — Profissional (Desktop)
 // · 1 · Entrada e cadastro · Painel da marca). No celular não aparece.
 // A agenda e o aviso são só ilustração (componente "Vitrine da agenda" do Figma).
+import { Link } from "react-router";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
 import cadeadoIcon from "@/presentation/assets/icons/cadeado-20-claro.svg";
@@ -51,7 +52,14 @@ function VitrineDaAgenda() {
 export function PainelDaMarca() {
   return (
     <aside className="painel-da-marca">
-      <Logo as="p" className="painel-da-marca-logo" />
+      {/* A logo leva de volta para a página inicial (landing), como no celular. */}
+      <Link
+        to="/"
+        aria-label="MarqueiFlow, voltar para a página inicial"
+        className="painel-da-marca-link"
+      >
+        <Logo as="span" className="painel-da-marca-logo" />
+      </Link>
 
       <div className="painel-da-marca-meio">
         <p className="painel-da-marca-frase">Sua agenda cheia, sem ficar trocando mensagem.</p>
