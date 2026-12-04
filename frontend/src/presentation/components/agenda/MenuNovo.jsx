@@ -1,9 +1,10 @@
 // 08c — Botão + flutuante da agenda e o menu do que dá para criar (só a tela).
-// Agendamento e Bloqueio abrem os modais que já existem (P2 e P4). Cliente, Serviço, Profissional e
-// Entrada/saída levam para a tela mais próxima até os modais deles (P10, P5, 13j, P11) ficarem prontos.
+// Agendamento, Bloqueio e Entrada/saída abrem os modais (P2, P4 e P11). Cliente, Serviço e Profissional
+// levam para a tela mais próxima até os modais deles (P10, P5 e 13j) ficarem prontos.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { BloquearHorarioSheet } from "@/presentation/components/folgas/BloquearHorarioSheet";
+import { RegistrarFinanceiroSheet } from "@/presentation/components/financeiro/RegistrarFinanceiroSheet";
 import { cn } from "@/presentation/utils/cn";
 import maisIcon from "@/presentation/assets/icons/mais-22-branco.svg";
 import fecharIcon from "@/presentation/assets/icons/fechar-20.svg";
@@ -55,7 +56,6 @@ const ITENS = [
     titulo: "Entrada / saída",
     texto: "Registrar no financeiro",
     icone: financeiroIcon,
-    to: "/painel/resumo",
   },
 ];
 
@@ -134,6 +134,7 @@ export function MenuNovo() {
 
       <NovoAgendamentoSheet open={modal === "agendamento"} onClose={() => setModal(null)} />
       <BloquearHorarioSheet open={modal === "bloqueio"} onClose={() => setModal(null)} />
+      <RegistrarFinanceiroSheet open={modal === "financeiro"} onClose={() => setModal(null)} />
     </>
   );
 }

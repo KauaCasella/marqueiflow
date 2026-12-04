@@ -2,7 +2,9 @@
 // As setas trocam entre 3 meses de exemplo; novembro (o atual) é o último, então a seta da direita
 // fica apagada nele. No gráfico, tocar numa barra mostra o número daquele dia.
 import { Fragment, useState } from "react";
+import { Link } from "react-router";
 import { cn } from "@/presentation/utils/cn";
+import { SALDO_DO_MES } from "@/presentation/components/financeiro/financeiroExemplo";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { DiasMaisCheios } from "@/presentation/components/resumo/DiasMaisCheios";
 import { IconButton } from "@/presentation/components/ui/IconButton";
@@ -10,6 +12,8 @@ import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { ListRow } from "@/presentation/components/ui/ListRow";
 import setaEsquerda from "@/presentation/assets/icons/seta-esquerda-16.svg";
 import setaDireita from "@/presentation/assets/icons/seta-direita-16.svg";
+import cartaoIcon from "@/presentation/assets/icons/cartao-18.svg";
+import setaIcon from "@/presentation/assets/icons/seta-direita-18-cinza.svg";
 
 // Exemplo até existir back-end.
 const MESES = [
@@ -150,6 +154,20 @@ export default function ResumoPage() {
             ))}
           </ListGroup>
         </section>
+
+        {/* 12b — leva para as entradas e saídas. Só há exemplo do mês atual (novembro). */}
+        {indice === MESES.length - 1 && (
+          <Link to="/painel/resumo/financeiro" className="resumo-financeiro">
+            <span className="resumo-financeiro-icone" aria-hidden="true">
+              <img src={cartaoIcon} alt="" width={18} height={18} />
+            </span>
+            <span className="resumo-financeiro-texto">
+              <span className="resumo-financeiro-titulo">Entradas e saídas</span>
+              <span className="resumo-financeiro-detalhe">{SALDO_DO_MES}</span>
+            </span>
+            <img src={setaIcon} alt="" width={18} height={18} />
+          </Link>
+        )}
       </div>
     </PainelLayout>
   );

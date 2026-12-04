@@ -5,6 +5,7 @@ import {
   ClientePage,
   ClientesPage,
   DiaPage,
+  FinanceiroPage,
   FolgasPage,
   HorariosPage,
   MesPage,
@@ -28,6 +29,7 @@ export const painelRoutes = [
   { path: "/painel/clientes", element: <ClientesPage /> }, // CLT-01
   { path: "/painel/clientes/:id", element: <ClientePage /> }, // CLT-02
   { path: "/painel/resumo", element: <ResumoPage /> }, // RES-01
+  { path: "/painel/resumo/financeiro", element: <FinanceiroPage /> }, // 12b
   { path: "/painel/ajustes", element: <AjustesPage /> }, // AJ-01
   { path: "/painel/ajustes/servicos", element: <ServicosPage /> }, // AJ-02
   { path: "/painel/ajustes/servicos/:id", element: <ServicoPage /> }, // AJ-03
