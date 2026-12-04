@@ -6,6 +6,8 @@ import clientes from "@/presentation/assets/icons/aba-clientes.svg";
 import clientesAtiva from "@/presentation/assets/icons/aba-clientes-ativa.svg";
 import resumo from "@/presentation/assets/icons/aba-resumo.svg";
 import resumoAtiva from "@/presentation/assets/icons/aba-resumo-ativa.svg";
+import whatsapp from "@/presentation/assets/icons/aba-whatsapp.svg";
+import whatsappAtiva from "@/presentation/assets/icons/aba-whatsapp-ativa.svg";
 import ajustes from "@/presentation/assets/icons/aba-ajustes.svg";
 import ajustesAtiva from "@/presentation/assets/icons/aba-ajustes-ativa.svg";
 
@@ -19,6 +21,13 @@ export const ABAS_PAINEL = [
     iconeAtivo: clientesAtiva,
   },
   { id: "resumo", label: "Resumo", to: "/painel/resumo", icone: resumo, iconeAtivo: resumoAtiva },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    to: "/painel/whatsapp",
+    icone: whatsapp,
+    iconeAtivo: whatsappAtiva,
+  },
   {
     id: "ajustes",
     label: "Ajustes",

@@ -1,6 +1,8 @@
 // AG-01 — Agenda de hoje (só a tela; dados de exemplo do Figma)
 // /painel mostra o dia com atendimentos; /painel?estado=vazia, o primeiro dia sem nenhum;
 // /painel?estado=notificacao, o aviso de um agendamento que acabou de chegar.
+// /painel?ver=calendario mostra o dia numa grade de horários (Figma 08b): no celular uma coluna só,
+// no computador uma coluna por profissional.
 import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
@@ -11,8 +13,18 @@ import { AvisoNovoAgendamento } from "@/presentation/components/agenda/AvisoNovo
 import { DetalhesAgendamentoSheet } from "@/presentation/components/agenda/DetalhesAgendamentoSheet";
 import { NovoAgendamentoSheet } from "@/presentation/components/agenda/NovoAgendamentoSheet";
 import { LembreteSheet } from "@/presentation/components/agenda/LembreteSheet";
-import { IconButton } from "@/presentation/components/ui/IconButton";
-import maisIcon from "@/presentation/assets/icons/mais-20.svg";
+import { AgendaTopo } from "@/presentation/components/agenda/AgendaTopo";
+import { VisaoAgenda } from "@/presentation/components/agenda/VisaoAgenda";
+import { MenuNovo } from "@/presentation/components/agenda/MenuNovo";
+import { AgendaGrade } from "@/presentation/components/agenda/AgendaGrade";
+import {
+  AGORA,
+  DIA_HOJE,
+  DIA_RESUMO,
+  PAUSA,
+  PROFISSIONAIS,
+} from "@/presentation/components/agenda/calendarioExemplo";
+import { useComputador } from "@/presentation/utils/useComputador";
 
 // Exemplo até existir back-end.
 // detalhes: o que aparece no modal P1 ao tocar no atendimento.
@@ -93,6 +105,8 @@ const NOVO = {
 export default function AgendaHojePage() {
   const [params] = useSearchParams();
   const vazia = params.get("estado") === "vazia";
+  const calendario = params.get("ver") === "calendario";
+  const computador = useComputador();
   const [aberto, setAberto] = useState(null);
   // P2: null = fechado; senão, o horário que já vem escolhido.
   const [novoEm, setNovoEm] = useState(null);
@@ -102,29 +116,43 @@ export default function AgendaHojePage() {
   const fecharAviso = useCallback(() => setAviso(false), []);
 
   return (
-    <PainelLayout aba="agenda">
-      <header className="agenda-hoje-cabecalho">
-        <div className="agenda-hoje-bloco">
-          <p className="agenda-hoje-texto">Segunda, 9 de novembro</p>
-          <h1 className="agenda-hoje-titulo">Hoje</h1>
-        </div>
-        <IconButton
-          icon={maisIcon}
-          label="Novo agendamento"
-          onClick={() => setNovoEm("17:30")}
-          className="agenda-hoje-botao-icone"
-        />
-      </header>
+    <PainelLayout aba="agenda" calendario className="agenda-painel-layout">
+      <AgendaTopo subtitulo="Segunda, 9 de novembro" titulo="Hoje" />
+      {!vazia && <VisaoAgenda ativa="dia" modo={calendario ? "calendario" : "lista"} />}
 
       {vazia ? (
         <AgendaVazia />
+      ) : calendario ? (
+        <>
+          <p className="agenda-hoje-texto-2">{DIA_RESUMO}</p>
+          <AgendaGrade
+            variante="dia"
+            agora={AGORA}
+            pausa={PAUSA}
+            onAbrir={(e) => setAberto(paraDetalhes(e))}
+            colunas={
+              computador
+                ? PROFISSIONAIS.map((p) => ({
+                    id: p.id,
+                    rotulo: p.nome,
+                    cabecalho: (
+                      <>
+                        <span className="grade-avatar">{p.iniciais}</span>
+                        {p.nome}
+                      </>
+                    ),
+                    eventos: DIA_HOJE.filter((e) => e.prof === p.id),
+                  }))
+                : [{ id: "hoje", rotulo: "Hoje", eventos: DIA_HOJE }]
+            }
+          />
+        </>
       ) : (
         <>
           <p className="agenda-hoje-texto-2">
             6 atendimentos · R$ 340 previstos · 1 sinal pendente
           </p>
 
-          {/* Celular: o próximo em cima e a lista embaixo. Computador: lista à esquerda, próximo à direita. */}
           <div className="agenda-hoje-colunas">
             <div className="agenda-hoje-lateral">
               <ProximoAtendimento
@@ -154,6 +182,7 @@ export default function AgendaHojePage() {
         </>
       )}
 
+      <MenuNovo />
       <AvisoNovoAgendamento
         aberto={aviso}
         onFechar={fecharAviso}

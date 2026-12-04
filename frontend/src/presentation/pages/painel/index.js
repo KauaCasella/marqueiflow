@@ -12,3 +12,6 @@ export { default as ResumoPage } from "./ResumoPage";
 export { default as SemanaPage } from "./SemanaPage";
 export { default as ServicoPage } from "./ServicoPage";
 export { default as ServicosPage } from "./ServicosPage";
+export { default as MesPage } from "./MesPage";
+export { default as NotificacoesPage } from "./NotificacoesPage";
+export { default as WhatsAppPage } from "./WhatsAppPage";

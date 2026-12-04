@@ -3478,31 +3478,6 @@
   }
 }
 
-/*
- * Agenda de hoje: lista à esquerda e o próximo atendimento numa coluna de 400 px à direita.
- * Só a partir de 1200 px; entre 1024 e 1199 a lista ficaria espremida, então fica um embaixo
- * do outro, como no celular.
- */
-@media (min-width: 1200px) {
-  .agenda-hoje-colunas {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 32px;
-  }
-
-  .agenda-hoje-colunas .agenda-hoje-secao {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .agenda-hoje-lateral {
-    display: block;
-    order: 2;
-    width: 400px;
-    flex-shrink: 0;
-  }
-}
-
 /* ---------- Agenda vazia e semana no computador ---------- */
 /* Celular: a caixa das colunas não conta no layout (convite em cima, passos embaixo, como antes). */
 .agenda-vazia-colunas {
@@ -3836,5 +3811,1469 @@
 
   .moldura-ajustes .servico-form-botao-2 {
     height: 52px;
+  }
+}
+
+/* ================================================================
+ * Agenda nova (Figma 2026-12: 08b dia, 08c menu do +, 08d notificações, 08e compartilhar,
+ * 10b semana, 10c/10d mês e o painel lateral do calendário no computador).
+ * ================================================================ */
+
+/* ---------- components/agenda/AgendaTopo.jsx ---------- */
+.agenda-painel-layout {
+  gap: 18px;
+}
+
+.agenda-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.agenda-topo-textos {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.agenda-topo-data {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.agenda-topo-titulo {
+  font-size: 32px;
+  --tw-leading: 1.1;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.96px;
+  color: var(--color-ink);
+}
+
+.agenda-topo-botoes {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+/* Sino: mesmo desenho do botão redondo, com o número de não lidas no canto. */
+.agenda-topo-sino {
+  position: relative;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  transition: transform 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.agenda-topo-sino:active {
+  transform: scale(0.97);
+}
+
+.agenda-topo-sino:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.agenda-topo-contador {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: flex;
+  min-width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--color-paper);
+  background-color: var(--color-accent);
+  padding-inline: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-surface);
+}
+
+/* ---------- components/agenda/VisaoAgenda.jsx (Dia/Semana/Mês + lista ou calendário) ---------- */
+.visao-agenda-linha {
+  display: flex;
+  gap: 8px;
+}
+
+.visao-agenda-linha > .visao-agenda:first-child {
+  flex: 1;
+}
+
+.visao-agenda-modo-link {
+  width: 40px;
+  flex: none;
+}
+
+/* ---------- components/agenda/AgendaGrade.jsx ---------- */
+.grade {
+  --hora: 48px;
+  --eixo: 44px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grade-semana {
+  --hora: 40px;
+  --eixo: 38px;
+}
+
+.grade-cabecalhos {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+  padding-left: var(--eixo);
+  padding-bottom: 6px;
+}
+
+.grade-cabecalho {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.grade-avatar {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.grade-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.grade-data-semana {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.grade-data-numero {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.grade-data-hoje {
+  background-color: var(--color-ink);
+}
+
+.grade-data-hoje .grade-data-semana,
+.grade-data-hoje .grade-data-numero {
+  color: var(--color-surface);
+}
+
+.grade-corpo {
+  display: flex;
+  padding-block: 8px;
+}
+
+.grade-horas,
+.grade-colunas {
+  position: relative;
+  height: calc(var(--horas) * var(--hora));
+}
+
+.grade-horas {
+  width: var(--eixo);
+  flex-shrink: 0;
+}
+
+.grade-hora {
+  position: absolute;
+  top: calc(var(--pos) * var(--hora));
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.grade-colunas {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+}
+
+.grade-linha {
+  position: absolute;
+  top: calc(var(--pos) * var(--hora));
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-line);
+  pointer-events: none;
+}
+
+.grade-coluna {
+  position: relative;
+  min-width: 0;
+}
+
+/* Semana e dia por profissional: uma linha fina separa as colunas. */
+.grade-semana .grade-coluna,
+.grade-cabecalhos ~ .grade-corpo .grade-coluna {
+  border-left: 1px solid var(--color-line);
+}
+
+.grade-fechado {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--color-ink-3);
+  writing-mode: vertical-rl;
+}
+
+.grade-bloco,
+.grade-pausa {
+  position: absolute;
+  top: calc(var(--pos) * var(--hora) + 1px);
+  height: calc(var(--tam) * var(--hora) - 2px);
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.grade-bloco {
+  left: calc(var(--faixa) / var(--faixas) * 100% + 3px);
+  display: flex;
+  width: calc(100% / var(--faixas) - 6px);
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  border-left: 3px solid var(--color-success);
+  background-color: var(--color-success-soft);
+  padding: 0 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: filter 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grade-bloco:hover {
+  filter: brightness(0.97);
+}
+
+.grade-bloco:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
+}
+
+.grade-bloco-longo {
+  justify-content: flex-start;
+  padding-top: 6px;
+}
+
+.grade-bloco-aguardando {
+  border-left-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.grade-bloco-nome {
+  overflow: hidden;
+  font-size: 13px;
+  --tw-leading: 1.25;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grade-bloco-hora {
+  font-variant-numeric: tabular-nums;
+}
+
+.grade-bloco-detalhe {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--color-ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pausa (almoço): caixa tracejada, sem cor de atendimento. */
+.grade-pausa {
+  right: 3px;
+  left: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px dashed var(--color-ink-3);
+  border-left: 3px solid var(--color-ink-3);
+  padding: 6px 8px;
+}
+
+/* No dia, a pausa fica por cima das colunas (fora delas), de ponta a ponta. */
+.grade-pausa-larga {
+  z-index: 1;
+  background-color: color-mix(in oklab, var(--color-paper) 85%, transparent);
+}
+
+/* Linha de agora: laranja, com uma bolinha na ponta. */
+.grade-agora {
+  position: absolute;
+  top: calc(var(--pos) * var(--hora) - 1px);
+  right: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  pointer-events: none;
+}
+
+.grade-coluna:first-of-type .grade-agora::before {
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  content: "";
+}
+
+/* Semana no celular: as colunas são estreitas, então os blocos ficam só com a cor. */
+@media (max-width: 1023px) {
+  .grade-semana .grade-bloco {
+    left: calc(var(--faixa) / var(--faixas) * 100% + 2px);
+    width: calc(100% / var(--faixas) - 4px);
+    border-radius: 4px;
+    padding: 0;
+  }
+
+  .grade-semana .grade-bloco > *,
+  .grade-semana .grade-pausa {
+    font-size: 0;
+  }
+
+  .grade-semana .grade-bloco > * {
+    display: none;
+  }
+
+  .grade-semana .grade-pausa {
+    right: 2px;
+    left: 2px;
+    padding: 0;
+  }
+
+  .grade-semana .grade-data {
+    padding: 4px 6px;
+  }
+}
+
+/* ---------- components/agenda/MesCalendario.jsx ---------- */
+.mes-calendario {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.mes-calendario-semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.mes-calendario-semana + .mes-calendario-semana {
+  border-top: 1px solid var(--color-line);
+}
+
+.mes-calendario-cabecalho {
+  padding-block: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.mes-dia {
+  display: flex;
+  min-width: 0;
+  min-height: 50px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mes-dia + .mes-dia {
+  border-left: 1px solid var(--color-line);
+}
+
+.mes-dia:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.mes-dia:disabled {
+  cursor: default;
+}
+
+.mes-dia-fechado {
+  background-color: var(--color-paper);
+}
+
+.mes-dia-numero {
+  display: flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mes-dia-passou .mes-dia-numero {
+  color: var(--color-ink-2);
+  font-weight: 500;
+}
+
+.mes-dia-fora .mes-dia-numero {
+  color: var(--color-ink-3);
+  font-weight: 400;
+}
+
+.mes-dia-escolhido .mes-dia-numero {
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+
+.mes-dia-hoje .mes-dia-numero {
+  background-color: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.mes-dia-pontos {
+  display: flex;
+  gap: 3px;
+}
+
+.mes-dia-pontos > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+}
+
+.mes-dia-passou .mes-dia-pontos > span {
+  background-color: var(--color-ink-3);
+}
+
+.mes-dia-pontos-cheio > span,
+.mes-dia-passou .mes-dia-pontos-cheio > span {
+  background-color: var(--color-accent);
+}
+
+/* Quantidade e barrinha: só no computador. */
+.mes-dia-texto,
+.mes-dia-barra {
+  display: none;
+}
+
+.mes-escolhido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  padding: 16px;
+}
+
+.mes-escolhido-titulo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.16px;
+  color: var(--color-ink);
+}
+
+.mes-escolhido-texto {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.mes-escolhido-link {
+  position: relative;
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.mes-escolhido-link::before {
+  position: absolute;
+  inset: -12px -8px;
+  content: "";
+}
+
+.mes-escolhido-link:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.mes-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--color-ink-2);
+}
+
+.mes-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mes-legenda-ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+}
+
+.mes-legenda-ponto-cheio {
+  background-color: var(--color-accent);
+}
+
+.mes-legenda-ponto-fechado {
+  border: 1px solid var(--color-ink-3);
+  background-color: transparent;
+}
+
+/* ---------- components/agenda/MesSemanas.jsx ---------- */
+.mes-semanas {
+  background-color: var(--color-surface);
+}
+
+.mes-semanas-divisoria {
+  padding-left: 0;
+}
+
+.mes-semanas-linha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 12px 14px 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mes-semanas-linha:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.mes-semanas-datas {
+  display: flex;
+  width: 48px;
+  height: 46px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--color-paper);
+}
+
+.mes-semanas-inicio {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mes-semanas-fim {
+  font-size: 11px;
+  color: var(--color-ink-2);
+}
+
+.mes-semanas-datas-atual {
+  background-color: var(--color-ink);
+}
+
+.mes-semanas-datas-atual .mes-semanas-inicio,
+.mes-semanas-datas-atual .mes-semanas-fim {
+  color: var(--color-surface);
+}
+
+.mes-semanas-meio {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mes-semanas-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mes-semanas-ocupacao {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.mes-semanas-vazia {
+  color: var(--color-ink-2);
+}
+
+.mes-semanas-valor {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.mes-semanas-barra {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--color-line);
+}
+
+.mes-semanas-barra-cheia {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background-color: var(--color-ink);
+}
+
+.mes-semanas-barra-passou {
+  background-color: var(--color-ink-3);
+}
+
+/* ---------- components/agenda/MenuNovo.jsx (botão + flutuante) ---------- */
+.menu-novo {
+  display: contents;
+  --direita: max(20px, calc((100vw - 430px) / 2 + 20px));
+  --embaixo: 96px;
+}
+
+.menu-novo-botao {
+  position: fixed;
+  right: var(--direita);
+  bottom: var(--embaixo);
+  z-index: 42;
+  display: flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  box-shadow: 0 8px 24px rgb(14 14 12 / 0.24);
+  cursor: pointer;
+  transition:
+    transform 160ms ease-out,
+    background-color 160ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-novo-botao:active {
+  transform: scale(0.94);
+}
+
+.menu-novo-botao:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.menu-novo[data-aberto] .menu-novo-botao {
+  background-color: var(--color-surface);
+}
+
+.menu-novo-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
+  animation: folha-fundo-entra 200ms ease-out;
+}
+
+.menu-novo-itens {
+  position: fixed;
+  right: var(--direita);
+  bottom: calc(var(--embaixo) + 56px + 12px);
+  z-index: 41;
+  display: flex;
+  width: min(284px, calc(100vw - 40px));
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 20px;
+  background-color: var(--color-surface);
+  padding: 8px;
+  box-shadow: 0 16px 48px rgb(14 14 12 / 0.18);
+  transform-origin: bottom right;
+  animation: menu-novo-abre 180ms ease-out;
+}
+
+@keyframes menu-novo-abre {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+}
+
+.menu-novo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+.menu-novo-item:hover,
+.menu-novo-item-destaque {
+  background-color: var(--color-paper);
+}
+
+.menu-novo-item:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.menu-novo-icone {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--color-paper);
+}
+
+.menu-novo-item-destaque .menu-novo-icone {
+  background-color: var(--color-ink);
+}
+
+.menu-novo-textos {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.menu-novo-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.menu-novo-texto {
+  font-size: 12px;
+  color: var(--color-ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-novo-itens,
+  .menu-novo-fundo {
+    animation: none;
+  }
+}
+
+/* ---------- components/agenda/CompartilharSheet.jsx ---------- */
+.compartilhar-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 14px;
+  background-color: var(--color-paper);
+  padding: 6px 6px 6px 16px;
+}
+
+.compartilhar-link-texto {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 15px;
+  color: var(--color-ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compartilhar-link-texto strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.compartilhar-link-copiar {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.compartilhar-lugares {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compartilhar-subtitulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.compartilhar-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.compartilhar-lugar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compartilhar-icone {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--color-paper);
+}
+
+.compartilhar-lugar-textos {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.compartilhar-lugar-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.compartilhar-lugar-texto {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.compartilhar-baixar {
+  position: relative;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  cursor: pointer;
+}
+
+.compartilhar-baixar::before {
+  position: absolute;
+  inset: -12px -8px;
+  content: "";
+}
+
+.compartilhar-link-copiar:focus-visible,
+.compartilhar-baixar:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.compartilhar-botoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ---------- components/agenda/ListaNotificacoes.jsx e pages/painel/NotificacoesPage.jsx ---------- */
+.notificacoes-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.notificacoes-titulo {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.44px;
+  color: var(--color-ink);
+}
+
+.notificacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notificacoes-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notificacoes-contagem {
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+
+.notificacoes-marcar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  cursor: pointer;
+}
+
+.notificacoes-marcar::before {
+  position: absolute;
+  inset: -12px -4px;
+  content: "";
+}
+
+.notificacoes-marcar:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.notificacoes-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notificacoes-subtitulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+.notificacoes-contador {
+  display: flex;
+  min-width: 20px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  padding-inline: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-surface);
+}
+
+.notificacoes-lista {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.notificacoes-lista-lidas {
+  background-color: transparent;
+}
+
+.notificacao {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 28px 14px 14px;
+}
+
+.notificacao + .notificacao {
+  border-top: 1px solid var(--color-line);
+}
+
+.notificacao-icone {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-paper);
+}
+
+.notificacao-lida .notificacao-icone {
+  background-color: transparent;
+}
+
+.notificacao-icone-laranja {
+  background-color: var(--color-accent-soft);
+}
+
+.notificacao-icone-vermelho {
+  background-color: color-mix(in oklab, var(--color-danger) 10%, var(--color-surface));
+}
+
+.notificacao-icone-verde,
+.notificacao-lida .notificacao-icone-verde {
+  background-color: var(--color-success-soft);
+}
+
+.notificacao-textos {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notificacao-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.notificacao-lida .notificacao-titulo {
+  color: var(--color-ink-2);
+}
+
+.notificacao-texto {
+  font-size: 14px;
+  --tw-leading: 1.4;
+  line-height: 1.4;
+  color: var(--color-ink-2);
+}
+
+.notificacao-quando {
+  font-size: 12px;
+  color: var(--color-ink-3);
+}
+
+.notificacao-ponto {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+}
+
+/* ---------- components/agenda/PainelCalendario.jsx (só no computador) ---------- */
+.painel-calendario {
+  display: none;
+}
+
+/* ---------- Agenda no computador ---------- */
+@media (min-width: 1024px) {
+  .agenda-topo-so-celular {
+    display: none;
+  }
+
+  /* Dia/Semana/Mês com largura fixa, como no Figma, em vez de ocupar a linha toda. */
+  .visao-agenda-linha > .visao-agenda:first-child {
+    width: 270px;
+    flex: none;
+  }
+
+  .menu-lateral-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .menu-lateral-sino {
+    margin-top: -8px;
+  }
+
+  .menu-lateral-sino .agenda-topo-contador {
+    border-color: var(--color-surface);
+  }
+
+  /* Hoje em lista: o próximo em cima e a lista embaixo, numa coluna só (Figma 2026-12). */
+  .agenda-painel-layout {
+    max-width: 900px;
+  }
+
+  .grade {
+    --hora: 52px;
+    --eixo: 48px;
+  }
+
+  .grade-semana {
+    --hora: 46px;
+  }
+
+  .grade-semana .grade-bloco {
+    left: calc(var(--faixa) / var(--faixas) * 100% + 2px);
+    width: calc(100% / var(--faixas) - 4px);
+    padding-inline: 6px;
+  }
+
+  .grade-semana .grade-bloco-nome {
+    font-size: 12px;
+  }
+
+  .grade-semana .grade-bloco-detalhe {
+    font-size: 11px;
+  }
+
+  .grade-fechado {
+    left: 8px;
+    transform: none;
+    writing-mode: horizontal-tb;
+  }
+
+  .grade-cabecalho {
+    justify-content: flex-start;
+    padding-left: 10px;
+  }
+
+  .grade-semana .grade-cabecalho {
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  /* Mês: cada dia com a quantidade e a barrinha; o dia escolhido de baixo fica só no celular. */
+  .mes-dia {
+    min-height: 88px;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 8px 10px;
+    text-align: left;
+  }
+
+  .mes-dia-numero {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .mes-dia-hoje .mes-dia-numero,
+  .mes-dia-escolhido .mes-dia-numero {
+    margin-left: -2px;
+  }
+
+  .mes-dia-pontos {
+    display: none;
+  }
+
+  .mes-dia-texto {
+    display: block;
+    font-size: 12px;
+    color: var(--color-ink-2);
+  }
+
+  .mes-dia-barra {
+    display: block;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background-color: var(--color-line);
+  }
+
+  .mes-dia-barra-cheia {
+    display: block;
+    height: 100%;
+    background-color: var(--color-ink);
+  }
+
+  .mes-dia-passou .mes-dia-barra-cheia {
+    background-color: var(--color-ink-3);
+  }
+
+  .mes-dia-barra-cheia.mes-dia-barra-laranja {
+    background-color: var(--color-accent);
+  }
+
+  .mes-calendario-cabecalho {
+    padding-left: 8px;
+    text-align: left;
+  }
+
+  .mes-escolhido {
+    display: none;
+  }
+
+  .mes-semanas {
+    max-width: 720px;
+  }
+
+  /* Botão + no canto de baixo, à esquerda do painel do calendário. */
+  .menu-novo {
+    --direita: 28px;
+    --embaixo: 28px;
+  }
+
+  .painel-layout:has(.painel-calendario:not([data-recolhido])) .menu-novo {
+    --direita: calc(300px + 28px);
+  }
+
+  /* Painel do calendário à direita. */
+  .painel-calendario {
+    position: sticky;
+    top: 0;
+    display: flex;
+    width: 300px;
+    height: 100dvh;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 14px;
+    border-left: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    padding: 28px 20px 24px;
+  }
+
+  .painel-calendario[data-recolhido] {
+    width: 0;
+    padding: 0;
+  }
+
+  .painel-calendario-recolher {
+    position: absolute;
+    top: 28px;
+    left: -14px;
+    z-index: 1;
+    display: flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    cursor: pointer;
+  }
+
+  .painel-calendario-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 8px;
+  }
+
+  .painel-calendario-titulo {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.17px;
+    color: var(--color-ink);
+  }
+
+  .painel-calendario-setas {
+    display: flex;
+    gap: 4px;
+  }
+
+  .painel-calendario-setas button {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    cursor: pointer;
+  }
+
+  .painel-calendario-setas button:hover {
+    background-color: var(--color-paper);
+  }
+
+  .painel-calendario-mes {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .painel-calendario-mes th {
+    height: 28px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-ink-2);
+  }
+
+  .painel-calendario-mes td {
+    height: 38px;
+    text-align: center;
+  }
+
+  .painel-calendario-dia {
+    position: relative;
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .painel-calendario-dia:hover:not(:disabled) {
+    background-color: var(--color-paper);
+  }
+
+  .painel-calendario-dia:disabled {
+    cursor: default;
+  }
+
+  .painel-calendario-dia-apagado {
+    color: var(--color-ink-3);
+  }
+
+  .painel-calendario-dia-hoje,
+  .painel-calendario-dia-hoje:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    font-weight: 700;
+    color: var(--color-surface);
+  }
+
+  .painel-calendario-dia .painel-calendario-ponto {
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .painel-calendario-ponto {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+  }
+
+  .painel-calendario-legenda {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 8px;
+    font-size: 12px;
+    color: var(--color-ink-2);
+  }
+
+  .painel-calendario-compartilhar {
+    margin-top: auto;
+    display: flex;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--color-line);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+  }
+
+  .painel-calendario-compartilhar:hover {
+    background-color: var(--color-paper);
+  }
+
+  .painel-calendario-recolher:focus-visible,
+  .painel-calendario-setas button:focus-visible,
+  .painel-calendario-dia:focus-visible,
+  .painel-calendario-compartilhar:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Notificações: gaveta à direita, da altura da tela. */
+  .folha-fundo:has(.folha-gaveta) {
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 0;
+  }
+
+  .folha.folha-gaveta {
+    height: 100dvh;
+    max-height: none;
+    max-width: 440px;
+    border-radius: 0;
+    padding: 24px;
+    animation: gaveta-entra 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .folha-fundo[data-estado="fechando"] .folha.folha-gaveta {
+    animation: gaveta-sai 160ms ease-in forwards;
+  }
+
+  @keyframes gaveta-entra {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes gaveta-sai {
+    to {
+      transform: translateX(100%);
+    }
   }
 }

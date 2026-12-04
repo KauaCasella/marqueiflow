@@ -42,7 +42,7 @@ export default function DiaPage() {
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
   return (
-    <PainelLayout aba="agenda" className="dia-painel-layout">
+    <PainelLayout aba="agenda" calendario className="dia-painel-layout">
       <header className="dia-cabecalho">
         <IconButton
           icon={voltarIcon}

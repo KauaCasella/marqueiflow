@@ -3,18 +3,23 @@
 import { Link } from "react-router";
 import { ABAS_PAINEL } from "@/presentation/components/painel/abasPainel";
 import { Logo } from "@/presentation/components/ui/Logo";
+import { BotaoNotificacoes } from "@/presentation/components/agenda/AgendaTopo";
 import { cn } from "@/presentation/utils/cn";
 import engrenagemIcon from "@/presentation/assets/icons/engrenagem-18.svg";
 
 // Exemplo até existir back-end.
 const PERFIL = { iniciais: "RB", nome: "Rafa Barber", plano: "Plano grátis" };
 
-export function MenuLateral({ ativa }) {
+/** onNotificacoes: o sino ao lado da logo abre as notificações. */
+export function MenuLateral({ ativa, onNotificacoes }) {
   return (
     <aside className="menu-lateral">
-      <Link to="/painel" aria-label="MarqueiFlow, agenda de hoje" className="menu-lateral-logo">
-        <Logo as="span" className="menu-lateral-logo-texto" />
-      </Link>
+      <div className="menu-lateral-topo">
+        <Link to="/painel" aria-label="MarqueiFlow, agenda de hoje" className="menu-lateral-logo">
+          <Logo as="span" className="menu-lateral-logo-texto" />
+        </Link>
+        <BotaoNotificacoes onClick={onNotificacoes} className="menu-lateral-sino" />
+      </div>
 
       <nav aria-label="Painel" className="menu-lateral-itens">
         {ABAS_PAINEL.map((aba) => {
