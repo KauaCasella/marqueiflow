@@ -3485,10 +3485,11 @@
 }
 
 @media (min-width: 1024px) {
-  /* Semana e um dia da semana: uma coluna de 720 px à esquerda, como no Figma. */
-  .semana-painel-layout,
-  .dia-painel-layout {
-    max-width: 816px;
+  /* Semana e um dia da semana: a tela ocupa o espaço até o painel do calendário, mas o conteúdo
+     em lista fica numa coluna de 720 px à esquerda, como no Figma; a grade usa a largura toda. */
+  .semana-painel-layout > :not(.grade),
+  .dia-painel-layout > :not(.grade) {
+    max-width: 720px;
   }
 }
 
@@ -4953,8 +4954,9 @@
     border-color: var(--color-surface);
   }
 
-  /* Hoje em lista: o próximo em cima e a lista embaixo, numa coluna só (Figma 2026-12). */
-  .agenda-painel-layout {
+  /* A tela da agenda ocupa todo o espaço entre o menu e o painel do calendário (a grade cresce
+     com a janela); só a lista de hoje fica com largura de leitura (Figma 2026-12). */
+  .agenda-hoje-colunas {
     max-width: 900px;
   }
 

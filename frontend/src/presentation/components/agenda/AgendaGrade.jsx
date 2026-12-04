@@ -50,7 +50,7 @@ function emFaixas(eventos) {
 export function AgendaGrade({
   colunas,
   inicio = 8,
-  fim = 19,
+  fim: fimPedido = 19,
   agora,
   agoraNaColuna,
   pausa,
@@ -58,6 +58,12 @@ export function AgendaGrade({
   onAbrir,
   className,
 }) {
+  // A grade vai até a hora cheia depois do último atendimento, para nenhum bloco passar do fim.
+  const ultimoFim = Math.max(
+    0,
+    ...colunas.flatMap((c) => c.eventos ?? []).map((e) => paraMinutos(e.inicio) + e.duracao),
+  );
+  const fim = Math.max(fimPedido, Math.ceil(ultimoFim / 60));
   const horas = Array.from({ length: fim - inicio + 1 }, (_, i) => inicio + i);
   const comCabecalho = colunas.some((c) => c.cabecalho);
   // Posição em "horas desde o início da grade": o CSS multiplica pela altura de uma hora.
