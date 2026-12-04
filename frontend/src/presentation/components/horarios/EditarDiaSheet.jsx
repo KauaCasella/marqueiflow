@@ -29,8 +29,18 @@ function CampoHora({ label, value, onChange }) {
   );
 }
 
-/** titulo: nome do dia por extenso (ex.: "Segunda-feira"). */
-export function EditarDiaSheet({ open, onClose, titulo }) {
+/**
+ * titulo: nome do dia por extenso (ex.: "Segunda-feira").
+ * descricao: texto embaixo do título (Ajustes usa o do Figma 16c).
+ * onFolga: quando existe, aparece "Fechar este dia (folga)" embaixo do botão (Figma 16c).
+ */
+export function EditarDiaSheet({
+  open,
+  onClose,
+  titulo,
+  descricao = "Defina quando você atende nesse dia.",
+  onFolga,
+}) {
   const [periodos, setPeriodos] = useState(PERIODOS_EXEMPLO);
   const [semana, setSemana] = useState(true);
 
@@ -51,12 +61,7 @@ export function EditarDiaSheet({ open, onClose, titulo }) {
   };
 
   return (
-    <BottomSheet
-      open={open}
-      onClose={onClose}
-      title={titulo}
-      description="Defina quando você atende nesse dia."
-    >
+    <BottomSheet open={open} onClose={onClose} title={titulo} description={descricao}>
       <form onSubmit={salvar} noValidate className="editar-dia">
         {periodos.map((p, i) => (
           <div
@@ -100,6 +105,11 @@ export function EditarDiaSheet({ open, onClose, titulo }) {
         <Button type="submit" className="editar-dia-salvar">
           Salvar horário
         </Button>
+        {onFolga && (
+          <button type="button" className="editar-dia-folga" onClick={onFolga}>
+            Fechar este dia (folga)
+          </button>
+        )}
       </form>
     </BottomSheet>
   );

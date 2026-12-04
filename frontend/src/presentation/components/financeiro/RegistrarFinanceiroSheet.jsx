@@ -49,15 +49,15 @@ export function RegistrarFinanceiroSheet({ open, onClose }) {
             options={TIPOS}
             value={tipo}
             onChange={trocarTipo}
-            className="financeiro-tipo"
+            className="segmentado-papel"
           />
           <TextField label="Valor" inputMode="decimal" placeholder="R$ 150,00" />
           <TextField
             label="Descrição"
             placeholder={tipo === "entrada" ? "Venda de pomada modeladora" : "Compra de lâminas"}
           />
-          <fieldset className="financeiro-grupo">
-            <legend className="financeiro-rotulo">Categoria</legend>
+          <fieldset className="grupo-escolha">
+            <legend className="grupo-escolha-rotulo">Categoria</legend>
             <ChoiceChips
               label="Categoria"
               options={opcoes(CATEGORIAS[tipo])}
@@ -66,8 +66,8 @@ export function RegistrarFinanceiroSheet({ open, onClose }) {
               comCheck
             />
           </fieldset>
-          <fieldset className="financeiro-grupo">
-            <legend className="financeiro-rotulo">Forma de pagamento</legend>
+          <fieldset className="grupo-escolha">
+            <legend className="grupo-escolha-rotulo">Forma de pagamento</legend>
             <ChoiceChips
               label="Forma de pagamento"
               options={opcoes(FORMAS_PAGAMENTO)}

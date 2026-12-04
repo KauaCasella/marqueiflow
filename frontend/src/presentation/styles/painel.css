@@ -2742,8 +2742,8 @@
   width: 100%;
 }
 
-/* ---------- pages/painel/PagamentoPage.jsx ---------- */
-.pagamento {
+/* ---------- components/ajustes/TelaAjustes.jsx ---------- */
+.tela-ajustes {
   margin-inline: auto;
   display: flex;
   width: 100%;
@@ -2754,7 +2754,7 @@
   padding-top: 12px;
 }
 
-.pagamento-cabecalho {
+.tela-ajustes-cabecalho {
   display: flex;
   height: 52px;
   align-items: center;
@@ -2762,7 +2762,7 @@
   padding-inline: 20px;
 }
 
-.pagamento-titulo {
+.tela-ajustes-titulo {
   flex: 1;
   font-size: 17px;
   font-weight: 600;
@@ -2770,32 +2770,36 @@
   color: var(--color-ink);
 }
 
-.pagamento-conteudo {
+.tela-ajustes-conteudo {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   padding-inline: 20px;
   padding-block: 16px;
 }
 
-.pagamento-texto {
+.tela-ajustes-descricao {
   font-size: 14px;
   --tw-leading: 1.45;
   line-height: 1.45;
   color: var(--color-ink-2);
 }
 
-.pagamento-rodape {
+.tela-ajustes-rodape {
   position: sticky;
   bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   background-color: var(--color-paper);
   padding-inline: 20px;
   padding-top: 12px;
   padding-bottom: 34px;
 }
 
-.pagamento-botao {
+.tela-ajustes-botao {
   width: 100%;
 }
 
@@ -3767,7 +3771,7 @@
   .moldura-ajustes-conteudo > .servicos,
   .moldura-ajustes-conteudo > .horarios,
   .moldura-ajustes-conteudo > .folgas,
-  .moldura-ajustes-conteudo > .pagamento,
+  .moldura-ajustes-conteudo > .tela-ajustes,
   .moldura-ajustes-conteudo > .servico-form-2 {
     margin-inline: 0;
     max-width: 720px;
@@ -3780,7 +3784,7 @@
   .moldura-ajustes .servicos-cabecalho,
   .moldura-ajustes .horarios-cabecalho,
   .moldura-ajustes .folgas-cabecalho,
-  .moldura-ajustes .pagamento-cabecalho,
+  .moldura-ajustes .tela-ajustes-cabecalho,
   .moldura-ajustes .servico-form-cabecalho {
     padding-inline: 0;
   }
@@ -3789,7 +3793,7 @@
   .moldura-ajustes .servicos-conteudo,
   .moldura-ajustes .horarios-conteudo,
   .moldura-ajustes .folgas-conteudo,
-  .moldura-ajustes .pagamento-conteudo,
+  .moldura-ajustes .tela-ajustes-conteudo,
   .moldura-ajustes .servico-form-conteudo {
     flex: none;
     gap: 20px;
@@ -3798,7 +3802,7 @@
 
   /* O botão de salvar vem logo depois do conteúdo, sem a barra fixa do celular. */
   .moldura-ajustes .horarios-rodape,
-  .moldura-ajustes .pagamento-rodape,
+  .moldura-ajustes .tela-ajustes-rodape,
   .moldura-ajustes .servico-form-rodape {
     position: static;
     border-top-width: 0;
@@ -5442,7 +5446,7 @@
   white-space: nowrap;
 }
 
-.financeiro-aviso {
+.aviso-info {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -5453,11 +5457,11 @@
   color: var(--color-ink-2);
 }
 
-.financeiro-aviso img {
+.aviso-info img {
   flex-shrink: 0;
 }
 
-.financeiro-aviso strong {
+.aviso-info strong {
   font-weight: 600;
 }
 
@@ -5481,15 +5485,15 @@
   gap: 16px;
 }
 
-.financeiro-tipo {
+.segmentado-papel {
   background-color: var(--color-paper);
 }
 
-.financeiro-tipo .segmentado-opcao-ativa {
+.segmentado-papel .segmentado-opcao-ativa {
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
 
-.financeiro-grupo {
+.grupo-escolha {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -5499,7 +5503,7 @@
   padding: 0;
 }
 
-.financeiro-rotulo {
+.grupo-escolha-rotulo {
   margin-bottom: 8px;
   padding: 0;
   font-size: 14px;
@@ -5598,5 +5602,1101 @@
 @media (max-width: 1023px) {
   .painel-layout:has(.financeiro-painel-layout) {
     padding-top: 0;
+  }
+}
+
+/* ================================================================
+ * Ajustes novos (Figma 2026-12: 13c empresa, 13d/13e/13j profissionais, 13f ajuda,
+ * 13g/13h/13i indique e ganhe, 13k Pix, 13l sinal, 16c–16e horários por pessoa).
+ * ================================================================ */
+
+/* ---------- components/ajustes/TelaAjustes.jsx (partes extras) ---------- */
+.tela-ajustes-nota {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.tela-ajustes-descricao strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.tela-ajustes-perigo {
+  height: 44px;
+  cursor: pointer;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-danger);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tela-ajustes-perigo:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Campo com nota cinza logo abaixo (6 px, mais perto que o espaço entre blocos). */
+.campo-com-nota {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---------- pages/painel/AjustesPage.jsx — cartão "Indique e ganhe" ---------- */
+.ajustes-indique {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 16px;
+  background-color: var(--color-ink);
+  padding: 16px;
+  transition: transform 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ajustes-indique:active {
+  transform: scale(0.98);
+}
+
+.ajustes-indique:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.ajustes-indique-icone {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+}
+
+.ajustes-indique-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ajustes-indique-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-surface);
+}
+
+.ajustes-indique-detalhe {
+  font-size: 13px;
+  color: var(--color-ink-3);
+}
+
+/* ---------- components/ui/PessoaChips.jsx ---------- */
+.pessoa-chip {
+  padding-left: 5px;
+}
+
+.pessoa-chip-avatar {
+  display: flex;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+/* ---------- pages/painel/EmpresaPage.jsx ---------- */
+.empresa-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  padding: 14px 16px;
+}
+
+.empresa-area-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.empresa-area-rotulo {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.empresa-area-valor {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ---------- pages/painel/ProfissionaisPage.jsx ---------- */
+.equipe-linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.equipe-linha:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.equipe-avatar {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.equipe-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.equipe-nome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.equipe-selo {
+  border-radius: 9999px;
+  background-color: var(--color-paper);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-ink-2);
+}
+
+.equipe-resumo {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-ink-2);
+}
+
+.equipe-adicionar {
+  width: 100%;
+}
+
+/* ---------- components/ajustes/ProfissionalForm.jsx ---------- */
+.profissional-form-servicos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profissional-form-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profissional-form-topo .grupo-escolha-rotulo {
+  margin-bottom: 0;
+}
+
+.profissional-form-linha {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.profissional-form-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profissional-form-nome {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.profissional-form-duracao {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.profissional-form-apagado .profissional-form-nome {
+  color: var(--color-ink-3);
+}
+
+.profissional-form-horario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  padding: 14px 16px;
+}
+
+.profissional-form-horario .horarios-rotulo {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  white-space: normal;
+}
+
+/* ---------- Horários por pessoa (16c–16e) ---------- */
+.horarios-ajustes-seguir {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+}
+
+.horarios-ajustes-seguir .horarios-semana-texto-3 {
+  white-space: normal;
+}
+
+.horarios-ajustes-dia {
+  align-items: flex-start;
+}
+
+.horarios-ajustes-dia > .interruptor,
+.horarios-ajustes-dia > .horarios-semana-texto,
+.horarios-ajustes-dia > .horarios-semana-texto-2 {
+  margin-top: 7px;
+}
+
+.horarios-ajustes-faixas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.horarios-ajustes-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.horarios-ajustes-subtitulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.horarios-ajustes-adicionar {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.horarios-ajustes-adicionar:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.editar-dia-folga {
+  height: 44px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.editar-dia-folga:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- pages/painel/PixPage.jsx ---------- */
+.pix-previa {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pix-previa-rotulo {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.pix-previa-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border: 1px dashed var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  padding: 16px;
+}
+
+.pix-previa-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.pix-previa-chave {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-ink-2);
+}
+
+.pix-previa-botao {
+  display: inline-flex;
+  margin-top: 8px;
+  align-items: center;
+  gap: 6px;
+  border-radius: 10px;
+  background-color: var(--color-ink);
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-surface);
+}
+
+/* ---------- pages/painel/SinalPage.jsx ---------- */
+.sinal-cobrar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+}
+
+.sinal-cobrar-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.sinal-cobrar-texto {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-ink-2);
+}
+
+/* ---------- pages/painel/AjudaPage.jsx ---------- */
+.ajuda-busca .campo-caixa {
+  background-color: var(--color-surface);
+}
+
+.ajuda-lista {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+}
+
+.ajuda-item + .ajuda-item {
+  border-top: 1px solid var(--color-line);
+}
+
+.ajuda-pergunta {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 16px 18px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ajuda-pergunta img {
+  flex-shrink: 0;
+}
+
+.ajuda-pergunta:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+
+.ajuda-resposta {
+  padding: 0 18px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.ajuda-vazio {
+  padding: 8px 2px;
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+
+.ajuda-suporte {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+}
+
+.ajuda-suporte-titulo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.16px;
+  color: var(--color-ink);
+}
+
+.ajuda-suporte-texto {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.ajuda-suporte-botao {
+  margin-top: 8px;
+  width: 100%;
+  gap: 8px;
+}
+
+/* ---------- pages/painel/IndiquePage.jsx (13g) ---------- */
+.indique-campanha {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 20px;
+  background-color: var(--color-ink);
+  padding: 20px;
+}
+
+.indique-campanha-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.indique-selo {
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.44px;
+  color: var(--color-surface);
+}
+
+.indique-campanha-icone {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+}
+
+.indique-campanha-titulo {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.48px;
+  color: var(--color-surface);
+}
+
+.indique-campanha-texto {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-ink-3);
+}
+
+.indique-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  padding: 18px;
+}
+
+.indique-link-cartao {
+  gap: 12px;
+  padding: 16px;
+}
+
+.indique-link-rotulo {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.indique-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  background-color: var(--color-paper);
+  padding: 6px 6px 6px 12px;
+}
+
+.indique-link img {
+  flex-shrink: 0;
+}
+
+.indique-link-texto {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+.indique-copiar {
+  display: flex;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9px;
+  background-color: var(--color-ink);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-surface);
+  transition: transform 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.indique-copiar:active,
+.indique-codigo:active {
+  transform: scale(0.96);
+}
+
+.indique-codigo-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.indique-codigo {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  border: 1px dashed var(--color-accent);
+  border-radius: 8px;
+  background-color: var(--color-accent-soft);
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.12px;
+  color: var(--color-accent-strong);
+  transition: transform 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.indique-copiar:focus-visible,
+.indique-codigo:focus-visible,
+.indique-regras-link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.indique-atalhos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.indique-atalho-icone {
+  width: 52px;
+  height: 52px;
+}
+
+.indique-cartao-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.indique-passos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.indique-passos-lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.indique-passos-lista strong {
+  font-weight: 600;
+}
+
+.indique-passo-numero {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.indique-secao-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.indique-numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* O número vem em cima do rótulo, como no Figma (o rótulo continua primeiro para leitores de tela). */
+.indique-numero {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  border-radius: 12px;
+  background-color: var(--color-paper);
+  padding: 12px;
+}
+
+.indique-numero-valor {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+.indique-numero-ganho {
+  color: var(--color-success);
+}
+
+.indique-numero-rotulo {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.indique-progresso {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 14px;
+}
+
+.indique-progresso-legenda {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.indique-progresso-legenda span {
+  flex: 1;
+}
+
+.indique-progresso-legenda strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.indique-progresso-barra {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--color-paper);
+}
+
+.indique-progresso-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background-color: var(--color-success);
+}
+
+.indique-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.indique-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.indique-avatar {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-paper);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.indique-item-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.indique-item-nome {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.indique-item-detalhe {
+  font-size: 12px;
+  color: var(--color-ink-2);
+}
+
+.indique-status {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.indique-status-sucesso {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.indique-status-teste {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.indique-status-neutro {
+  background-color: var(--color-paper);
+  color: var(--color-ink-2);
+}
+
+.indique-regras-link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+/* ---------- pages/painel/RegrasPage.jsx (13h) ---------- */
+.regras-periodo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  background-color: var(--color-accent-soft);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-accent-strong);
+}
+
+.regras-periodo img {
+  flex-shrink: 0;
+}
+
+.regras-periodo strong {
+  font-weight: 600;
+}
+
+.regras-lista {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+}
+
+.regras-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.regras-item + .regras-item {
+  border-top: 1px solid var(--color-line);
+}
+
+.regras-icone {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-paper);
+}
+
+.regras-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.regras-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.regras-detalhe {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.regras-detalhe strong {
+  font-weight: 600;
+}
+
+.regras-nota {
+  font-size: 13px;
+  color: var(--color-ink-3);
+}
+
+/* ---------- components/ajustes/ConviteSheet.jsx (13i) ---------- */
+.convite {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Presente laranja ao lado do título da folha, como no Figma. */
+.convite-folha .folha-cabecalho {
+  align-items: center;
+}
+
+.convite-folha .folha-cabecalho::before {
+  content: "";
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--color-accent-soft) url("../assets/icons/presente-18.svg") center / 22px
+    no-repeat;
+}
+
+.convite-mensagem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 14px;
+  background-color: var(--color-paper);
+  padding: 14px;
+}
+
+.convite-mensagem-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.convite-mensagem-rotulo {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.convite-editar {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.convite-editar:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.convite-texto {
+  font-size: 15px;
+  line-height: 1.45;
+  border-radius: 12px;
+  background-color: var(--color-success-soft);
+  padding: 12px;
+  color: var(--color-ink);
+}
+
+.convite-texto-editando {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.convite-texto-editando:focus {
+  border-color: var(--color-ink);
+  outline: none;
+}
+
+.convite-link {
+  font-weight: 400;
+  color: var(--color-accent-strong);
+  overflow-wrap: anywhere;
+}
+
+.convite-destinos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Botão redondo com rótulo embaixo (também nos atalhos do 13g). */
+.convite-destino {
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.convite-destino-icone {
+  display: flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-paper);
+  transition: transform 120ms ease-out;
+}
+
+.convite-destino:active .convite-destino-icone {
+  transform: scale(0.94);
+}
+
+.convite-destino:focus-visible {
+  border-radius: 12px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.convite-destino-destaque {
+  background-color: var(--color-success-soft);
+}
+
+.convite-botao {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .indique-campanha-titulo {
+    font-size: 28px;
   }
 }

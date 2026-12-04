@@ -21,7 +21,7 @@ const semanaExemplo = [
 ];
 
 /** Faixa "09:00 – 19:00" com lápis, que abre a edição. */
-function FaixaBotao({ label, inicio, fim, onClick }) {
+export function FaixaBotao({ label, inicio, fim, onClick }) {
   return (
     <button
       type="button"

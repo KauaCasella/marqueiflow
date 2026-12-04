@@ -1,8 +1,9 @@
-// AJ-01 — Ajustes (só a tela; dados de exemplo do Figma)
+// AJ-01 — Ajustes (só a tela; dados de exemplo do Figma · 13 Ajustes, versão de 2026-12)
+// Indique e ganhe em destaque; Negócio (empresa e profissionais) e Ajuda entraram na lista.
 // "Sair" pede confirmação (modal P7) antes de voltar para a tela Entrar.
 // Copiar o link troca o ícone por um check verde por 2 s, para mostrar que deu certo.
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { SairDaContaSheet } from "@/presentation/components/ajustes/SairDaContaSheet";
 import { SecaoAjustes } from "@/presentation/components/ajustes/SecaoAjustes";
@@ -10,6 +11,8 @@ import { IconButton } from "@/presentation/components/ui/IconButton";
 import { cn } from "@/presentation/utils/cn";
 import copiarIcon from "@/presentation/assets/icons/copiar-15.svg";
 import copiadoIcon from "@/presentation/assets/icons/check.svg";
+import presenteIcon from "@/presentation/assets/icons/presente-20-branco.svg";
+import setaLaranja from "@/presentation/assets/icons/seta-direita-18-laranja.svg";
 
 // Exemplo até existir back-end.
 const SLUG = "rafabarber";
@@ -22,6 +25,16 @@ const copiarLink = async () => {
   }
 };
 
+const NEGOCIO = [
+  { id: "empresa", label: "Dados da empresa", valor: "Rafa Barber", to: "/painel/ajustes/empresa" },
+  {
+    id: "profissionais",
+    label: "Profissionais",
+    valor: "3 pessoas",
+    to: "/painel/ajustes/profissionais",
+  },
+];
+
 const ATENDIMENTO = [
   { id: "servicos", label: "Serviços", valor: "3", to: "/painel/ajustes/servicos" },
   { id: "horarios", label: "Horários", valor: "Seg a Sáb, 9h–19h", to: "/painel/ajustes/horarios" },
@@ -29,8 +42,18 @@ const ATENDIMENTO = [
 ];
 
 const PAGAMENTO = [
-  { id: "pix", label: "Chave Pix", valor: "rafabarber@email.com", to: "/painel/ajustes/pagamento" },
-  { id: "sinal", label: "Sinal", valor: "30% em serviços longos", to: "/painel/ajustes/pagamento" },
+  { id: "pix", label: "Chave Pix", valor: "rafabarber@email.com", to: "/painel/ajustes/pix" },
+  { id: "sinal", label: "Sinal", valor: "30% em serviços longos", to: "/painel/ajustes/sinal" },
+];
+
+const AJUDA = [
+  { id: "duvidas", label: "Dúvidas frequentes", to: "/painel/ajustes/ajuda" },
+  {
+    id: "suporte",
+    label: "Falar com o suporte",
+    valor: "Abre no WhatsApp",
+    href: "https://wa.me/",
+  },
 ];
 
 const CONTA = [
@@ -76,8 +99,21 @@ export default function AjustesPage() {
         />
       </section>
 
+      <Link to="/painel/ajustes/indique" className="ajustes-indique">
+        <span className="ajustes-indique-icone" aria-hidden="true">
+          <img src={presenteIcon} alt="" width={20} height={20} />
+        </span>
+        <span className="ajustes-indique-texto">
+          <span className="ajustes-indique-titulo">Indique e ganhe</span>
+          <span className="ajustes-indique-detalhe">Até 1 mês grátis por amigo que assinar</span>
+        </span>
+        <img src={setaLaranja} alt="" width={18} height={18} />
+      </Link>
+
+      <SecaoAjustes titulo="Negócio" itens={NEGOCIO} />
       <SecaoAjustes titulo="Atendimento" itens={ATENDIMENTO} />
       <SecaoAjustes titulo="Pagamento" itens={PAGAMENTO} />
+      <SecaoAjustes titulo="Ajuda" itens={AJUDA} />
       <SecaoAjustes titulo="Conta" itens={conta} />
 
       {/* TODO(AJ-01): encerrar a sessão de verdade quando o back-end existir. */}

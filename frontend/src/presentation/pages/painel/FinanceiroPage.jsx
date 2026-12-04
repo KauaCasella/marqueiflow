@@ -111,7 +111,7 @@ export default function FinanceiroPage() {
           ))}
         </div>
 
-        <p className="financeiro-aviso">
+        <p className="aviso-info">
           <img src={infoIcon} alt="" width={18} height={18} />
           <span>
             Atendimentos marcados como <strong>Atendido</strong> entram sozinhos como entrada.
