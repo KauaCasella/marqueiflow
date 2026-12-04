@@ -1,0 +1,29 @@
+// Abas do painel do profissional: as mesmas no celular (barra de baixo) e no computador (menu lateral).
+// Ícones do Figma no estado inativo e ativo.
+import agenda from "@/presentation/assets/icons/aba-agenda.svg";
+import agendaAtiva from "@/presentation/assets/icons/aba-agenda-ativa.svg";
+import clientes from "@/presentation/assets/icons/aba-clientes.svg";
+import clientesAtiva from "@/presentation/assets/icons/aba-clientes-ativa.svg";
+import resumo from "@/presentation/assets/icons/aba-resumo.svg";
+import resumoAtiva from "@/presentation/assets/icons/aba-resumo-ativa.svg";
+import ajustes from "@/presentation/assets/icons/aba-ajustes.svg";
+import ajustesAtiva from "@/presentation/assets/icons/aba-ajustes-ativa.svg";
+
+export const ABAS_PAINEL = [
+  { id: "agenda", label: "Agenda", to: "/painel", icone: agenda, iconeAtivo: agendaAtiva },
+  {
+    id: "clientes",
+    label: "Clientes",
+    to: "/painel/clientes",
+    icone: clientes,
+    iconeAtivo: clientesAtiva,
+  },
+  { id: "resumo", label: "Resumo", to: "/painel/resumo", icone: resumo, iconeAtivo: resumoAtiva },
+  {
+    id: "ajustes",
+    label: "Ajustes",
+    to: "/painel/ajustes",
+    icone: ajustes,
+    iconeAtivo: ajustesAtiva,
+  },
+];

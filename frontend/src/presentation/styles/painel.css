@@ -3262,3 +3262,178 @@
   white-space: nowrap;
   border-width: 0;
 }
+
+/* ---------- components/painel/MenuLateral.jsx e o painel no computador ---------- */
+/* Figma · Telas — Profissional (Desktop). No celular o menu lateral não aparece. */
+.menu-lateral {
+  display: none;
+}
+
+/* Celular: o próximo atendimento em cima e a lista embaixo, com o mesmo espaço do resto da tela. */
+.agenda-hoje-colunas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* A coluna do próximo só existe no computador; no celular a caixa dela não conta no layout. */
+.agenda-hoje-lateral {
+  display: contents;
+}
+
+@media (min-width: 1024px) {
+  /* No computador a logo fica no menu lateral: some a faixa de cima. */
+  .root-layout:has(.painel-layout) .root-layout-bloco {
+    display: none;
+  }
+
+  .painel-layout {
+    flex-direction: row;
+    max-width: none;
+    margin-inline: 0;
+    padding-top: 0;
+  }
+
+  .painel-layout-conteudo {
+    min-width: 0;
+    gap: 24px;
+    padding: 40px 48px 48px;
+  }
+
+  .barra-de-abas {
+    display: none;
+  }
+
+  .menu-lateral {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 240px;
+    height: 100dvh;
+    flex-shrink: 0;
+    border-right: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    padding: 28px 16px 24px;
+    line-height: normal;
+  }
+
+  .menu-lateral-logo {
+    align-self: flex-start;
+    border-radius: 8px;
+    padding: 0 0 28px 12px;
+  }
+
+  .menu-lateral-logo-texto {
+    font-size: 20px;
+  }
+
+  .menu-lateral-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .menu-lateral-item {
+    display: flex;
+    height: 42px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    transition: background-color 120ms ease-out;
+  }
+
+  .menu-lateral-item:hover {
+    background-color: var(--color-paper);
+  }
+
+  .menu-lateral-item-ativo {
+    background-color: var(--color-paper);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .menu-lateral-perfil {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    padding: 12px;
+    transition: background-color 120ms ease-out;
+  }
+
+  .menu-lateral-perfil:hover {
+    background-color: var(--color-paper);
+  }
+
+  .menu-lateral-logo:focus-visible,
+  .menu-lateral-item:focus-visible,
+  .menu-lateral-perfil:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .menu-lateral-perfil-avatar {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-surface);
+  }
+
+  .menu-lateral-perfil-textos {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .menu-lateral-perfil-nome {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .menu-lateral-perfil-plano {
+    font-size: 13px;
+    color: var(--color-ink-3);
+  }
+}
+
+/*
+ * Agenda de hoje: lista à esquerda e o próximo atendimento numa coluna de 400 px à direita.
+ * Só a partir de 1200 px; entre 1024 e 1199 a lista ficaria espremida, então fica um embaixo
+ * do outro, como no celular.
+ */
+@media (min-width: 1200px) {
+  .agenda-hoje-colunas {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .agenda-hoje-colunas .agenda-hoje-secao {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .agenda-hoje-lateral {
+    display: block;
+    order: 2;
+    width: 400px;
+    flex-shrink: 0;
+  }
+}

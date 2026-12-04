@@ -1,39 +1,12 @@
 import { Link } from "react-router";
+import { ABAS_PAINEL } from "@/presentation/components/painel/abasPainel";
 import { cn } from "@/presentation/utils/cn";
-import agenda from "@/presentation/assets/icons/aba-agenda.svg";
-import agendaAtiva from "@/presentation/assets/icons/aba-agenda-ativa.svg";
-import clientes from "@/presentation/assets/icons/aba-clientes.svg";
-import clientesAtiva from "@/presentation/assets/icons/aba-clientes-ativa.svg";
-import resumo from "@/presentation/assets/icons/aba-resumo.svg";
-import resumoAtiva from "@/presentation/assets/icons/aba-resumo-ativa.svg";
-import ajustes from "@/presentation/assets/icons/aba-ajustes.svg";
-import ajustesAtiva from "@/presentation/assets/icons/aba-ajustes-ativa.svg";
 
-// Ícones do Figma (Barra de abas) no estado inativo e ativo.
-const ABAS = [
-  { id: "agenda", label: "Agenda", to: "/painel", icone: agenda, iconeAtivo: agendaAtiva },
-  {
-    id: "clientes",
-    label: "Clientes",
-    to: "/painel/clientes",
-    icone: clientes,
-    iconeAtivo: clientesAtiva,
-  },
-  { id: "resumo", label: "Resumo", to: "/painel/resumo", icone: resumo, iconeAtivo: resumoAtiva },
-  {
-    id: "ajustes",
-    label: "Ajustes",
-    to: "/painel/ajustes",
-    icone: ajustes,
-    iconeAtivo: ajustesAtiva,
-  },
-];
-
-/** Barra de abas do painel do profissional, fixa no rodapé. */
+/** Barra de abas do painel do profissional, fixa no rodapé (celular; no computador vira o menu lateral). */
 export function BarraDeAbas({ ativa }) {
   return (
     <nav aria-label="Painel" className="barra-de-abas">
-      {ABAS.map((aba) => {
+      {ABAS_PAINEL.map((aba) => {
         const isAtiva = aba.id === ativa;
         return (
           <Link

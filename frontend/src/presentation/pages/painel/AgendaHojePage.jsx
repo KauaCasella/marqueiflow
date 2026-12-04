@@ -108,28 +108,33 @@ export default function AgendaHojePage() {
             6 atendimentos · R$ 340 previstos · 1 sinal pendente
           </p>
 
-          <ProximoAtendimento
-            quando="em 25 min"
-            hora="16:30"
-            cliente="Lucas Andrade"
-            detalhe="Corte + barba · sinal pago"
-            onLembrete={() => setLembrando(true)}
-            onDetalhes={() => setAberto(PROXIMO)}
-          />
-
-          <section className="agenda-hoje-secao">
-            <div className="agenda-hoje-cabecalho">
-              <h2 className="agenda-hoje-subtitulo">Mais tarde</h2>
-              <Link to="/painel/semana" className="agenda-hoje-link">
-                Ver semana
-              </Link>
+          {/* Celular: o próximo em cima e a lista embaixo. Computador: lista à esquerda, próximo à direita. */}
+          <div className="agenda-hoje-colunas">
+            <div className="agenda-hoje-lateral">
+              <ProximoAtendimento
+                quando="em 25 min"
+                hora="16:30"
+                cliente="Lucas Andrade"
+                detalhe="Corte + barba · sinal pago"
+                onLembrete={() => setLembrando(true)}
+                onDetalhes={() => setAberto(PROXIMO)}
+              />
             </div>
-            <AgendaDoDia
-              itens={MAIS_TARDE}
-              onAbrir={(item) => setAberto(paraDetalhes(item))}
-              onMarcar={(item) => setNovoEm(item.hora)}
-            />
-          </section>
+
+            <section className="agenda-hoje-secao">
+              <div className="agenda-hoje-cabecalho">
+                <h2 className="agenda-hoje-subtitulo">Mais tarde</h2>
+                <Link to="/painel/semana" className="agenda-hoje-link">
+                  Ver semana
+                </Link>
+              </div>
+              <AgendaDoDia
+                itens={MAIS_TARDE}
+                onAbrir={(item) => setAberto(paraDetalhes(item))}
+                onMarcar={(item) => setNovoEm(item.hora)}
+              />
+            </section>
+          </div>
         </>
       )}
 
