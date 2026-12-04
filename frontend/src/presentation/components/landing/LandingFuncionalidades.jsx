@@ -26,8 +26,8 @@ function IlustracaoWhatsApp() {
     <div className="landing-ilus-conversa">
       <div className="landing-ilus-mensagem">
         <p>
-          Oi, Lucas! Lembrete: amanhã às 16:30 você tem corte + barba com o Rafa. Para remarcar, é só
-          tocar no link.
+          Oi, Lucas! Lembrete: amanhã às 16:30 você tem corte + barba com o Rafa. Para remarcar, é
+          só tocar no link.
         </p>
         <p className="landing-ilus-mensagem-hora">
           09:00
@@ -164,8 +164,7 @@ const FUNCIONALIDADES = [
   {
     rotulo: "Agenda do dia e da semana",
     titulo: "Sua agenda num lugar só",
-    texto:
-      "Veja quem vem hoje, onde ainda tem espaço na semana e bloqueie folgas com um toque.",
+    texto: "Veja quem vem hoje, onde ainda tem espaço na semana e bloqueie folgas com um toque.",
     Ilustracao: IlustracaoSemana,
   },
   {
