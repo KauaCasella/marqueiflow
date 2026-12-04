@@ -26,7 +26,7 @@ export function LandingComoFunciona() {
     >
       <ol className="landing-passos">
         {PASSOS.map((p, i) => (
-          <li key={p.titulo} className="landing-passo">
+          <li key={p.titulo} data-revelar style={{ "--i": i }} className="landing-passo">
             <span className="landing-passo-numero">{i + 1}</span>
             <div className="landing-passo-texto">
               <h3 className="landing-passo-titulo">{p.titulo}</h3>

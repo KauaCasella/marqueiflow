@@ -35,7 +35,7 @@ export function LandingVantagens() {
     <LandingSecao id="vantagens" titulo="Feito para o dia a dia de quem atende">
       <ul className="landing-vantagens">
         {VANTAGENS.map((v, i) => (
-          <li key={v.titulo} className="landing-vantagem">
+          <li key={v.titulo} data-revelar style={{ "--i": i }} className="landing-vantagem">
             {i > 0 && <span aria-hidden="true" className="landing-vantagem-divisoria" />}
             <span className="landing-vantagem-icone">
               <img

@@ -5,7 +5,7 @@ import { Button } from "@/presentation/components/ui/Button";
 export function LandingPreco() {
   return (
     <section aria-labelledby="preco-titulo" className="landing-preco">
-      <div className="landing-preco-cartao">
+      <div data-revelar className="landing-preco-cartao">
         <div className="landing-preco-texto">
           <h2 id="preco-titulo" className="landing-preco-titulo">
             Grátis.
