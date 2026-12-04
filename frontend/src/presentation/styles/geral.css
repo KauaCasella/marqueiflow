@@ -229,3 +229,19 @@
   line-height: normal;
   letter-spacing: -0.03em;
 }
+
+/* Telas de cadastro no computador: barra branca com a logo à esquerda (Figma · Barra superior). */
+@media (min-width: 1024px) {
+  .root-layout-bloco-inicio {
+    max-width: none;
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    padding: 20px 48px;
+    line-height: 1;
+  }
+
+  .root-layout-bloco-inicio .root-layout-logo {
+    font-size: 20px;
+  }
+}

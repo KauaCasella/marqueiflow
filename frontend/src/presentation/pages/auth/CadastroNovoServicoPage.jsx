@@ -6,5 +6,10 @@ export default function CadastroNovoServicoPage() {
   const navigate = useNavigate();
   const voltar = () => navigate("/cadastro/2");
 
-  return <ServicoForm onBack={voltar} onSave={voltar} />;
+  // No computador o formulário fica numa coluna de 640 px, como os passos do cadastro.
+  return (
+    <div className="cadastro-novo-servico">
+      <ServicoForm onBack={voltar} onSave={voltar} />
+    </div>
+  );
 }
