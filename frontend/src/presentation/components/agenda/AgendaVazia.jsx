@@ -46,8 +46,9 @@ export function AgendaVazia() {
   const passos = PASSOS.map((p) => ({ ...p, feito: p.feito || marcados.includes(p.id) }));
   const feitos = passos.filter((p) => p.feito).length;
 
+  // Celular: o convite em cima e os passos embaixo. Computador: passos à esquerda, convite à direita.
   return (
-    <>
+    <div className="agenda-vazia-colunas">
       <section className="agenda-vazia">
         <h2 className="agenda-vazia-subtitulo">Nenhum horário marcado ainda.</h2>
         <p className="agenda-vazia-texto">
@@ -112,6 +113,6 @@ export function AgendaVazia() {
           ))}
         </ListGroup>
       </section>
-    </>
+    </div>
   );
 }

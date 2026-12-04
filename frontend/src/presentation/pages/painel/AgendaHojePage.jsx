@@ -1,11 +1,13 @@
 // AG-01 — Agenda de hoje (só a tela; dados de exemplo do Figma)
-// /painel mostra o dia com atendimentos; /painel?estado=vazia, o primeiro dia sem nenhum.
-import { useState } from "react";
+// /painel mostra o dia com atendimentos; /painel?estado=vazia, o primeiro dia sem nenhum;
+// /painel?estado=notificacao, o aviso de um agendamento que acabou de chegar.
+import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { AgendaVazia } from "@/presentation/components/agenda/AgendaVazia";
 import { ProximoAtendimento } from "@/presentation/components/agenda/ProximoAtendimento";
 import { AgendaDoDia } from "@/presentation/components/agenda/AgendaDoDia";
+import { AvisoNovoAgendamento } from "@/presentation/components/agenda/AvisoNovoAgendamento";
 import { DetalhesAgendamentoSheet } from "@/presentation/components/agenda/DetalhesAgendamentoSheet";
 import { NovoAgendamentoSheet } from "@/presentation/components/agenda/NovoAgendamentoSheet";
 import { LembreteSheet } from "@/presentation/components/agenda/LembreteSheet";
@@ -77,6 +79,17 @@ const paraDetalhes = (item) => ({
   ...item.detalhes,
 });
 
+// Aviso de novo agendamento (Figma 09): o agendamento que acabou de chegar.
+const NOVO = {
+  cliente: "Ana Ribeiro",
+  contato: "(19) 9 8456-1234 · 1ª visita",
+  status: "aguardando-sinal",
+  servico: "Corte · 30 min",
+  horario: "Ter 10/11, 17:30",
+  valor: "R$ 40",
+  sinal: "R$ 12 · não recebido",
+};
+
 export default function AgendaHojePage() {
   const [params] = useSearchParams();
   const vazia = params.get("estado") === "vazia";
@@ -84,6 +97,9 @@ export default function AgendaHojePage() {
   // P2: null = fechado; senão, o horário que já vem escolhido.
   const [novoEm, setNovoEm] = useState(null);
   const [lembrando, setLembrando] = useState(false);
+  // Exemplo do aviso: /painel?estado=notificacao. Com back-end, abre quando chega um agendamento.
+  const [aviso, setAviso] = useState(params.get("estado") === "notificacao");
+  const fecharAviso = useCallback(() => setAviso(false), []);
 
   return (
     <PainelLayout aba="agenda">
@@ -138,6 +154,16 @@ export default function AgendaHojePage() {
         </>
       )}
 
+      <AvisoNovoAgendamento
+        aberto={aviso}
+        onFechar={fecharAviso}
+        onAbrir={() => {
+          setAviso(false);
+          setAberto(NOVO);
+        }}
+        titulo={`Novo agendamento: ${NOVO.cliente}`}
+        texto="Ter 10/11, 17:30 · Corte. Sinal de R$ 12 aguardando — o horário fica seguro por 30 min."
+      />
       <DetalhesAgendamentoSheet agendamento={aberto} onClose={() => setAberto(null)} />
       <LembreteSheet
         open={lembrando}
