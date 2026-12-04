@@ -11,6 +11,7 @@ const hintTones = {
  * Campo de texto (Figma · Componentes base). Em foco a borda fica preta.
  * prefix: texto fixo antes do valor (ex.: "marqueiflow.com.br/" ou "R$").
  * suffix: ícone no fim da caixa. hintTone: "neutro" | "sucesso" | "erro" (erro também pinta a borda).
+ * Movimento: a borda muda suave no foco; ao entrar em erro a caixa treme e a mensagem aparece.
  */
 export function TextField({
   label,
@@ -46,13 +47,15 @@ export function TextField({
         <input
           id={inputId}
           aria-describedby={hintId}
+          aria-invalid={hintTone === "erro" || undefined}
           className={cn("campo-entrada", inputClassName)}
           {...inputProps}
         />
         {suffix && <span className="campo-sufixo">{suffix}</span>}
       </div>
       {hint && (
-        <p id={hintId} className={cn("campo-dica", hintTones[hintTone])}>
+        // A key muda junto com o tom: a mensagem nova entra esmaecendo.
+        <p key={hintTone} id={hintId} className={cn("campo-dica", hintTones[hintTone])}>
           {hint}
         </p>
       )}

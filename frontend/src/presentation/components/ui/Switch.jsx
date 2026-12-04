@@ -1,18 +1,15 @@
 import { cn } from "@/presentation/utils/cn";
-import ligadoMd from "@/presentation/assets/icons/interruptor-ligado.svg";
-import desligadoMd from "@/presentation/assets/icons/interruptor-desligado.svg";
-import ligadoSm from "@/presentation/assets/icons/interruptor-p-ligado.svg";
-import desligadoSm from "@/presentation/assets/icons/interruptor-p-desligado.svg";
 
 const sizes = {
-  md: { w: 48, h: 28, on: ligadoMd, off: desligadoMd, box: "interruptor-md" },
-  sm: { w: 44, h: 26, on: ligadoSm, off: desligadoSm, box: "interruptor-sm" },
+  md: "interruptor-md",
+  sm: "interruptor-sm",
 };
 
-/** Interruptor liga/desliga. md = 48 × 28, sm = 44 × 26. Área de toque de 44 px de altura. */
+/**
+ * Interruptor liga/desliga. md = 48 × 28, sm = 44 × 26. Área de toque de 44 px de altura.
+ * Desenhado em CSS (igual aos SVG do Figma) para a bolinha andar com mola e o fundo trocar de cor.
+ */
 export function Switch({ checked, onChange, label, size = "md", className }) {
-  const s = sizes[size];
-
   return (
     <button
       type="button"
@@ -20,9 +17,11 @@ export function Switch({ checked, onChange, label, size = "md", className }) {
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cn("interruptor", s.box, className)}
+      className={cn("interruptor", sizes[size], className)}
     >
-      <img src={checked ? s.on : s.off} alt="" width={s.w} height={s.h} />
+      <span className="interruptor-trilho" aria-hidden="true">
+        <span className="interruptor-bolinha" />
+      </span>
     </button>
   );
 }

@@ -1,3 +1,4 @@
+import { usePop } from "@/presentation/hooks/usePop";
 import { cn } from "@/presentation/utils/cn";
 import checkIcon from "@/presentation/assets/icons/check-14.svg";
 
@@ -17,6 +18,8 @@ export function OptionCard({
   icon,
   className,
 }) {
+  // A bolinha dá um pulinho quando o cartão é escolhido pelo toque.
+  const [classePop, disparar] = usePop();
   return (
     <label className={cn("cartao-opcao", className)}>
       <input
@@ -24,7 +27,10 @@ export function OptionCard({
         name={name}
         value={value}
         checked={checked}
-        onChange={() => onChange(value)}
+        onChange={() => {
+          disparar("marca");
+          onChange(value);
+        }}
         className="cartao-opcao-entrada"
       />
       {icon}
@@ -32,7 +38,7 @@ export function OptionCard({
         <span className="cartao-opcao-titulo">{title}</span>
         {description && <span className="cartao-opcao-descricao">{description}</span>}
       </span>
-      <span className="cartao-opcao-marca" aria-hidden="true">
+      <span className={cn("cartao-opcao-marca", checked && classePop("marca"))} aria-hidden="true">
         <img src={checkIcon} alt="" width={12} height={12} />
       </span>
     </label>

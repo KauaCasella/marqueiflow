@@ -5489,7 +5489,7 @@
   background-color: var(--color-paper);
 }
 
-.segmentado-papel .segmentado-opcao-ativa {
+.segmentado-papel .segmentado-indicador {
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
 

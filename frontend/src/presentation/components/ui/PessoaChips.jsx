@@ -1,3 +1,4 @@
+import { usePop } from "@/presentation/hooks/usePop";
 import { cn } from "@/presentation/utils/cn";
 import checkIcon from "@/presentation/assets/icons/check-14.svg";
 
@@ -9,7 +10,9 @@ import checkIcon from "@/presentation/assets/icons/check-14.svg";
  */
 export function PessoaChips({ label, opcoes, value, onChange, multiplo = false, className }) {
   const escolhida = (v) => (multiplo ? value.includes(v) : value === v);
+  const [classePop, disparar] = usePop();
   const tocar = (v) => {
+    if (!escolhida(v)) disparar(v);
     if (!multiplo) return onChange(v);
     onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
   };
@@ -34,6 +37,7 @@ export function PessoaChips({ label, opcoes, value, onChange, multiplo = false, 
               "opcao-pilula",
               ativa ? "opcao-ativa" : "opcao-inativa",
               o.iniciais && "pessoa-chip",
+              ativa && classePop(o.value),
             )}
           >
             {o.iniciais ? (

@@ -6,6 +6,7 @@
  * A ordem importa: quem vem depois ganha de quem vem antes quando os dois mexem na mesma coisa.
  * Componentes base primeiro; depois as áreas; a landing por último (ela ajusta peças das outras).
  */
+@import "./movimento.css";
 @import "./componentes.css";
 @import "./legal.css";
 @import "./cliente.css";
