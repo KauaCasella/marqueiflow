@@ -3,6 +3,7 @@
 // A nova ordem fica só na tela até existir back-end.
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { MolduraAjustes } from "@/presentation/components/ajustes/MolduraAjustes";
 import { DashedButton } from "@/presentation/components/ui/DashedButton";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
@@ -51,93 +52,95 @@ export default function ServicosPage() {
   };
 
   return (
-    <div className="servicos">
-      <header className="servicos-cabecalho">
-        <IconButton
-          icon={voltarIcon}
-          iconSize={18}
-          label="Voltar"
-          onClick={() => navigate("/painel/ajustes")}
-        />
-        <h1 className="servicos-titulo">Serviços</h1>
-      </header>
+    <MolduraAjustes>
+      <div className="servicos">
+        <header className="servicos-cabecalho">
+          <IconButton
+            icon={voltarIcon}
+            iconSize={18}
+            label="Voltar"
+            onClick={() => navigate("/painel/ajustes")}
+          />
+          <h1 className="servicos-titulo">Serviços</h1>
+        </header>
 
-      <main className="servicos-conteudo">
-        <p className="servicos-texto">
-          Arraste para mudar a ordem na sua página. Toque para editar.
-        </p>
+        <main className="servicos-conteudo">
+          <p className="servicos-texto">
+            Arraste para mudar a ordem na sua página. Toque para editar.
+          </p>
 
-        <ListGroup dividerClassName="servicos-lista-divisoria" className="servicos-lista">
-          {lista.map((s, i) => (
-            <div
-              key={s.id}
-              ref={(el) => {
-                if (el) linhas.current.set(s.id, el);
-                else linhas.current.delete(s.id);
-              }}
-              className={cn("servicos-bloco", arrastando === s.id && "servicos-bloco-arrastando")}
-            >
-              <button
-                type="button"
-                aria-label={`Mudar a ordem de ${s.nome}, posição ${i + 1} de ${lista.length}`}
-                aria-describedby="ordem-dica"
-                onPointerDown={(e) => {
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  setArrastando(s.id);
+          <ListGroup dividerClassName="servicos-lista-divisoria" className="servicos-lista">
+            {lista.map((s, i) => (
+              <div
+                key={s.id}
+                ref={(el) => {
+                  if (el) linhas.current.set(s.id, el);
+                  else linhas.current.delete(s.id);
                 }}
-                onPointerMove={arrastar}
-                onPointerUp={() => setArrastando(null)}
-                onPointerCancel={() => setArrastando(null)}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-                    e.preventDefault();
-                    mover(s.id, i + (e.key === "ArrowUp" ? -1 : 1));
-                  }
-                }}
-                className={cn(
-                  "servicos-botao",
-                  arrastando === s.id
-                    ? "servicos-botao-arrastando"
-                    : "servicos-botao-sem-arrastando",
-                )}
+                className={cn("servicos-bloco", arrastando === s.id && "servicos-bloco-arrastando")}
               >
-                <img src={arrastarIcon} alt="" width={20} height={20} draggable={false} />
-              </button>
-              <Link to={`/painel/ajustes/servicos/${s.id}`} className="servicos-link">
-                <span
+                <button
+                  type="button"
+                  aria-label={`Mudar a ordem de ${s.nome}, posição ${i + 1} de ${lista.length}`}
+                  aria-describedby="ordem-dica"
+                  onPointerDown={(e) => {
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    setArrastando(s.id);
+                  }}
+                  onPointerMove={arrastar}
+                  onPointerUp={() => setArrastando(null)}
+                  onPointerCancel={() => setArrastando(null)}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                      e.preventDefault();
+                      mover(s.id, i + (e.key === "ArrowUp" ? -1 : 1));
+                    }
+                  }}
                   className={cn(
-                    "servicos-rotulo",
-                    s.oculto ? "servicos-rotulo-oculto" : "servicos-rotulo-sem-oculto",
+                    "servicos-botao",
+                    arrastando === s.id
+                      ? "servicos-botao-arrastando"
+                      : "servicos-botao-sem-arrastando",
                   )}
                 >
-                  <span className="servicos-rotulo-2">{s.nome}</span>
-                  <span className="servicos-rotulo-3">{s.detalhe}</span>
-                </span>
-                {s.oculto && (
-                  <img
-                    src={ocultoIcon}
-                    alt="Oculto na sua página"
-                    width={18}
-                    height={18}
-                    className="servicos-imagem"
-                  />
-                )}
-                <img src={setaIcon} alt="" width={16} height={16} className="servicos-imagem" />
-              </Link>
-            </div>
-          ))}
-        </ListGroup>
-        <p id="ordem-dica" className="servicos-texto-2">
-          Use as setas para cima e para baixo para mover.
-        </p>
-        <p className="servicos-texto-2" aria-live="polite">
-          {aviso}
-        </p>
+                  <img src={arrastarIcon} alt="" width={20} height={20} draggable={false} />
+                </button>
+                <Link to={`/painel/ajustes/servicos/${s.id}`} className="servicos-link">
+                  <span
+                    className={cn(
+                      "servicos-rotulo",
+                      s.oculto ? "servicos-rotulo-oculto" : "servicos-rotulo-sem-oculto",
+                    )}
+                  >
+                    <span className="servicos-rotulo-2">{s.nome}</span>
+                    <span className="servicos-rotulo-3">{s.detalhe}</span>
+                  </span>
+                  {s.oculto && (
+                    <img
+                      src={ocultoIcon}
+                      alt="Oculto na sua página"
+                      width={18}
+                      height={18}
+                      className="servicos-imagem"
+                    />
+                  )}
+                  <img src={setaIcon} alt="" width={16} height={16} className="servicos-imagem" />
+                </Link>
+              </div>
+            ))}
+          </ListGroup>
+          <p id="ordem-dica" className="servicos-texto-2">
+            Use as setas para cima e para baixo para mover.
+          </p>
+          <p className="servicos-texto-2" aria-live="polite">
+            {aviso}
+          </p>
 
-        <DashedButton icon={maisIcon} onClick={() => navigate("/painel/ajustes/servicos/novo")}>
-          Adicionar serviço
-        </DashedButton>
-      </main>
-    </div>
+          <DashedButton icon={maisIcon} onClick={() => navigate("/painel/ajustes/servicos/novo")}>
+            Adicionar serviço
+          </DashedButton>
+        </main>
+      </div>
+    </MolduraAjustes>
   );
 }

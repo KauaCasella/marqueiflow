@@ -2,6 +2,7 @@
 // Tocar num bloqueio abre o modal para editar ou remover; remover tira da lista só na tela.
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { MolduraAjustes } from "@/presentation/components/ajustes/MolduraAjustes";
 import { BloquearHorarioSheet } from "@/presentation/components/folgas/BloquearHorarioSheet";
 import { DashedButton } from "@/presentation/components/ui/DashedButton";
 import { IconButton } from "@/presentation/components/ui/IconButton";
@@ -67,66 +68,68 @@ export default function FolgasPage() {
   };
 
   return (
-    <div className="folgas">
-      <header className="folgas-cabecalho">
-        <IconButton
-          icon={voltarIcon}
-          iconSize={18}
-          label="Voltar"
-          onClick={() => navigate("/painel/ajustes")}
-        />
-        <h1 className="folgas-titulo">Folgas e bloqueios</h1>
-      </header>
+    <MolduraAjustes>
+      <div className="folgas">
+        <header className="folgas-cabecalho">
+          <IconButton
+            icon={voltarIcon}
+            iconSize={18}
+            label="Voltar"
+            onClick={() => navigate("/painel/ajustes")}
+          />
+          <h1 className="folgas-titulo">Folgas e bloqueios</h1>
+        </header>
 
-      <main className="folgas-conteudo">
-        <p className="folgas-texto">
-          Os horários bloqueados somem do seu link. Quem já marcou não é afetado.
-        </p>
+        <main className="folgas-conteudo">
+          <p className="folgas-texto">
+            Os horários bloqueados somem do seu link. Quem já marcou não é afetado.
+          </p>
 
-        {grupos.map((g) => (
-          <section key={g.id} className="folgas-secao">
-            <h2 className="folgas-subtitulo">{g.titulo}</h2>
-            <ListGroup inset>
-              {g.itens.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => editar(item)}
-                  className="folgas-botao"
-                >
-                  <span className="folgas-rotulo">
-                    <span
-                      className={cn(
-                        "folgas-rotulo-2",
-                        g.passado ? "folgas-rotulo-passado" : "folgas-rotulo-sem-passado",
-                      )}
-                    >
-                      {item.dia}
+          {grupos.map((g) => (
+            <section key={g.id} className="folgas-secao">
+              <h2 className="folgas-subtitulo">{g.titulo}</h2>
+              <ListGroup inset>
+                {g.itens.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => editar(item)}
+                    className="folgas-botao"
+                  >
+                    <span className="folgas-rotulo">
+                      <span
+                        className={cn(
+                          "folgas-rotulo-2",
+                          g.passado ? "folgas-rotulo-passado" : "folgas-rotulo-sem-passado",
+                        )}
+                      >
+                        {item.dia}
+                      </span>
+                      <span className="folgas-rotulo-3">{item.detalhe}</span>
                     </span>
-                    <span className="folgas-rotulo-3">{item.detalhe}</span>
-                  </span>
-                  <img src={setaIcon} alt="" width={16} height={16} className="folgas-imagem" />
-                </button>
-              ))}
-            </ListGroup>
-          </section>
-        ))}
+                    <img src={setaIcon} alt="" width={16} height={16} className="folgas-imagem" />
+                  </button>
+                ))}
+              </ListGroup>
+            </section>
+          ))}
 
-        <DashedButton icon={maisIcon} onClick={() => setBloqueando(true)}>
-          Bloquear horário
-        </DashedButton>
-      </main>
+          <DashedButton icon={maisIcon} onClick={() => setBloqueando(true)}>
+            Bloquear horário
+          </DashedButton>
+        </main>
 
-      <BloquearHorarioSheet open={bloqueando} onClose={() => setBloqueando(false)} />
-      {escolhido && (
-        <BloquearHorarioSheet
-          key={escolhido.id}
-          open={editando}
-          bloqueio={escolhido}
-          onClose={() => setEditando(false)}
-          onRemover={remover}
-        />
-      )}
-    </div>
+        <BloquearHorarioSheet open={bloqueando} onClose={() => setBloqueando(false)} />
+        {escolhido && (
+          <BloquearHorarioSheet
+            key={escolhido.id}
+            open={editando}
+            bloqueio={escolhido}
+            onClose={() => setEditando(false)}
+            onRemover={remover}
+          />
+        )}
+      </div>
+    </MolduraAjustes>
   );
 }

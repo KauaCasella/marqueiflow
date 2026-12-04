@@ -1,6 +1,7 @@
 // AJ-03 — Ajustes › Serviço: novo (/novo) ou editar (/:id). Só a tela; dados de exemplo do Figma.
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import { MolduraAjustes } from "@/presentation/components/ajustes/MolduraAjustes";
 import { ServicoForm } from "@/presentation/components/servicos/ServicoForm";
 import { ExcluirServicoSheet } from "@/presentation/components/servicos/ExcluirServicoSheet";
 
@@ -14,12 +15,16 @@ export default function ServicoPage() {
   const [excluindo, setExcluindo] = useState(false);
 
   if (id === "novo") {
-    return <ServicoForm onBack={voltar} onSave={voltar} />;
+    return (
+      <MolduraAjustes>
+        <ServicoForm onBack={voltar} onSave={voltar} />
+      </MolduraAjustes>
+    );
   }
 
   // Excluir pede confirmação (modal) antes de voltar para a lista.
   return (
-    <>
+    <MolduraAjustes>
       <ServicoForm
         key={id}
         titulo="Editar serviço"
@@ -35,6 +40,6 @@ export default function ServicoPage() {
         onClose={() => setExcluindo(false)}
         onConfirmar={voltar}
       />
-    </>
+    </MolduraAjustes>
   );
 }

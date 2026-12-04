@@ -3705,3 +3705,88 @@
     gap: 16px;
   }
 }
+
+/* ---------- Ajustes no computador ---------- */
+/* Celular: a moldura dos ajustes não conta no layout (cada tela fica como antes, cheia, com voltar). */
+.moldura-ajustes,
+.moldura-ajustes-conteudo {
+  display: contents;
+}
+
+@media (min-width: 1024px) {
+  /* Ajustes: uma coluna de 720 px, como no Figma. */
+  .ajustes-painel-layout {
+    max-width: 816px;
+    gap: 20px;
+  }
+
+  /* Telas dentro de Ajustes: menu lateral à esquerda e a tela numa coluna de 720 px. */
+  .root-layout:has(.moldura-ajustes) .root-layout-bloco {
+    display: none;
+  }
+
+  .moldura-ajustes {
+    display: flex;
+    flex: 1;
+    background-color: var(--color-paper);
+  }
+
+  .moldura-ajustes-conteudo {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    padding: 40px 48px 48px;
+  }
+
+  .moldura-ajustes-conteudo > .plano,
+  .moldura-ajustes-conteudo > .servicos,
+  .moldura-ajustes-conteudo > .horarios,
+  .moldura-ajustes-conteudo > .folgas,
+  .moldura-ajustes-conteudo > .pagamento,
+  .moldura-ajustes-conteudo > .servico-form-2 {
+    margin-inline: 0;
+    max-width: 720px;
+    flex: none;
+    padding-top: 0;
+  }
+
+  /* Voltar e título colados à esquerda da coluna; o conteúdo começa 20 px abaixo. */
+  .moldura-ajustes .plano-cabecalho,
+  .moldura-ajustes .servicos-cabecalho,
+  .moldura-ajustes .horarios-cabecalho,
+  .moldura-ajustes .folgas-cabecalho,
+  .moldura-ajustes .pagamento-cabecalho,
+  .moldura-ajustes .servico-form-cabecalho {
+    padding-inline: 0;
+  }
+
+  .moldura-ajustes .plano-conteudo,
+  .moldura-ajustes .servicos-conteudo,
+  .moldura-ajustes .horarios-conteudo,
+  .moldura-ajustes .folgas-conteudo,
+  .moldura-ajustes .pagamento-conteudo,
+  .moldura-ajustes .servico-form-conteudo {
+    flex: none;
+    gap: 20px;
+    padding: 20px 0 0;
+  }
+
+  /* O botão de salvar vem logo depois do conteúdo, sem a barra fixa do celular. */
+  .moldura-ajustes .horarios-rodape,
+  .moldura-ajustes .pagamento-rodape,
+  .moldura-ajustes .servico-form-rodape {
+    position: static;
+    border-top-width: 0;
+    background-color: transparent;
+    padding: 20px 0 0;
+  }
+
+  .moldura-ajustes .servico-form-rodape {
+    gap: 20px;
+  }
+
+  .moldura-ajustes .servico-form-botao-2 {
+    height: 52px;
+  }
+}
