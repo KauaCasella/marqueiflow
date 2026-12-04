@@ -95,57 +95,62 @@ export default function ResumoPage() {
         </div>
       </header>
 
-      <section className="resumo-secao">
-        <p className="resumo-texto">{mes.rotulo}</p>
-        <p className="resumo-texto-2">{mes.valor}</p>
-        <p className="resumo-texto-3">
-          <span
-            className={cn(
-              "resumo-rotulo",
-              mes.comparacao.positivo ? "resumo-rotulo-positivo" : "resumo-rotulo-sem-positivo",
-            )}
-          >
-            {mes.comparacao.texto}
-          </span>
-          <span className="resumo-rotulo-2">{mes.comparacao.resto}</span>
-        </p>
-      </section>
+      {/* Computador: faturamento e números à esquerda; dias e mais vendidos à direita. */}
+      <div className="resumo-coluna-principal">
+        <section className="resumo-secao">
+          <p className="resumo-texto">{mes.rotulo}</p>
+          <p className="resumo-texto-2">{mes.valor}</p>
+          <p className="resumo-texto-3">
+            <span
+              className={cn(
+                "resumo-rotulo",
+                mes.comparacao.positivo ? "resumo-rotulo-positivo" : "resumo-rotulo-sem-positivo",
+              )}
+            >
+              {mes.comparacao.texto}
+            </span>
+            <span className="resumo-rotulo-2">{mes.comparacao.resto}</span>
+          </p>
+        </section>
 
-      <section className="resumo-secao-2">
-        {mes.numeros.map((valor, i) => (
-          <Fragment key={ROTULOS_NUMEROS[i]}>
-            {i > 0 && <div className="resumo-bloco-2" aria-hidden="true" />}
-            <div className="resumo-bloco-3">
-              <p className="resumo-texto-4">{valor}</p>
-              <p className="resumo-texto-5">{ROTULOS_NUMEROS[i]}</p>
-            </div>
-          </Fragment>
-        ))}
-      </section>
-
-      <section className="resumo-secao-3">
-        <div className="resumo-bloco-4">
-          <h2 className="resumo-subtitulo">Dias mais cheios</h2>
-          <p className="resumo-texto">{mes.destaque.lider}</p>
-        </div>
-        <DiasMaisCheios key={mes.nome} dias={dias} />
-      </section>
-
-      <section className="resumo-secao-4">
-        <h2 className="resumo-subtitulo-2">Mais vendidos</h2>
-        <ListGroup inset className="resumo-lista">
-          {mes.maisVendidos.map((s) => (
-            <ListRow
-              key={s.id}
-              size="md"
-              rowClassName="resumo-linha-linha"
-              title={s.nome}
-              description={s.vezes}
-              trailing={s.total}
-            />
+        <section className="resumo-secao-2">
+          {mes.numeros.map((valor, i) => (
+            <Fragment key={ROTULOS_NUMEROS[i]}>
+              {i > 0 && <div className="resumo-bloco-2" aria-hidden="true" />}
+              <div className="resumo-bloco-3">
+                <p className="resumo-texto-4">{valor}</p>
+                <p className="resumo-texto-5">{ROTULOS_NUMEROS[i]}</p>
+              </div>
+            </Fragment>
           ))}
-        </ListGroup>
-      </section>
+        </section>
+      </div>
+
+      <div className="resumo-coluna-lateral">
+        <section className="resumo-secao-3">
+          <div className="resumo-bloco-4">
+            <h2 className="resumo-subtitulo">Dias mais cheios</h2>
+            <p className="resumo-texto">{mes.destaque.lider}</p>
+          </div>
+          <DiasMaisCheios key={mes.nome} dias={dias} />
+        </section>
+
+        <section className="resumo-secao-4">
+          <h2 className="resumo-subtitulo-2">Mais vendidos</h2>
+          <ListGroup inset className="resumo-lista">
+            {mes.maisVendidos.map((s) => (
+              <ListRow
+                key={s.id}
+                size="md"
+                rowClassName="resumo-linha-linha"
+                title={s.nome}
+                description={s.vezes}
+                trailing={s.total}
+              />
+            ))}
+          </ListGroup>
+        </section>
+      </div>
     </PainelLayout>
   );
 }

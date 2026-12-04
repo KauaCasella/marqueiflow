@@ -1,9 +1,12 @@
 // CLT-02 — Detalhes do cliente (só a tela; Figma 11b · Detalhes do cliente)
 // Nome, iniciais, WhatsApp, visitas e total vêm do cliente tocado na lista; o resto é o exemplo do Figma.
+// Celular: tela própria, com voltar. Computador: a lista de clientes à esquerda e os detalhes num
+// cartão à direita (Figma · Telas — Profissional (Desktop) · 11b).
 import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { NovoAgendamentoSheet } from "@/presentation/components/agenda/NovoAgendamentoSheet";
+import { ColunaClientes } from "@/presentation/components/clientes/ColunaClientes";
 import { acharCliente } from "@/presentation/components/clientes/clientesExemplo";
 import { Button } from "@/presentation/components/ui/Button";
 import { IconButton } from "@/presentation/components/ui/IconButton";
@@ -47,92 +50,107 @@ export default function ClientePage() {
   ];
 
   return (
-    <PainelLayout aba="clientes" className="cliente-painel-layout">
-      <header className="cliente-cabecalho">
-        <IconButton
-          icon={voltarIcon}
-          iconSize={18}
-          label="Voltar para clientes"
-          onClick={() => navigate("/painel/clientes")}
-        />
-        <p className={TITULO}>Cliente</p>
+    <PainelLayout aba="clientes" className="cliente-painel-layout clientes-tela">
+      {/* Computador: o título e a lista ficam à esquerda, como na tela Clientes. No celular não aparecem. */}
+      <header className="clientes-cabecalho clientes-tela-so-computador">
+        <p className="clientes-titulo">Clientes</p>
+        <p className="clientes-texto">128 no total</p>
       </header>
-
-      <section className="cliente-secao">
-        <span className="cliente-rotulo">{cliente.iniciais}</span>
-        <div className="cliente-bloco">
-          <h1 className="cliente-titulo-2">{cliente.nome}</h1>
-          <p className="cliente-texto">{cliente.whatsapp} · desde março</p>
-        </div>
-      </section>
-
-      <div className="cliente-bloco-2">
-        <Button className="cliente-botao" onClick={abrirWhatsApp}>
-          WhatsApp
-        </Button>
-        <Button variant="secundario" className="cliente-botao" onClick={() => setAgendando(true)}>
-          Agendar
-        </Button>
+      <div className="clientes-tela-lista clientes-tela-so-computador">
+        <ColunaClientes />
       </div>
 
-      <dl className="cliente-dados">
-        {numeros.map((n, i) => (
-          <div key={n.rotulo} className={cn("cliente-bloco-3", i > 0 && "cliente-bloco-i")}>
-            <dt className="cliente-termo">{n.rotulo}</dt>
-            <dd className="cliente-valor">{n.valor}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="clientes-tela-detalhe">
+        <header className="cliente-cabecalho">
+          <IconButton
+            icon={voltarIcon}
+            iconSize={18}
+            label="Voltar para clientes"
+            onClick={() => navigate("/painel/clientes")}
+          />
+          <p className={TITULO}>Cliente</p>
+        </header>
 
-      <section className="cliente-secao-2">
-        <h2 className={TITULO}>Próximo horário</h2>
-        <div className="cliente-bloco-4">
-          <div className="cliente-bloco-5">
-            <p className="cliente-texto-2">{PROXIMO.quando}</p>
-            <p className="cliente-texto-3">{PROXIMO.detalhe}</p>
+        <section className="cliente-secao">
+          <span className="cliente-rotulo">{cliente.iniciais}</span>
+          <div className="cliente-bloco">
+            <h1 className="cliente-titulo-2">{cliente.nome}</h1>
+            <p className="cliente-texto">{cliente.whatsapp} · desde março</p>
           </div>
-          <StatusBadge status={PROXIMO.status} />
-        </div>
-      </section>
+        </section>
 
-      <section className="cliente-secao-2">
-        <div className="cliente-bloco-6">
-          <h2 className={TITULO}>Histórico</h2>
-          <p className="cliente-texto-4">{cliente.visitas} visitas</p>
+        <div className="cliente-bloco-2">
+          <Button className="cliente-botao" onClick={abrirWhatsApp}>
+            WhatsApp
+          </Button>
+          <Button variant="secundario" className="cliente-botao" onClick={() => setAgendando(true)}>
+            Agendar
+          </Button>
         </div>
-        <ListGroup inset>
-          {HISTORICO.map((h) => (
-            <p key={h.data} className="cliente-texto-5">
-              <span className="cliente-rotulo-2">{h.data}</span>
-              <span className="cliente-rotulo-3">{h.servico}</span>
-              <span className="cliente-rotulo-4">{h.valor}</span>
-            </p>
+
+        <dl className="cliente-dados">
+          {numeros.map((n, i) => (
+            <div key={n.rotulo} className={cn("cliente-bloco-3", i > 0 && "cliente-bloco-i")}>
+              <dt className="cliente-termo">{n.rotulo}</dt>
+              <dd className="cliente-valor">{n.valor}</dd>
+            </div>
           ))}
-        </ListGroup>
-      </section>
+        </dl>
 
-      <section className="cliente-secao-2">
-        <div className="cliente-bloco-6">
-          <h2 className={TITULO}>Anotação</h2>
-          <button type="button" onClick={() => setEditando((v) => !v)} className="cliente-botao-2">
-            {editando ? "Pronto" : "Editar"}
-          </button>
-        </div>
-        <div className="cliente-bloco-7">
-          {editando ? (
-            <textarea
-              value={anotacao}
-              onChange={(e) => setAnotacao(e.target.value)}
-              aria-label="Anotação sobre o cliente"
-              autoFocus
-              onFocus={(e) => e.target.setSelectionRange(anotacao.length, anotacao.length)}
-              className="cliente-area-texto"
-            />
-          ) : (
-            <p className="cliente-texto-6">{anotacao}</p>
-          )}
-        </div>
-      </section>
+        <section className="cliente-secao-2">
+          <h2 className={TITULO}>Próximo horário</h2>
+          <div className="cliente-bloco-4">
+            <div className="cliente-bloco-5">
+              <p className="cliente-texto-2">{PROXIMO.quando}</p>
+              <p className="cliente-texto-3">{PROXIMO.detalhe}</p>
+            </div>
+            <StatusBadge status={PROXIMO.status} />
+          </div>
+        </section>
+
+        <section className="cliente-secao-2">
+          <div className="cliente-bloco-6">
+            <h2 className={TITULO}>Histórico</h2>
+            <p className="cliente-texto-4">{cliente.visitas} visitas</p>
+          </div>
+          <ListGroup inset>
+            {HISTORICO.map((h) => (
+              <p key={h.data} className="cliente-texto-5">
+                <span className="cliente-rotulo-2">{h.data}</span>
+                <span className="cliente-rotulo-3">{h.servico}</span>
+                <span className="cliente-rotulo-4">{h.valor}</span>
+              </p>
+            ))}
+          </ListGroup>
+        </section>
+
+        <section className="cliente-secao-2">
+          <div className="cliente-bloco-6">
+            <h2 className={TITULO}>Anotação</h2>
+            <button
+              type="button"
+              onClick={() => setEditando((v) => !v)}
+              className="cliente-botao-2"
+            >
+              {editando ? "Pronto" : "Editar"}
+            </button>
+          </div>
+          <div className="cliente-bloco-7">
+            {editando ? (
+              <textarea
+                value={anotacao}
+                onChange={(e) => setAnotacao(e.target.value)}
+                aria-label="Anotação sobre o cliente"
+                autoFocus
+                onFocus={(e) => e.target.setSelectionRange(anotacao.length, anotacao.length)}
+                className="cliente-area-texto"
+              />
+            ) : (
+              <p className="cliente-texto-6">{anotacao}</p>
+            )}
+          </div>
+        </section>
+      </div>
 
       <NovoAgendamentoSheet open={agendando} onClose={() => setAgendando(false)} />
     </PainelLayout>

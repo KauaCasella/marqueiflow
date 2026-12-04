@@ -3602,3 +3602,106 @@
     box-shadow: 0 16px 48px rgb(14 14 12 / 0.18);
   }
 }
+
+/* ---------- Clientes, detalhes do cliente e resumo no computador ---------- */
+/* Celular: as caixas das colunas não contam no layout (tudo fica como antes). */
+.clientes-tela-lista,
+.clientes-tela-detalhe,
+.resumo-coluna-principal,
+.resumo-coluna-lateral {
+  display: contents;
+}
+
+/* Celular: o espaço dos detalhes da tela Clientes e a lista da tela do cliente não aparecem. */
+.clientes-tela-detalhe-vazio,
+.clientes-tela-so-computador {
+  display: none;
+}
+
+/*
+ * Clientes: título em cima de tudo; lista de 440 px à esquerda; detalhes à direita.
+ * Só a partir de 1200 px: abaixo disso os detalhes ficariam espremidos, então lista e detalhes
+ * continuam em telas separadas, como no celular.
+ */
+@media (min-width: 1200px) {
+  .clientes-tela {
+    display: grid;
+    grid-template-columns: 440px minmax(0, 1fr);
+    align-items: start;
+    /* A tela é mais alta que o conteúdo: as linhas não esticam, ficam no topo. */
+    align-content: start;
+    gap: 24px 32px;
+    line-height: normal;
+  }
+
+  .clientes-tela > .clientes-cabecalho {
+    display: flex;
+    grid-column: 1 / -1;
+  }
+
+  .clientes-tela-lista,
+  .clientes-tela-lista.clientes-tela-so-computador {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .clientes-tela-detalhe,
+  .clientes-tela-detalhe.clientes-tela-detalhe-vazio {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    background-color: var(--color-surface);
+    padding: 24px;
+  }
+
+  /* Sem cliente escolhido: o cartão fica vazio, com o aviso no meio. */
+  .clientes-tela-detalhe-vazio {
+    min-height: 560px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clientes-tela-detalhe-aviso {
+    font-size: 14px;
+    color: var(--color-ink-2);
+  }
+
+  /* Nos detalhes, o "voltar" e o título "Cliente" do celular não fazem falta. */
+  .clientes-tela-detalhe .cliente-cabecalho {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Resumo: título em cima; duas colunas iguais. */
+  .resumo-painel-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    align-content: start;
+    gap: 24px 32px;
+  }
+
+  .resumo-painel-layout > .resumo-cabecalho {
+    grid-column: 1 / -1;
+  }
+
+  .resumo-coluna-principal {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .resumo-coluna-lateral {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
