@@ -860,6 +860,26 @@
     inset: -4px;
   }
 
+  /* Computador: a folha vira uma janela de 480 px no meio da tela, sem a alça (Figma · Modais desktop). */
+  @media (min-width: 1024px) {
+    .folha-fundo {
+      align-items: center;
+      padding: 24px;
+    }
+
+    .folha {
+      max-height: calc(100dvh - 48px);
+      max-width: 480px;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 64px rgb(14 14 12 / 0.18);
+    }
+
+    .folha-alca {
+      display: none;
+    }
+  }
+
   /* ---------- Aviso rápido (toast) ---------- */
   .aviso-area {
     pointer-events: none;
