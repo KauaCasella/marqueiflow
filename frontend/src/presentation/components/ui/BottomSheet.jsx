@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { cn } from "@/presentation/utils/cn";
@@ -11,6 +11,9 @@ const FOCAVEIS =
  * Folha que sobe de baixo (Figma · Modais): fundo escurecido, alça, título, texto e botão de fechar.
  * Fecha ao tocar no fundo, no X ou com Esc. className: ajustes da folha (ex.: outro espaçamento).
  * semFechar: esconde o X (ex.: C3, em que a pessoa precisa escolher uma das opções).
+ *
+ * Animação: no celular a folha sobe de baixo; no computador a janela aparece crescendo um pouco.
+ * Ao fechar, ela fica na tela só o tempo da saída (data-estado="fechando") e depois sai.
  *
  * Acessibilidade: abre fora da tela (portal), deixa a tela de trás inerte, leva o foco para dentro,
  * prende o Tab na folha e devolve o foco para quem abriu quando fecha.
@@ -25,6 +28,9 @@ export function BottomSheet({
   children,
 }) {
   const titleId = useId();
+  // Continua na tela depois de open virar false, até a animação de saída terminar.
+  const [montada, setMontada] = useState(open);
+  if (open && !montada) setMontada(true);
   const folhaRef = useRef(null);
   // Guarda o onClose mais recente sem reabrir a folha quando ele muda.
   const fecharRef = useRef(onClose);
@@ -71,10 +77,15 @@ export function BottomSheet({
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!montada) return null;
+
+  // A saída é a última animação da folha: quando ela termina, a folha sai da tela.
+  const aoTerminarAnimacao = (e) => {
+    if (!open && e.target === e.currentTarget) setMontada(false);
+  };
 
   return createPortal(
-    <div className="folha-fundo">
+    <div className="folha-fundo" data-estado={open ? "aberta" : "fechando"}>
       <div className="folha-escurecimento" onClick={onClose} aria-hidden="true" />
       <div
         ref={folhaRef}
@@ -83,6 +94,7 @@ export function BottomSheet({
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn("folha", className)}
+        onAnimationEnd={aoTerminarAnimacao}
       >
         <div className="folha-alca" aria-hidden="true">
           <div className="folha-alca-barra" />

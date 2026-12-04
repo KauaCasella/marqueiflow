@@ -91,7 +91,10 @@ export default function CadastroProntoPage() {
             className="cadastro-pronto-botao"
             aria-live="polite"
           >
-            {copiado ? "Copiado" : "Copiar"}
+            {/* A key troca o elemento a cada mudança, e a troca de texto entra esmaecendo. */}
+            <span key={copiado ? "copiado" : "copiar"} className="troca-suave">
+              {copiado ? "Copiado" : "Copiar"}
+            </span>
           </button>
         </div>
 

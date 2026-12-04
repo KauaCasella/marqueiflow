@@ -1,12 +1,15 @@
 // AJ-01 — Ajustes (só a tela; dados de exemplo do Figma)
 // "Sair" pede confirmação (modal P7) antes de voltar para a tela Entrar.
+// Copiar o link troca o ícone por um check verde por 2 s, para mostrar que deu certo.
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { SairDaContaSheet } from "@/presentation/components/ajustes/SairDaContaSheet";
 import { SecaoAjustes } from "@/presentation/components/ajustes/SecaoAjustes";
 import { IconButton } from "@/presentation/components/ui/IconButton";
+import { cn } from "@/presentation/utils/cn";
 import copiarIcon from "@/presentation/assets/icons/copiar-15.svg";
+import copiadoIcon from "@/presentation/assets/icons/check.svg";
 
 // Exemplo até existir back-end.
 const SLUG = "rafabarber";
@@ -39,6 +42,13 @@ const CONTA = [
 export default function AjustesPage() {
   const navigate = useNavigate();
   const [saindo, setSaindo] = useState(false);
+  const [copiado, setCopiado] = useState(false);
+
+  const copiar = async () => {
+    await copiarLink();
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 2000);
+  };
   const conta = [
     ...CONTA,
     { id: "sair", label: "Sair", perigo: true, onClick: () => setSaindo(true) },
@@ -58,11 +68,11 @@ export default function AjustesPage() {
           </p>
         </div>
         <IconButton
-          icon={copiarIcon}
+          icon={copiado ? copiadoIcon : copiarIcon}
           iconSize={15}
-          label="Copiar link"
-          onClick={copiarLink}
-          className="ajustes-botao-icone"
+          label={copiado ? "Link copiado" : "Copiar link"}
+          onClick={copiar}
+          className={cn("ajustes-botao-icone", copiado && "ajustes-botao-icone-copiado")}
         />
       </section>
 
