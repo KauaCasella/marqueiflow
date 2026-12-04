@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { ABAS_PAINEL } from "@/presentation/components/painel/abasPainel";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { cn } from "@/presentation/utils/cn";
+import engrenagemIcon from "@/presentation/assets/icons/engrenagem-18.svg";
 
 // Exemplo até existir back-end.
 const PERFIL = { iniciais: "RB", nome: "Rafa Barber", plano: "Plano grátis" };
@@ -32,7 +33,13 @@ export function MenuLateral({ ativa }) {
         })}
       </nav>
 
-      <Link to="/painel/ajustes" className="menu-lateral-perfil">
+      {/* O cartão todo leva para Ajustes; a engrenagem deixa isso visível. */}
+      <Link
+        to="/painel/ajustes"
+        aria-label={`${PERFIL.nome}, ${PERFIL.plano}. Abrir ajustes`}
+        title="Ajustes"
+        className="menu-lateral-perfil"
+      >
         <span className="menu-lateral-perfil-avatar" aria-hidden="true">
           {PERFIL.iniciais}
         </span>
@@ -40,6 +47,13 @@ export function MenuLateral({ ativa }) {
           <span className="menu-lateral-perfil-nome">{PERFIL.nome}</span>
           <span className="menu-lateral-perfil-plano">{PERFIL.plano}</span>
         </span>
+        <img
+          src={engrenagemIcon}
+          alt=""
+          width={18}
+          height={18}
+          className="menu-lateral-perfil-engrenagem"
+        />
       </Link>
     </aside>
   );

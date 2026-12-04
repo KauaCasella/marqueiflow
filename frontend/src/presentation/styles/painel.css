@@ -3394,6 +3394,23 @@
     color: var(--color-surface);
   }
 
+  /* Engrenagem no fim do cartão: mostra que ele abre os ajustes. Gira um pouco quando o mouse passa. */
+  .menu-lateral-perfil-engrenagem {
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform 200ms ease-out;
+  }
+
+  .menu-lateral-perfil:hover .menu-lateral-perfil-engrenagem {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-lateral-perfil-engrenagem {
+      transition: none;
+    }
+  }
+
   .menu-lateral-perfil-textos {
     display: flex;
     min-width: 0;
