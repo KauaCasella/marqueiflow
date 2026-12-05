@@ -1433,6 +1433,22 @@
   padding-bottom: 14px;
 }
 
+/* Prazo para remarcar sem pagar outro sinal, abaixo do quanto cobrar. */
+.pix-campos-bloco .pix-campos-prazo {
+  margin-top: 18px;
+}
+
+/* components/pagamento/PrazoRemarcar.jsx: o texto "horas antes" no fim do campo livre. */
+.prazo-remarcar-sufixo {
+  font-size: 14px;
+  color: var(--color-ink-3);
+  white-space: nowrap;
+}
+
+.prazo-remarcar-campo {
+  max-width: 280px;
+}
+
 /* ---------- components/painel/BarraDeAbas.jsx ---------- */
 .barra-de-abas {
   position: sticky;
