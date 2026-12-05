@@ -3776,9 +3776,10 @@
 }
 
 @media (min-width: 1024px) {
-  /* Ajustes: uma coluna de 720 px, como no Figma. */
+  /* Ajustes: uma coluna de 720 px, centralizada no espaço ao lado do menu. */
   .ajustes-painel-layout {
     max-width: 816px;
+    margin-inline: auto;
     gap: 20px;
   }
 
@@ -3807,7 +3808,8 @@
   .moldura-ajustes-conteudo > .folgas,
   .moldura-ajustes-conteudo > .tela-ajustes,
   .moldura-ajustes-conteudo > .servico-form-2 {
-    margin-inline: 0;
+    width: 100%;
+    margin-inline: auto;
     max-width: 720px;
     flex: none;
     padding-top: 0;
@@ -5724,7 +5726,7 @@
 }
 
 @media (min-width: 1024px) {
-  /* Computador: uma coluna de 720 px à esquerda; o botão fica logo depois do aviso. */
+  /* Computador: uma coluna de 720 px centralizada; o botão fica logo depois do aviso. */
   .financeiro-painel-layout {
     padding: 40px 48px 48px;
   }
@@ -5732,6 +5734,7 @@
   .financeiro-painel-layout > * {
     width: 100%;
     max-width: 720px;
+    margin-inline: auto;
   }
 
   .financeiro-cabecalho {
@@ -5746,7 +5749,7 @@
 
   .financeiro-rodape {
     position: static;
-    margin-inline: 0;
+    margin-inline: auto;
     padding: 20px 0 0;
   }
 }

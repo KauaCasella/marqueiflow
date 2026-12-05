@@ -1551,7 +1551,7 @@
 
 /* ---------- Computador ---------- */
 @media (min-width: 1024px) {
-  /* Uma coluna de 720 px à esquerda, 20 px entre os blocos. */
+  /* Uma coluna de 720 px centralizada, 20 px entre os blocos. */
   .whatsapp-painel-layout {
     gap: 20px;
     padding-top: 40px;
@@ -1560,6 +1560,18 @@
   .whatsapp-painel-layout > * {
     width: 100%;
     max-width: 720px;
+    margin-inline: auto;
+  }
+
+  /* O selo solto (17a) e as abas ficam mais estreitos, alinhados à esquerda da coluna. */
+  .whatsapp-painel-layout > .whatsapp-selo,
+  .whatsapp-painel-layout > .whatsapp-abas {
+    margin-left: max(0px, calc((100% - 720px) / 2));
+    margin-right: 0;
+  }
+
+  .whatsapp-painel-layout > .whatsapp-selo {
+    width: fit-content;
   }
 
   .whatsapp-topo {
@@ -1579,7 +1591,7 @@
 
   /* Conversas lado a lado, sem deslizar. */
   .whatsapp-conversas {
-    margin-inline: 0;
+    margin-inline: auto;
     overflow: visible;
     padding-inline: 0;
   }
