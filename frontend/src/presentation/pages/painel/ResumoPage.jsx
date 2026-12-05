@@ -1,10 +1,12 @@
 // RES-01 — Resumo do mês (só a tela; dados de exemplo do Figma)
 // As setas trocam entre 3 meses de exemplo; novembro (o atual) é o último, então a seta da direita
 // fica apagada nele. No gráfico, tocar numa barra mostra o número daquele dia.
+// No mês atual, as entradas e saídas (12b) vêm primeiro e o gráfico logo abaixo.
 import { Fragment, useState } from "react";
-import { Link } from "react-router";
 import { cn } from "@/presentation/utils/cn";
-import { SALDO_DO_MES } from "@/presentation/components/financeiro/financeiroExemplo";
+import { EntradasESaidas } from "@/presentation/components/financeiro/EntradasESaidas";
+import { RegistrarFinanceiroSheet } from "@/presentation/components/financeiro/RegistrarFinanceiroSheet";
+import { Button } from "@/presentation/components/ui/Button";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { DiasMaisCheios } from "@/presentation/components/resumo/DiasMaisCheios";
 import { IconButton } from "@/presentation/components/ui/IconButton";
@@ -13,8 +15,6 @@ import { ListRow } from "@/presentation/components/ui/ListRow";
 import { NumeroAnimado } from "@/presentation/components/ui/NumeroAnimado";
 import setaEsquerda from "@/presentation/assets/icons/seta-esquerda-16.svg";
 import setaDireita from "@/presentation/assets/icons/seta-direita-16.svg";
-import cartaoIcon from "@/presentation/assets/icons/cartao-18.svg";
-import setaIcon from "@/presentation/assets/icons/seta-direita-18-cinza.svg";
 
 // Exemplo até existir back-end.
 const MESES = [
@@ -64,7 +64,10 @@ const DIAS_SEMANA = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 
 export default function ResumoPage() {
   const [indice, setIndice] = useState(MESES.length - 1);
+  const [registrando, setRegistrando] = useState(false);
   const mes = MESES[indice];
+  // Só há lançamentos de exemplo do mês atual (novembro).
+  const mesAtual = indice === MESES.length - 1;
   const dias = mes.dias.map((altura, i) => ({
     id: DIAS_SEMANA[i],
     label: DIAS_SEMANA[i],
@@ -99,6 +102,18 @@ export default function ResumoPage() {
           />
         </div>
       </header>
+
+      {mesAtual && (
+        <section className="resumo-entradas" aria-labelledby="resumo-entradas-titulo">
+          <h2 id="resumo-entradas-titulo" className="resumo-subtitulo-2">
+            Entradas e saídas
+          </h2>
+          <EntradasESaidas />
+          <Button className="resumo-entradas-botao" onClick={() => setRegistrando(true)}>
+            Nova entrada ou saída
+          </Button>
+        </section>
+      )}
 
       {/* Computador: faturamento e números à esquerda; dias e mais vendidos à direita. */}
       <div className="resumo-coluna-principal">
@@ -159,21 +174,9 @@ export default function ResumoPage() {
             ))}
           </ListGroup>
         </section>
-
-        {/* 12b — leva para as entradas e saídas. Só há exemplo do mês atual (novembro). */}
-        {indice === MESES.length - 1 && (
-          <Link to="/painel/resumo/financeiro" className="resumo-financeiro">
-            <span className="resumo-financeiro-icone" aria-hidden="true">
-              <img src={cartaoIcon} alt="" width={18} height={18} />
-            </span>
-            <span className="resumo-financeiro-texto">
-              <span className="resumo-financeiro-titulo">Entradas e saídas</span>
-              <span className="resumo-financeiro-detalhe">{SALDO_DO_MES}</span>
-            </span>
-            <img src={setaIcon} alt="" width={18} height={18} />
-          </Link>
-        )}
       </div>
+
+      <RegistrarFinanceiroSheet open={registrando} onClose={() => setRegistrando(false)} />
     </PainelLayout>
   );
 }

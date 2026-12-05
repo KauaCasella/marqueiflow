@@ -5666,62 +5666,21 @@
   color: var(--color-ink);
 }
 
-/* Resumo: cartão que leva para as entradas e saídas (12 · Resumo do mês). */
-.resumo-financeiro {
+/* Resumo: entradas e saídas no topo (12b), antes do gráfico do mês. */
+.resumo-entradas {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--color-line);
-  border-radius: 16px;
-  background-color: var(--color-surface);
-  padding: 14px 16px;
-  transition: transform 120ms ease-out;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.resumo-financeiro:active {
-  transform: scale(0.99);
-}
-
-.resumo-financeiro:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
-
-.resumo-financeiro-icone {
-  display: flex;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background-color: var(--color-paper);
-}
-
-.resumo-financeiro-texto {
-  display: flex;
-  min-width: 0;
-  flex: 1;
   flex-direction: column;
-  gap: 2px;
-  line-height: normal;
+  gap: 16px;
 }
 
-.resumo-financeiro-titulo {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-ink);
+.resumo-entradas-botao {
+  width: 100%;
 }
 
-.resumo-financeiro-detalhe {
-  font-size: 13px;
-  color: var(--color-ink-2);
-}
-
-@media (hover: hover) {
-  .resumo-financeiro:hover {
-    border-color: var(--color-ink-3);
+@media (min-width: 1024px) {
+  /* Ocupa as duas colunas; o faturamento e o gráfico ficam embaixo, lado a lado. */
+  .resumo-painel-layout > .resumo-entradas {
+    grid-column: 1 / -1;
   }
 }
 
