@@ -369,6 +369,17 @@
   color: var(--color-ink);
 }
 
+/* "Outra área": sem sugestões, só o convite para adicionar. */
+.servicos-step-vazio {
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
 .servicos-step-linha {
   display: flex;
   align-items: center;
