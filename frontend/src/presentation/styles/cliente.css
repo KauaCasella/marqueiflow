@@ -1411,6 +1411,37 @@
   color: var(--color-ink);
 }
 
+/* Sinal e remarcação: as regras do sinal antes de agendar. */
+.profissional-regras {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  padding: 16px;
+}
+
+.profissional-regras-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.profissional-regras-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: disc;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
 .profissional-lista-pausada {
   opacity: 55%;
 }
