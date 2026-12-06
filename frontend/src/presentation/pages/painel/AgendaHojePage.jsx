@@ -1,8 +1,8 @@
 // AG-01 — Agenda de hoje (só a tela; dados de exemplo do Figma)
 // /painel mostra o dia com atendimentos; /painel?estado=vazia, o primeiro dia sem nenhum;
 // /painel?estado=notificacao, o aviso de um agendamento que acabou de chegar.
-// /painel?ver=calendario mostra o dia numa grade de horários (Figma 08b): no celular uma coluna só,
-// no computador uma coluna por profissional.
+// Por padrão o dia aparece numa grade de horários (Figma 08b): no celular uma coluna só,
+// no computador uma coluna por profissional. /painel?ver=lista mostra em lista.
 import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
@@ -105,7 +105,7 @@ const NOVO = {
 export default function AgendaHojePage() {
   const [params] = useSearchParams();
   const vazia = params.get("estado") === "vazia";
-  const calendario = params.get("ver") === "calendario";
+  const calendario = params.get("ver") !== "lista";
   const computador = useComputador();
   const [aberto, setAberto] = useState(null);
   // P2: null = fechado; senão, o horário que já vem escolhido.
