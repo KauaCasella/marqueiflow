@@ -1,17 +1,36 @@
 // AG-01 — Modal P1 · Detalhes do agendamento (só a tela; dados de exemplo do Figma)
+// Ao lado do "Confirmado" aparece a situação do atendimento: A atender, Atendido ou Faltou.
+// "Atendido" e "Faltou" marcam essa situação (tocar de novo no mesmo desmarca).
 import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
+import { useSituacao } from "@/presentation/hooks/useSituacao";
+import { avisar } from "@/presentation/utils/avisos";
 import lapisIcon from "@/presentation/assets/icons/lapis-18.svg";
 import relogioIcon from "@/presentation/assets/icons/relogio-18.svg";
 
+const AVISOS = {
+  atendido: "Marcado como atendido",
+  faltou: "Marcado como falta",
+  "a-atender": "Voltou para a atender",
+};
+
 /**
  * agendamento: { cliente, contato, status, servico, horario, valor, sinal }.
- * Os botões só fecham a folha nesta fase (sem regra).
+ * Os outros botões só fecham a folha nesta fase (sem regra).
  */
 export function DetalhesAgendamentoSheet({ agendamento, onClose }) {
   const a = agendamento;
+  const { situacaoDe, marcar } = useSituacao();
+  const situacao = situacaoDe(a);
+
+  const trocarSituacao = (nova) => {
+    const final = situacao === nova ? "a-atender" : nova;
+    marcar(a, final);
+    avisar(AVISOS[final]);
+    onClose();
+  };
   const linhas = a
     ? [
         { label: "Serviço", valor: a.servico, icone: lapisIcon },
@@ -25,8 +44,9 @@ export function DetalhesAgendamentoSheet({ agendamento, onClose }) {
     <BottomSheet open={Boolean(a)} onClose={onClose} title={a?.cliente} description={a?.contato}>
       {a && (
         <>
-          <div className="detalhes-agendamento-bloco">
+          <div className="detalhes-agendamento-bloco detalhes-agendamento-selos">
             <StatusBadge status={a.status} />
+            <StatusBadge status={situacao} />
           </div>
 
           <ListGroup inset className="detalhes-agendamento-lista">
@@ -56,16 +76,18 @@ export function DetalhesAgendamentoSheet({ agendamento, onClose }) {
             )}
             <div className="detalhes-agendamento-bloco-4">
               <Button
-                variant="secundario"
+                variant={situacao === "atendido" ? "primario" : "secundario"}
                 className="detalhes-agendamento-botao-2"
-                onClick={onClose}
+                aria-pressed={situacao === "atendido"}
+                onClick={() => trocarSituacao("atendido")}
               >
                 Atendido
               </Button>
               <Button
-                variant="secundario"
+                variant={situacao === "faltou" ? "primario" : "secundario"}
                 className="detalhes-agendamento-botao-2"
-                onClick={onClose}
+                aria-pressed={situacao === "faltou"}
+                onClick={() => trocarSituacao("faltou")}
               >
                 Faltou
               </Button>

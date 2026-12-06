@@ -359,6 +359,18 @@
   display: flex;
 }
 
+/* Lista do dia: atendimento já atendido (ou que faltou) fica mais apagado */
+.agenda-do-dia-concluido .agenda-do-dia-texto-3,
+.agenda-do-dia-concluido .agenda-do-dia-texto-4 {
+  color: var(--color-ink-2);
+}
+
+/* Confirmação e situação do atendimento, lado a lado */
+.detalhes-agendamento-selos {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .detalhes-agendamento-lista {
   --tw-leading: normal;
   line-height: normal;
@@ -4171,6 +4183,28 @@
 .grade-bloco-aguardando {
   border-left-color: var(--color-accent);
   background-color: var(--color-accent-soft);
+}
+
+/* Já atendido: cinza, com a borda preta (o "feito" da agenda). */
+.grade-bloco-atendido {
+  border-left-color: var(--color-ink);
+  background-color: var(--color-line);
+}
+
+.grade-bloco-atendido .grade-bloco-nome,
+.grade-bloco-atendido .grade-bloco-detalhe {
+  color: var(--color-ink-2);
+}
+
+/* Faltou: borda vermelha e nome riscado. */
+.grade-bloco-faltou {
+  border-left-color: var(--color-danger);
+  background-color: var(--color-surface);
+}
+
+.grade-bloco-faltou .grade-bloco-nome {
+  color: var(--color-ink-3);
+  text-decoration-line: line-through;
 }
 
 .grade-bloco-nome {
