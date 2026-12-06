@@ -2,14 +2,16 @@
 // Celular: só a lista. Computador: a lista à esquerda e, à direita, o espaço dos detalhes,
 // que pede para escolher um cliente (ao escolher, abre /painel/clientes/:id com os dois lados).
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
+import { BotaoNovoCliente } from "@/presentation/components/clientes/BotaoNovoCliente";
 import { ColunaClientes } from "@/presentation/components/clientes/ColunaClientes";
 
 export default function ClientesPage() {
   return (
     <PainelLayout aba="clientes" className="clientes-painel-layout clientes-tela">
+      {/* O total (128) já aparece no filtro "Todos"; no lugar dele, o "+ Novo cliente". */}
       <header className="clientes-cabecalho">
         <h1 className="clientes-titulo">Clientes</h1>
-        <p className="clientes-texto">128 no total</p>
+        <BotaoNovoCliente />
       </header>
 
       <div className="clientes-tela-lista">

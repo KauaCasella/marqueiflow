@@ -2404,6 +2404,16 @@
   inset-block: -2px;
 }
 
+/* "+ Novo cliente" no cabeçalho de Clientes (mesmo estilo do "Chamar") */
+.clientes-botao-novo {
+  gap: 6px;
+  padding-left: 12px;
+}
+
+.clientes-cabecalho:has(.clientes-botao-novo) {
+  align-items: center;
+}
+
 .clientes-texto-4 {
   border-radius: 16px;
   border-style: solid;
