@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { AuthLayout } from "@/presentation/components/auth/AuthLayout";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 export default function CriarContaPage() {
   const navigate = useNavigate();
@@ -25,6 +26,7 @@ export default function CriarContaPage() {
     >
       <TextField
         label="Seu nome"
+        {...REGRA.texto}
         required
         autoComplete="name"
         placeholder="Rafael Barbosa"
@@ -33,6 +35,7 @@ export default function CriarContaPage() {
       />
       <TextField
         label="E-mail"
+        {...REGRA.email}
         required
         type="email"
         inputMode="email"
@@ -44,13 +47,14 @@ export default function CriarContaPage() {
       />
       <TextField
         label="Senha"
+        {...REGRA.senhaNova}
         required
         type="password"
         autoComplete="new-password"
         placeholder="Crie uma senha"
         value={senha}
         onChange={(e) => setSenha(e.target.value)}
-        hint="Pelo menos 8 caracteres."
+        hint="Pelo menos 8 caracteres, com letras e números."
       />
     </AuthLayout>
   );

@@ -6,6 +6,7 @@ import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
 import { TextField } from "@/presentation/components/ui/TextField";
 import { validarFormulario } from "@/presentation/utils/validarFormulario";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 /** Nome, WhatsApp, Aniversário e Anotação — os mesmos nos dois modais. */
 function CamposCliente({ dados, onChange }) {
@@ -14,6 +15,7 @@ function CamposCliente({ dados, onChange }) {
     <>
       <TextField
         label="Nome"
+        {...REGRA.texto}
         required
         autoComplete="off"
         placeholder="Ana Ribeiro"
@@ -22,6 +24,7 @@ function CamposCliente({ dados, onChange }) {
       />
       <TextField
         label="WhatsApp"
+        {...REGRA.whatsapp}
         required
         type="tel"
         inputMode="tel"
@@ -33,6 +36,7 @@ function CamposCliente({ dados, onChange }) {
       />
       <TextField
         label="Aniversário (opcional)"
+        {...REGRA.aniversario}
         inputMode="numeric"
         placeholder="dd/mm"
         value={dados.aniversario}

@@ -12,6 +12,7 @@ import lapisIcon from "@/presentation/assets/icons/lapis-18.svg";
 import calendarioIcon from "@/presentation/assets/icons/calendario-18.svg";
 import relogioIcon from "@/presentation/assets/icons/relogio-18.svg";
 import setaIcon from "@/presentation/assets/icons/seta-direita-16-clara.svg";
+import { REGRA_NOME_OU_WHATSAPP } from "@/presentation/utils/regrasDeCampo";
 
 // Exemplo até existir back-end.
 const SERVICOS = ["Corte · 30 min", "Corte + barba · 50 min", "Barba · 20 min"];
@@ -84,6 +85,7 @@ export function NovoAgendamentoSheet({ open, onClose, dia = DIAS[0], horario = "
       >
         <TextField
           label="Cliente"
+          {...REGRA_NOME_OU_WHATSAPP}
           required
           placeholder="Ana Ribeiro"
           value={cliente}

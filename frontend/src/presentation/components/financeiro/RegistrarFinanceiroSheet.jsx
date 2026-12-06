@@ -10,6 +10,7 @@ import { TextField } from "@/presentation/components/ui/TextField";
 import { Toast } from "@/presentation/components/ui/Toast";
 import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import { CATEGORIAS, FORMAS_PAGAMENTO } from "./financeiroExemplo";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 const TIPOS = [
   { value: "entrada", label: "Entrada" },
@@ -53,9 +54,16 @@ export function RegistrarFinanceiroSheet({ open, onClose }) {
             onChange={trocarTipo}
             className="segmentado-papel"
           />
-          <TextField label="Valor" required inputMode="decimal" placeholder="R$ 150,00" />
+          <TextField
+            label="Valor"
+            {...REGRA.dinheiro}
+            required
+            inputMode="decimal"
+            placeholder="R$ 150,00"
+          />
           <TextField
             label="Descrição"
+            {...REGRA.texto}
             required
             placeholder={tipo === "entrada" ? "Venda de pomada modeladora" : "Compra de lâminas"}
           />

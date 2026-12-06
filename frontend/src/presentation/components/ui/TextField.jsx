@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/presentation/utils/cn";
 
 const hintTones = {
@@ -10,7 +10,10 @@ const hintTones = {
 /** Mensagem do erro de preenchimento, pelo motivo que o navegador acusou. */
 function mensagemDeErro(entrada) {
   if (entrada.validity.valueMissing) return "Preencha este campo.";
-  if (entrada.validity.typeMismatch && entrada.type === "email") return "Confira o e-mail.";
+  if (entrada.validity.customError) return entrada.validationMessage;
+  if (entrada.validity.typeMismatch && entrada.type === "email") {
+    return "Digite um e-mail válido, como nome@email.com.";
+  }
   return "Confira este campo.";
 }
 
@@ -20,9 +23,12 @@ function mensagemDeErro(entrada) {
  * suffix: ícone no fim da caixa. hintTone: "neutro" | "sucesso" | "erro" (erro também pinta a borda).
  * Movimento: a borda muda suave no foco; ao entrar em erro a caixa treme e a mensagem aparece.
  *
- * Obrigatório: passe `required`. Quando o formulário confere os campos (validarFormulario) e este
- * está vazio, a borda fica vermelha com "Preencha este campo." embaixo; o primeiro campo com erro
- * ganha o foco e a tela rola até ele. Ao digitar, o erro some.
+ * Validação (ver utils/regrasDeCampo.js e utils/validarFormulario.js):
+ * - required: não pode ficar vazio ("Preencha este campo.").
+ * - validar(valor): devolve a mensagem de erro, ou null se estiver certo. Só roda com algo digitado.
+ * - mascara(valor): formata enquanto digita (ex.: "(19) 9 8123-4567").
+ * O erro aparece quando o formulário confere os campos; o primeiro com erro ganha o foco e a tela
+ * rola até ele. Depois disso a mensagem acompanha a digitação e some quando o valor fica certo.
  */
 export function TextField({
   label,
@@ -36,11 +42,22 @@ export function TextField({
   id,
   onChange,
   onInvalid,
+  validar,
+  mascara,
   ...inputProps
 }) {
   const autoId = useId();
   const inputId = id ?? autoId;
+  const entradaRef = useRef(null);
   const [erro, setErro] = useState(null);
+
+  // Mantém a regra de formato em dia a cada renderização (o valor ou um campo vizinho pode ter mudado).
+  useLayoutEffect(() => {
+    const el = entradaRef.current;
+    if (!el) return;
+    const mensagem = validar && el.value ? validar(el.value) : null;
+    el.setCustomValidity(mensagem ?? "");
+  });
 
   const dica = erro ?? hint;
   const tom = erro ? "erro" : hintTone;
@@ -62,12 +79,21 @@ export function TextField({
       >
         {prefix && <span className={cn("campo-prefixo", prefixClassName)}>{prefix}</span>}
         <input
+          ref={entradaRef}
           id={inputId}
           aria-describedby={hintId}
           aria-invalid={tom === "erro" || undefined}
           className={cn("campo-entrada", inputClassName)}
           onChange={(e) => {
-            if (erro && e.target.validity.valid) setErro(null);
+            const el = e.target;
+            if (mascara) {
+              const formatado = mascara(el.value);
+              if (formatado !== el.value) el.value = formatado;
+            }
+            const mensagem = validar && el.value ? validar(el.value) : null;
+            el.setCustomValidity(mensagem ?? "");
+            // Com o erro já à mostra, a mensagem acompanha o que a pessoa digita.
+            if (erro) setErro(el.validity.valid ? null : mensagemDeErro(el));
             onChange?.(e);
           }}
           onInvalid={(e) => {

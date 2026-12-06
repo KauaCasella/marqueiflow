@@ -7,6 +7,7 @@ import { TextField } from "@/presentation/components/ui/TextField";
 import { cn } from "@/presentation/utils/cn";
 import checkIcon from "@/presentation/assets/icons/check-14.svg";
 import { CadastroLayout } from "./CadastroLayout";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 const DURACOES_NOVO = [15, 30, 40, 60, 90, "outro"];
 const DURACOES_EDITAR = [30, 40, 50, 60, 90, "outro"];
@@ -42,6 +43,7 @@ export function ServicoCadastroForm({ editar = false }) {
     >
       <TextField
         label="Nome do serviço"
+        {...REGRA.texto}
         required
         placeholder="Pigmentação"
         value={nome}
@@ -72,6 +74,7 @@ export function ServicoCadastroForm({ editar = false }) {
 
       <TextField
         label="Preço"
+        {...REGRA.dinheiro}
         required
         prefix="R$"
         prefixClassName="servico-form-campo-prefixo"

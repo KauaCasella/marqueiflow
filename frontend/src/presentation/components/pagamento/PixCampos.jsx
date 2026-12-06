@@ -6,6 +6,7 @@ import { ListRow } from "@/presentation/components/ui/ListRow";
 import { PrazoRemarcar } from "./PrazoRemarcar";
 import { Switch } from "@/presentation/components/ui/Switch";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { REGRA, regraChavePix } from "@/presentation/utils/regrasDeCampo";
 
 const tiposDeChave = [
   { value: "celular", label: "Celular", placeholder: "(19) 9 8123-4567", inputMode: "tel" },
@@ -44,6 +45,7 @@ export function PixCampos({ inicial = {} }) {
 
       <TextField
         label="Chave Pix"
+        {...regraChavePix(tipo)}
         required
         placeholder={tipoAtual.placeholder}
         inputMode={tipoAtual.inputMode}
@@ -53,6 +55,7 @@ export function PixCampos({ inicial = {} }) {
       />
       <TextField
         label="Nome de quem recebe"
+        {...REGRA.texto}
         required
         placeholder="Rafael Barbosa"
         autoComplete="name"

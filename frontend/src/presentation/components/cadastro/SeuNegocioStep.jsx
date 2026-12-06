@@ -6,6 +6,7 @@ import { TextField } from "@/presentation/components/ui/TextField";
 import { cn } from "@/presentation/utils/cn";
 import checkIcon from "@/presentation/assets/icons/check-14.svg";
 import { CadastroLayout } from "./CadastroLayout";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 const LOCAIS = [
   { id: "espaco", label: "No meu espaço" },
@@ -41,6 +42,7 @@ export function SeuNegocioStep() {
       />
       <TextField
         label="Nome do negócio"
+        {...REGRA.texto}
         required
         placeholder="Rafa Barber"
         autoComplete="organization"
@@ -49,6 +51,7 @@ export function SeuNegocioStep() {
       />
       <TextField
         label="WhatsApp do negócio"
+        {...REGRA.whatsapp}
         required
         type="tel"
         autoComplete="tel-national"
@@ -59,6 +62,7 @@ export function SeuNegocioStep() {
       />
       <TextField
         label="Instagram (opcional)"
+        {...REGRA.instagram}
         placeholder="@rafabarber"
         autoCapitalize="none"
         autoCorrect="off"

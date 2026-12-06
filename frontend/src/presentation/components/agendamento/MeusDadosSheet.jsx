@@ -4,6 +4,7 @@ import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
 import { TextField } from "@/presentation/components/ui/TextField";
 import { validarFormulario } from "@/presentation/utils/validarFormulario";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 /**
  * O cliente corrige o nome e o WhatsApp do agendamento.
@@ -30,6 +31,7 @@ export function MeusDadosSheet({ open, onClose, dados, onSalvar }) {
       <form onSubmit={salvar} noValidate className="meus-dados-formulario">
         <TextField
           label="Seu nome"
+          {...REGRA.texto}
           required
           autoComplete="name"
           value={nome}
@@ -37,6 +39,7 @@ export function MeusDadosSheet({ open, onClose, dados, onSalvar }) {
         />
         <TextField
           label="WhatsApp"
+          {...REGRA.whatsapp}
           required
           type="tel"
           inputMode="tel"

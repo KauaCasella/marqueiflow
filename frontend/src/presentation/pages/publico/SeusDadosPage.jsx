@@ -12,6 +12,7 @@ import { TextField } from "@/presentation/components/ui/TextField";
 import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
 import cadeadoIcon from "@/presentation/assets/icons/cadeado-20.svg";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 export default function SeusDadosPage() {
   const { slug } = useParams();
@@ -58,6 +59,7 @@ export default function SeusDadosPage() {
 
         <TextField
           label="Seu nome"
+          {...REGRA.texto}
           required
           placeholder="Lucas Andrade"
           autoComplete="name"
@@ -66,6 +68,7 @@ export default function SeusDadosPage() {
         />
         <TextField
           label="WhatsApp"
+          {...REGRA.whatsapp}
           required
           type="tel"
           inputMode="tel"

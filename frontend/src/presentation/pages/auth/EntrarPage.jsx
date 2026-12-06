@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AuthLayout } from "@/presentation/components/auth/AuthLayout";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 export default function EntrarPage() {
   const navigate = useNavigate();
@@ -24,6 +25,7 @@ export default function EntrarPage() {
     >
       <TextField
         label="E-mail"
+        {...REGRA.email}
         required
         type="email"
         inputMode="email"

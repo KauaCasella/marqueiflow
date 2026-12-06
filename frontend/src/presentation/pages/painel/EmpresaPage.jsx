@@ -6,6 +6,7 @@ import { NotaAjustes, TelaAjustes } from "@/presentation/components/ajustes/Tela
 import { PessoaChips } from "@/presentation/components/ui/PessoaChips";
 import { PhotoInput } from "@/presentation/components/ui/PhotoInput";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 const LOCAIS = [
   { value: "espaco", label: "No meu espaço" },
@@ -44,12 +45,14 @@ export default function EmpresaPage() {
 
       <TextField
         label="Nome do negócio"
+        {...REGRA.texto}
         required
         autoComplete="organization"
         defaultValue="Rafa Barber"
       />
       <TextField
         label="Seu link"
+        {...REGRA.link}
         required
         autoCapitalize="none"
         spellCheck={false}
@@ -57,6 +60,7 @@ export default function EmpresaPage() {
       />
       <TextField
         label="WhatsApp do negócio"
+        {...REGRA.whatsapp}
         required
         type="tel"
         autoComplete="tel-national"
@@ -65,6 +69,7 @@ export default function EmpresaPage() {
       />
       <TextField
         label="Instagram (opcional)"
+        {...REGRA.instagram}
         autoCapitalize="none"
         spellCheck={false}
         defaultValue="@rafabarber"

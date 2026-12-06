@@ -5,6 +5,7 @@ import { Checkbox } from "@/presentation/components/ui/Checkbox";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { TextField } from "@/presentation/components/ui/TextField";
 import { CadastroLayout, CadastroNota } from "./CadastroLayout";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 const SERVICOS = [
   { id: "corte", nome: "Corte", duracao: "30 min" },
@@ -42,6 +43,7 @@ export function ProfissionalCadastroForm() {
     >
       <TextField
         label="Nome"
+        {...REGRA.texto}
         required
         placeholder="Lucas Andrade"
         autoComplete="off"
@@ -50,6 +52,7 @@ export function ProfissionalCadastroForm() {
       />
       <TextField
         label="WhatsApp"
+        {...REGRA.whatsapp}
         required
         type="tel"
         placeholder="(19) 9 9876-5432"
