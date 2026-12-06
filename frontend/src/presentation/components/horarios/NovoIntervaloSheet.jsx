@@ -6,6 +6,7 @@ import { Button } from "@/presentation/components/ui/Button";
 import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { PessoaChips } from "@/presentation/components/ui/PessoaChips";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import relogioIcon from "@/presentation/assets/icons/relogio-18.svg";
 import { PESSOAS } from "./horariosExemplo";
 
@@ -17,6 +18,7 @@ function CampoHora({ label, value, onChange }) {
   return (
     <TextField
       label={label}
+      required
       type="time"
       step={300}
       value={value}
@@ -45,6 +47,7 @@ export function NovoIntervaloSheet({ open, onClose }) {
   const salvar = (e) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!validarFormulario(e.currentTarget)) return;
     onClose();
   };
 

@@ -35,6 +35,7 @@ export default function EsqueciSenhaPage() {
     >
       <TextField
         label="E-mail"
+        required
         type="email"
         inputMode="email"
         autoComplete="email"

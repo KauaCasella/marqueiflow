@@ -512,6 +512,11 @@
 }
 
 /* ---------- components/agenda/NovoAgendamentoSheet.jsx ---------- */
+/* O form só confere o "Cliente"; não muda o layout da folha. */
+.novo-agendamento-form {
+  display: contents;
+}
+
 .novo-agendamento-lista {
   --tw-leading: normal;
   line-height: normal;

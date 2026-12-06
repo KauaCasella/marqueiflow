@@ -6,6 +6,7 @@ import { Button } from "@/presentation/components/ui/Button";
 import { Checkbox } from "@/presentation/components/ui/Checkbox";
 import { DashedButton } from "@/presentation/components/ui/DashedButton";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import maisIcon from "@/presentation/assets/icons/mais.svg";
 import relogioIcon from "@/presentation/assets/icons/relogio-18.svg";
 
@@ -18,6 +19,7 @@ function CampoHora({ label, value, onChange }) {
   return (
     <TextField
       label={label}
+      required
       type="time"
       step={900}
       value={value}
@@ -57,6 +59,7 @@ export function EditarDiaSheet({
     e.preventDefault();
     // A folha abre fora da tela (portal), mas o envio ainda sobe pelo React até o form do passo.
     e.stopPropagation();
+    if (!validarFormulario(e.currentTarget)) return;
     onClose();
   };
 

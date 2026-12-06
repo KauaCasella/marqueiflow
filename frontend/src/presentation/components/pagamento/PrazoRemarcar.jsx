@@ -41,6 +41,7 @@ export function PrazoRemarcar({ className }) {
       {outro && (
         <TextField
           label="Quantas horas antes"
+          required
           className="prazo-remarcar-campo mov-aparece"
           inputMode="numeric"
           placeholder="Ex.: 6"

@@ -25,6 +25,7 @@ export default function CriarContaPage() {
     >
       <TextField
         label="Seu nome"
+        required
         autoComplete="name"
         placeholder="Rafael Barbosa"
         value={nome}
@@ -32,6 +33,7 @@ export default function CriarContaPage() {
       />
       <TextField
         label="E-mail"
+        required
         type="email"
         inputMode="email"
         autoComplete="email"
@@ -42,6 +44,7 @@ export default function CriarContaPage() {
       />
       <TextField
         label="Senha"
+        required
         type="password"
         autoComplete="new-password"
         placeholder="Crie uma senha"

@@ -24,6 +24,7 @@ export default function EntrarPage() {
     >
       <TextField
         label="E-mail"
+        required
         type="email"
         inputMode="email"
         autoComplete="email"
@@ -35,6 +36,7 @@ export default function EntrarPage() {
       <div className="entrar-bloco">
         <TextField
           label="Senha"
+          required
           type="password"
           autoComplete="current-password"
           placeholder="Sua senha"

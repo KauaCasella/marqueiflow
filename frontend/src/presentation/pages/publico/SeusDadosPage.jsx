@@ -9,6 +9,7 @@ import { Button } from "@/presentation/components/ui/Button";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { StepProgress } from "@/presentation/components/ui/StepProgress";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
 import cadeadoIcon from "@/presentation/assets/icons/cadeado-20.svg";
 
@@ -25,6 +26,8 @@ export default function SeusDadosPage() {
   const [carregando, executar] = useCarregando();
   const confirmar = (e) => {
     e.preventDefault();
+    // Nome ou WhatsApp vazio: mostra o erro no campo e não confirma.
+    if (!validarFormulario(e.currentTarget)) return;
     // O botão mostra "carregando" enquanto confirma (o tempo imita o servidor).
     executar(() => {
       if (horarioTomado) setAvisoReservado(true);
@@ -55,6 +58,7 @@ export default function SeusDadosPage() {
 
         <TextField
           label="Seu nome"
+          required
           placeholder="Lucas Andrade"
           autoComplete="name"
           value={nome}
@@ -62,6 +66,7 @@ export default function SeusDadosPage() {
         />
         <TextField
           label="WhatsApp"
+          required
           type="tel"
           inputMode="tel"
           autoComplete="tel"

@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { PainelDaMarca } from "@/presentation/components/auth/PainelDaMarca";
 import { Button } from "@/presentation/components/ui/Button";
 import { Logo } from "@/presentation/components/ui/Logo";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 
 /**
  * titulo/texto: cabeçalho. children: os campos. acao: rótulo do botão principal.
@@ -14,6 +15,8 @@ import { Logo } from "@/presentation/components/ui/Logo";
 export function AuthLayout({ titulo, texto, children, acao, onEnviar, onGoogle, rodape, termos }) {
   const enviar = (e) => {
     e.preventDefault();
+    // Campo obrigatório vazio (ou e-mail errado): mostra o erro nele e não envia.
+    if (!validarFormulario(e.currentTarget)) return;
     onEnviar();
   };
 

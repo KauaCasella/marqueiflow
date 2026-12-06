@@ -6,6 +6,7 @@
 import { useNavigate } from "react-router";
 import { MolduraAjustes } from "@/presentation/components/ajustes/MolduraAjustes";
 import { avisar } from "@/presentation/utils/avisos";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import { Button } from "@/presentation/components/ui/Button";
 import { useCarregando } from "@/presentation/hooks/useCarregando";
 import { IconButton } from "@/presentation/components/ui/IconButton";
@@ -41,6 +42,8 @@ export function TelaAjustes({
   const enviar = onSubmit
     ? (e) => {
         e.preventDefault();
+        // Campo obrigatório vazio: mostra o erro nele e não salva.
+        if (!validarFormulario(e.currentTarget)) return;
         executar(() => {
           onSubmit();
           avisar(aviso);

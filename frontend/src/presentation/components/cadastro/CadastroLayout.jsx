@@ -2,6 +2,7 @@ import { Button } from "@/presentation/components/ui/Button";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { StepProgress } from "@/presentation/components/ui/StepProgress";
 import { cn } from "@/presentation/utils/cn";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import voltar18 from "@/presentation/assets/icons/voltar-18.svg";
 import voltar20 from "@/presentation/assets/icons/voltar-20.svg";
 
@@ -33,6 +34,8 @@ export function CadastroLayout({
 }) {
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Campo obrigatório vazio: mostra o erro nele e não vai para o próximo passo.
+    if (!validarFormulario(e.currentTarget)) return;
     if (canSubmit) onSubmit();
   };
 

@@ -46,6 +46,7 @@ export default function PixPage() {
 
       <TextField
         label="Chave Pix"
+        required
         placeholder={atual.placeholder}
         inputMode={atual.inputMode}
         autoCapitalize="none"
@@ -55,6 +56,7 @@ export default function PixPage() {
       <div className="campo-com-nota">
         <TextField
           label="Nome de quem recebe"
+          required
           autoComplete="name"
           value={nome}
           onChange={(e) => setNome(e.target.value)}

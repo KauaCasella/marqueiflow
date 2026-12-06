@@ -34,6 +34,7 @@ export function ProfissionalForm({ profissional, horario, horarioPara }) {
     <>
       <TextField
         label="Nome"
+        required
         placeholder="Lucas Andrade"
         autoComplete="off"
         value={nome}
@@ -41,6 +42,7 @@ export function ProfissionalForm({ profissional, horario, horarioPara }) {
       />
       <TextField
         label="WhatsApp"
+        required
         type="tel"
         placeholder="(19) 9 0000-0000"
         value={whatsapp}

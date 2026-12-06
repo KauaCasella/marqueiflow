@@ -5,14 +5,16 @@ import { useState } from "react";
 import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 
 /** Nome, WhatsApp, Aniversário e Anotação — os mesmos nos dois modais. */
-function CamposCliente({ dados, onChange, anotacaoOpcional }) {
+function CamposCliente({ dados, onChange }) {
   const mudar = (campo) => (e) => onChange({ ...dados, [campo]: e.target.value });
   return (
     <>
       <TextField
         label="Nome"
+        required
         autoComplete="off"
         placeholder="Ana Ribeiro"
         value={dados.nome}
@@ -20,6 +22,7 @@ function CamposCliente({ dados, onChange, anotacaoOpcional }) {
       />
       <TextField
         label="WhatsApp"
+        required
         type="tel"
         inputMode="tel"
         autoComplete="off"
@@ -36,7 +39,7 @@ function CamposCliente({ dados, onChange, anotacaoOpcional }) {
         onChange={mudar("aniversario")}
       />
       <TextField
-        label={anotacaoOpcional ? "Anotação (opcional)" : "Anotação"}
+        label="Anotação (opcional)"
         placeholder="Ex.: prefere horários depois das 18h"
         value={dados.anotacao}
         onChange={mudar("anotacao")}
@@ -67,10 +70,11 @@ export function NovoClienteSheet({ open, onClose, onSalvar, onSalvarEAgendar }) 
         className="cliente-folha-formulario"
         onSubmit={(e) => {
           e.preventDefault();
+          if (!validarFormulario(e.currentTarget)) return;
           onSalvar(dados);
         }}
       >
-        <CamposCliente dados={dados} onChange={setDados} anotacaoOpcional />
+        <CamposCliente dados={dados} onChange={setDados} />
         <div className="cliente-folha-acoes">
           <Button type="submit" className="cliente-folha-botao">
             Salvar cliente
@@ -78,7 +82,10 @@ export function NovoClienteSheet({ open, onClose, onSalvar, onSalvarEAgendar }) 
           <Button
             variant="secundario"
             className="cliente-folha-botao"
-            onClick={() => onSalvarEAgendar(dados)}
+            onClick={(e) => {
+              if (!validarFormulario(e.currentTarget.form)) return;
+              onSalvarEAgendar(dados);
+            }}
           >
             Salvar e agendar
           </Button>
@@ -113,6 +120,7 @@ export function EditarClienteSheet({ open, onClose, cliente, onSalvar, onExcluir
         className="cliente-folha-formulario"
         onSubmit={(e) => {
           e.preventDefault();
+          if (!validarFormulario(e.currentTarget)) return;
           onSalvar(dados);
         }}
       >

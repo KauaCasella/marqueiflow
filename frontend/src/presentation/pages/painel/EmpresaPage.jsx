@@ -42,15 +42,22 @@ export default function EmpresaPage() {
         </Link>
       </div>
 
-      <TextField label="Nome do negócio" autoComplete="organization" defaultValue="Rafa Barber" />
+      <TextField
+        label="Nome do negócio"
+        required
+        autoComplete="organization"
+        defaultValue="Rafa Barber"
+      />
       <TextField
         label="Seu link"
+        required
         autoCapitalize="none"
         spellCheck={false}
         defaultValue="marqueiflow.com.br/rafabarber"
       />
       <TextField
         label="WhatsApp do negócio"
+        required
         type="tel"
         autoComplete="tel-national"
         defaultValue="(19) 9 8123-4567"

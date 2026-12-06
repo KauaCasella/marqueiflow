@@ -44,6 +44,7 @@ export function PixCampos({ inicial = {} }) {
 
       <TextField
         label="Chave Pix"
+        required
         placeholder={tipoAtual.placeholder}
         inputMode={tipoAtual.inputMode}
         autoCapitalize="none"
@@ -52,6 +53,7 @@ export function PixCampos({ inicial = {} }) {
       />
       <TextField
         label="Nome de quem recebe"
+        required
         placeholder="Rafael Barbosa"
         autoComplete="name"
         value={nome}

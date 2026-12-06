@@ -3,6 +3,7 @@ import { useState } from "react";
 import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 
 /**
  * O cliente corrige o nome e o WhatsApp do agendamento.
@@ -15,6 +16,7 @@ export function MeusDadosSheet({ open, onClose, dados, onSalvar }) {
 
   const salvar = (e) => {
     e.preventDefault();
+    if (!validarFormulario(e.currentTarget)) return;
     onSalvar({ nome, whatsapp });
   };
 
@@ -28,12 +30,14 @@ export function MeusDadosSheet({ open, onClose, dados, onSalvar }) {
       <form onSubmit={salvar} noValidate className="meus-dados-formulario">
         <TextField
           label="Seu nome"
+          required
           autoComplete="name"
           value={nome}
           onChange={(e) => setNome(e.target.value)}
         />
         <TextField
           label="WhatsApp"
+          required
           type="tel"
           inputMode="tel"
           autoComplete="tel"

@@ -42,6 +42,7 @@ export function ProfissionalCadastroForm() {
     >
       <TextField
         label="Nome"
+        required
         placeholder="Lucas Andrade"
         autoComplete="off"
         value={nome}
@@ -49,6 +50,7 @@ export function ProfissionalCadastroForm() {
       />
       <TextField
         label="WhatsApp"
+        required
         type="tel"
         placeholder="(19) 9 9876-5432"
         value={whatsapp}

@@ -6,6 +6,7 @@ import { Button } from "@/presentation/components/ui/Button";
 import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import { cn } from "@/presentation/utils/cn";
 import lapisIcon from "@/presentation/assets/icons/lapis-18.svg";
 import calendarioIcon from "@/presentation/assets/icons/calendario-18.svg";
@@ -69,69 +70,83 @@ export function NovoAgendamentoSheet({ open, onClose, dia = DIAS[0], horario = "
       title="Novo agendamento"
       description="Para quem marcou por mensagem ou ligação."
     >
-      <TextField
-        label="Cliente"
-        placeholder="Ana Ribeiro"
-        value={cliente}
-        onChange={(e) => setCliente(e.target.value)}
-        hint="Nome ou WhatsApp — se já for cliente, aparece aqui."
-      />
+      {/* display: contents — o form não muda o layout da folha, só confere o "Cliente" ao marcar. */}
+      <form
+        noValidate
+        className="novo-agendamento-form"
+        onSubmit={(ev) => {
+          ev.preventDefault();
+          // A folha abre fora da tela (portal), mas o envio ainda sobe pelo React até outro form.
+          ev.stopPropagation();
+          if (!validarFormulario(ev.currentTarget)) return;
+          onClose();
+        }}
+      >
+        <TextField
+          label="Cliente"
+          required
+          placeholder="Ana Ribeiro"
+          value={cliente}
+          onChange={(e) => setCliente(e.target.value)}
+          hint="Nome ou WhatsApp — se já for cliente, aparece aqui."
+        />
 
-      <ListGroup inset className="novo-agendamento-lista">
-        {escolhas.map((e) => {
-          const estaAberta = aberta === e.id;
-          return (
-            <div key={e.id} className="novo-agendamento-bloco">
-              <button
-                type="button"
-                aria-expanded={estaAberta}
-                onClick={() => setAberta(estaAberta ? null : e.id)}
-                className="novo-agendamento-botao"
-              >
-                <img
-                  src={e.icone}
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="novo-agendamento-imagem"
-                />
-                <span className="novo-agendamento-rotulo">{e.label}</span>
-                <span className="novo-agendamento-rotulo-2">{e.valor}</span>
-                <img
-                  src={setaIcon}
-                  alt=""
-                  width={16}
-                  height={16}
-                  className={cn(
-                    "novo-agendamento-imagem-2",
-                    estaAberta && "novo-agendamento-imagem-esta-aberta",
-                  )}
-                />
-              </button>
-              {estaAberta && (
-                <ChoiceChips
-                  label={e.label}
-                  options={opcoes(e.lista)}
-                  value={e.valor}
-                  onChange={(v) => {
-                    e.onChange(v);
-                    setAberta(null);
-                  }}
-                  className="novo-agendamento-opcoes"
-                />
-              )}
-            </div>
-          );
-        })}
-      </ListGroup>
+        <ListGroup inset className="novo-agendamento-lista">
+          {escolhas.map((e) => {
+            const estaAberta = aberta === e.id;
+            return (
+              <div key={e.id} className="novo-agendamento-bloco">
+                <button
+                  type="button"
+                  aria-expanded={estaAberta}
+                  onClick={() => setAberta(estaAberta ? null : e.id)}
+                  className="novo-agendamento-botao"
+                >
+                  <img
+                    src={e.icone}
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="novo-agendamento-imagem"
+                  />
+                  <span className="novo-agendamento-rotulo">{e.label}</span>
+                  <span className="novo-agendamento-rotulo-2">{e.valor}</span>
+                  <img
+                    src={setaIcon}
+                    alt=""
+                    width={16}
+                    height={16}
+                    className={cn(
+                      "novo-agendamento-imagem-2",
+                      estaAberta && "novo-agendamento-imagem-esta-aberta",
+                    )}
+                  />
+                </button>
+                {estaAberta && (
+                  <ChoiceChips
+                    label={e.label}
+                    options={opcoes(e.lista)}
+                    value={e.valor}
+                    onChange={(v) => {
+                      e.onChange(v);
+                      setAberta(null);
+                    }}
+                    className="novo-agendamento-opcoes"
+                  />
+                )}
+              </div>
+            );
+          })}
+        </ListGroup>
 
-      <Button className="novo-agendamento-botao-2" onClick={onClose}>
-        Marcar horário
-      </Button>
+        <Button type="submit" className="novo-agendamento-botao-2">
+          Marcar horário
+        </Button>
 
-      <p className="novo-agendamento-texto">
-        Depois de salvar, um toque envia a confirmação para o WhatsApp da cliente.
-      </p>
+        <p className="novo-agendamento-texto">
+          Depois de salvar, um toque envia a confirmação para o WhatsApp da cliente.
+        </p>
+      </form>
     </BottomSheet>
   );
 }

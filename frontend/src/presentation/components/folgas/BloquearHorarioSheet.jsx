@@ -145,7 +145,7 @@ export function BloquearHorarioSheet({ open, onClose, bloqueio, onRemover }) {
       </ListGroup>
 
       <TextField
-        label="Motivo (só você vê)"
+        label="Motivo (opcional, só você vê)"
         placeholder="Ex.: médico"
         value={motivo}
         onChange={(e) => setMotivo(e.target.value)}

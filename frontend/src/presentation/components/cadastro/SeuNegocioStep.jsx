@@ -41,6 +41,7 @@ export function SeuNegocioStep() {
       />
       <TextField
         label="Nome do negócio"
+        required
         placeholder="Rafa Barber"
         autoComplete="organization"
         value={nome}
@@ -48,6 +49,7 @@ export function SeuNegocioStep() {
       />
       <TextField
         label="WhatsApp do negócio"
+        required
         type="tel"
         autoComplete="tel-national"
         placeholder="(19) 9 8123-4567"

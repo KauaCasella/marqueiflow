@@ -42,6 +42,7 @@ export function ServicoCadastroForm({ editar = false }) {
     >
       <TextField
         label="Nome do serviço"
+        required
         placeholder="Pigmentação"
         value={nome}
         onChange={(e) => setNome(e.target.value)}
@@ -71,6 +72,7 @@ export function ServicoCadastroForm({ editar = false }) {
 
       <TextField
         label="Preço"
+        required
         prefix="R$"
         prefixClassName="servico-form-campo-prefixo"
         inputMode="decimal"
