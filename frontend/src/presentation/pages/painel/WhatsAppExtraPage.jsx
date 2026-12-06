@@ -1,4 +1,5 @@
 // 17g — WhatsApp · Gerenciar extra (/painel/whatsapp/extra). Só a tela; dados de exemplo do Figma.
+// O extra é o envio pelo número do marqueiflow (quem usa o próprio número não paga nada).
 // "Cancelar extra" abre o P17.
 import { useState } from "react";
 import { useNavigate } from "react-router";
@@ -26,12 +27,16 @@ export default function WhatsAppExtraPage() {
       titulo="Gerenciar extra"
       voltarPara="/painel/whatsapp?estado=conectado"
       aba="whatsapp"
-      botao={{ label: "Trocar forma de pagamento", variant: "secundario", onClick: trocarPagamento }}
+      botao={{
+        label: "Trocar forma de pagamento",
+        variant: "secundario",
+        onClick: trocarPagamento,
+      }}
       secundario={{ label: "Cancelar extra", onClick: () => setCancelando(true) }}
     >
       <section className="whatsapp-plano">
         <div className="whatsapp-plano-topo">
-          <p className="whatsapp-plano-nome">Automações WhatsApp</p>
+          <p className="whatsapp-plano-nome">Número do marqueiflow</p>
           <Selo>ATIVO</Selo>
         </div>
         <p className="whatsapp-plano-valor">
@@ -79,8 +84,8 @@ export default function WhatsAppExtraPage() {
       </ul>
 
       <AvisoWhatsApp icone={infoIcon}>
-        Se cancelar, as automações param no fim do período pago. Sua agenda e seu link continuam
-        funcionando.
+        Se cancelar, as mensagens deixam de sair do número do marqueiflow no fim do período pago.
+        Você pode conectar o seu próprio WhatsApp, de graça.
       </AvisoWhatsApp>
 
       {/* TODO(WA-04): cancelar de verdade quando o back-end existir. */}

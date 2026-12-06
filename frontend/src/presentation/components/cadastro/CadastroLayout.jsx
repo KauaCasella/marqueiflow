@@ -12,7 +12,7 @@ export const TOTAL_PASSOS = 8;
  * conteúdo e botão fixo embaixo. onBack mostra o botão de voltar (do passo 2 em diante).
  * backIcon: "20" ou "18" — o Figma usa tamanhos diferentes de seta por passo.
  * passoDetalhe: texto depois de "Passo X de 8" (ex.: "opcional").
- * selo: etiqueta laranja acima do título (ex.: "Extra opcional · 7 dias grátis").
+ * selo: etiqueta laranja acima do título (ex.: "Opcional · grátis com o seu número").
  * acaoSecundaria: { label, onClick, perigo } — botão de texto embaixo do principal
  * (ex.: "Pular por enquanto"; perigo pinta de vermelho, como em "Remover serviço").
  */

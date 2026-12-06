@@ -1,8 +1,10 @@
 // Aba WhatsApp do painel (Figma · 5 · WhatsApp). Só a tela; o estado vem da URL:
-//   /painel/whatsapp                       → 17a extra ainda não assinado (Visão geral)
+//   /painel/whatsapp                       → 17a ainda não conectou (Visão geral)
 //   /painel/whatsapp?aba=tutorial          → 17f tutorial
 //   /painel/whatsapp?estado=conectado      → 17 número conectado (P16 Desconectar abre por cima)
-//   /painel/whatsapp?estado=desconectado   → 17b extra ativo, número desconectado
+//   /painel/whatsapp?estado=desconectado   → 17b já conectou antes, agora desconectado
+// Pelo número do próprio negócio as automações são grátis; o extra pago é só para o número do
+// marqueiflow (ainda "em breve").
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
@@ -29,8 +31,8 @@ const ABAS = [
 
 const TODAS_LIGADAS = Object.fromEntries(MENSAGENS.map((m) => [m.id, true]));
 
-/** 17 e 17b: o extra já está ativo; muda só se o número está conectado. */
-function ExtraAtivo({ conectado }) {
+/** 17 e 17b: o WhatsApp já foi configurado; muda só se o número está conectado. */
+function Configurado({ conectado }) {
   const navigate = useNavigate();
   const [ativas, setAtivas] = useState(TODAS_LIGADAS);
   const [desconectando, setDesconectando] = useState(false);
@@ -65,10 +67,7 @@ function ExtraAtivo({ conectado }) {
         </p>
       ) : (
         <div className="whatsapp-rodape">
-          <Button
-            className="whatsapp-botao"
-            onClick={() => navigate("/painel/whatsapp/conectar")}
-          >
+          <Button className="whatsapp-botao" onClick={() => navigate("/painel/whatsapp/conectar")}>
             Conectar WhatsApp
           </Button>
         </div>
@@ -88,8 +87,8 @@ function ExtraAtivo({ conectado }) {
   );
 }
 
-/** 17a e 17f: o extra ainda não foi assinado; abas Visão geral e Tutorial. */
-function SemExtra() {
+/** 17a e 17f: o WhatsApp ainda não foi conectado; abas Visão geral e Tutorial. */
+function NaoConectado() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const aba = params.get("aba") === "tutorial" ? "tutorial" : "visao";
@@ -112,9 +111,13 @@ function SemExtra() {
         {aba === "visao" ? (
           <>
             <Button className="whatsapp-botao" onClick={comecar}>
-              Testar 7 dias grátis
+              Conectar meu WhatsApp
             </Button>
-            <Button variant="texto" className="whatsapp-botao" onClick={() => trocarAba("tutorial")}>
+            <Button
+              variant="texto"
+              className="whatsapp-botao"
+              onClick={() => trocarAba("tutorial")}
+            >
               Ver tutorial
             </Button>
           </>
@@ -148,9 +151,9 @@ export default function WhatsAppPage() {
     <PainelLayout aba="whatsapp" className="whatsapp-painel-layout">
       <TopoWhatsApp />
       {estado === "conectado" || estado === "desconectado" ? (
-        <ExtraAtivo key={estado} conectado={estado === "conectado"} />
+        <Configurado key={estado} conectado={estado === "conectado"} />
       ) : (
-        <SemExtra />
+        <NaoConectado />
       )}
     </PainelLayout>
   );

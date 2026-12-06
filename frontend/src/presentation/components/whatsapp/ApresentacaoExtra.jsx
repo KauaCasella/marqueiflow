@@ -1,9 +1,10 @@
-// 17a — WhatsApp · Visão geral do extra (quem ainda não assinou): o que é, conversas de exemplo,
-// o que vem no extra e o preço. Só a tela; os botões ficam na página.
+// 17a — WhatsApp · Visão geral (quem ainda não conectou): o que é, conversas de exemplo, o que vem
+// nas automações e quanto custa — grátis pelo seu número; extra só pelo número do marqueiflow.
+// Só a tela; os botões ficam na página.
 import { cn } from "@/presentation/utils/cn";
 import checksVerde from "@/presentation/assets/icons/check-duplo-12-verde.svg";
 import checkBranco from "@/presentation/assets/icons/check-12-branco.svg";
-import { CONVERSAS, INCLUSO_NO_EXTRA, PRECO_EXTRA } from "./whatsappExemplo";
+import { CONVERSAS, INCLUSO_AUTOMACOES, PRECO_EXTRA } from "./whatsappExemplo";
 import { Selo } from "./PartesWhatsApp";
 
 /** Uma linha do balão: texto simples, { forte } em negrito, ou uma lista misturando os dois. */
@@ -78,15 +79,12 @@ function Conversa({ conversa }) {
 export function ApresentacaoExtra() {
   return (
     <>
-      <Selo tom="laranja">
-        EXTRA · OPCIONAL
-      </Selo>
+      <Selo>GRÁTIS COM O SEU NÚMERO</Selo>
       <div className="whatsapp-cabecalho">
         <h2 className="whatsapp-cabecalho-titulo">Seus clientes ainda não recebem nenhum aviso.</h2>
         <p className="whatsapp-cabecalho-texto">
           Com as <strong>Automações do WhatsApp</strong>, cada agendamento é confirmado e lembrado
-          sozinho, direto pelo seu WhatsApp. É um extra: sua agenda e seu link continuam funcionando
-          sem ele.
+          sozinho, direto pelo seu WhatsApp. Usando o seu número, não custa nada.
         </p>
       </div>
 
@@ -96,9 +94,9 @@ export function ApresentacaoExtra() {
         ))}
       </div>
 
-      <h3 className="whatsapp-secao">O que vem no extra</h3>
+      <h3 className="whatsapp-secao">O que vem nas automações</h3>
       <ul className="whatsapp-incluso mov-lista">
-        {INCLUSO_NO_EXTRA.map((item) => (
+        {INCLUSO_AUTOMACOES.map((item) => (
           <li key={item} className="whatsapp-incluso-item">
             <span className="whatsapp-incluso-check" aria-hidden="true">
               <img src={checkBranco} alt="" width={12} height={12} />
@@ -108,9 +106,23 @@ export function ApresentacaoExtra() {
         ))}
       </ul>
 
-      <section className="whatsapp-preco" aria-label="Preço do extra">
+      <h3 className="whatsapp-secao">Quanto custa</h3>
+      <section className="whatsapp-preco" aria-label="Preço usando o seu número">
         <div className="whatsapp-preco-linha">
-          <p className="whatsapp-preco-nome">Automações WhatsApp</p>
+          <p className="whatsapp-preco-nome">Do seu número</p>
+          <Selo>GRÁTIS</Selo>
+        </div>
+        <p className="whatsapp-preco-valor">
+          <span className="whatsapp-preco-numero">R$ 0</span>
+          <span className="whatsapp-preco-mes">/mês</span>
+        </p>
+        <p className="whatsapp-preco-nota">
+          Sem limite de mensagens. O cliente responde direto para você.
+        </p>
+      </section>
+      <section className="whatsapp-preco" aria-label="Preço usando o número do marqueiflow">
+        <div className="whatsapp-preco-linha">
+          <p className="whatsapp-preco-nome">Do número do marqueiflow</p>
           <Selo tom="forte">EXTRA</Selo>
         </div>
         <p className="whatsapp-preco-valor">
@@ -118,7 +130,7 @@ export function ApresentacaoExtra() {
           <span className="whatsapp-preco-mes">/mês</span>
         </p>
         <p className="whatsapp-preco-nota">
-          7 dias grátis para testar. Cancele quando quiser, sem multa.
+          Só se você não quiser usar o seu WhatsApp. Em breve, com 7 dias grátis para testar.
         </p>
       </section>
     </>

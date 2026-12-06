@@ -3,8 +3,12 @@
 import { useNavigate } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { Button } from "@/presentation/components/ui/Button";
-import { AvisoWhatsApp, Selo, TopoWhatsApp } from "@/presentation/components/whatsapp/PartesWhatsApp";
-import { NEGOCIO } from "@/presentation/components/whatsapp/whatsappExemplo";
+import {
+  AvisoWhatsApp,
+  Selo,
+  TopoWhatsApp,
+} from "@/presentation/components/whatsapp/PartesWhatsApp";
+import { NEGOCIO, PRECO_EXTRA } from "@/presentation/components/whatsapp/whatsappExemplo";
 import { cn } from "@/presentation/utils/cn";
 import celularIcon from "@/presentation/assets/icons/celular-20.svg";
 import lojaIcon from "@/presentation/assets/icons/loja-20.svg";
@@ -23,9 +27,9 @@ const OPCOES = [
     avatar: NEGOCIO.iniciais,
     clienteVe: `${NEGOCIO.nome} · (19) 98123-4567`,
     itens: [
+      "Grátis, sem limite de mensagens",
       "O cliente responde direto para você",
       "Usa o WhatsApp que você já tem",
-      "Sem limite de mensagens",
     ],
   },
   {
@@ -37,6 +41,7 @@ const OPCOES = [
     clienteVe: "marqueiflow",
     aviso: "Não é o seu número.",
     itens: [
+      `Extra de ${PRECO_EXTRA}/mês`,
       "Respostas do cliente chegam como notificação no marqueiflow",
       "Para quem não quer usar o próprio WhatsApp",
     ],
@@ -59,14 +64,21 @@ export default function WhatsAppNumeroPage() {
         <p className="whatsapp-cabecalho-texto">Confirmações e lembretes dos agendamentos.</p>
       </div>
 
-      <div role="radiogroup" aria-label="Número que envia as mensagens" className="whatsapp-numeros">
+      <div
+        role="radiogroup"
+        aria-label="Número que envia as mensagens"
+        className="whatsapp-numeros"
+      >
         {OPCOES.map((o) => (
           <div
             key={o.id}
             role="radio"
             aria-checked={!o.emBreve}
             aria-disabled={o.emBreve || undefined}
-            className={cn("whatsapp-numero", o.emBreve ? "whatsapp-numero-em-breve" : "whatsapp-numero-ativo")}
+            className={cn(
+              "whatsapp-numero",
+              o.emBreve ? "whatsapp-numero-em-breve" : "whatsapp-numero-ativo",
+            )}
           >
             <div className="whatsapp-numero-topo">
               <span className="whatsapp-numero-icone" aria-hidden="true">

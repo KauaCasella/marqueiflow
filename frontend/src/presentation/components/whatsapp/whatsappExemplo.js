@@ -11,6 +11,8 @@ import respostaClaro from "@/presentation/assets/icons/resposta-20-claro.svg";
 
 export const NEGOCIO = { nome: "Rafa Barber", telefone: "(19) 9 8123-4567", iniciais: "RB" };
 
+// As automações são grátis usando o número do próprio negócio. O extra pago é só para enviar
+// do número do marqueiflow (para quem não quer usar o próprio WhatsApp).
 export const PRECO_EXTRA = "R$ 19,90";
 
 /** Valores de exemplo para a prévia "Como o cliente recebe" (17c). */
@@ -55,8 +57,7 @@ export const MENSAGENS = [
     icone: sino,
     iconeClaro: sinoClaro,
     descricao: "Enviado automaticamente no dia anterior ao horário marcado.",
-    texto:
-      "Confirma sua presença? {serviço} amanhã às {horário}. Responda SIM para confirmar.",
+    texto: "Confirma sua presença? {serviço} amanhã às {horário}. Responda SIM para confirmar.",
   },
   {
     id: "lembrete",
@@ -132,13 +133,17 @@ export const CONVERSAS = [
       {
         de: "negocio",
         hora: "12:30",
-        linhas: [{ forte: "Seu horário é daqui a 2 h" }, "14:30 · Rafa Barber", "Rua das Palmeiras, 120"],
+        linhas: [
+          { forte: "Seu horário é daqui a 2 h" },
+          "14:30 · Rafa Barber",
+          "Rua das Palmeiras, 120",
+        ],
       },
     ],
   },
 ];
 
-export const INCLUSO_NO_EXTRA = [
+export const INCLUSO_AUTOMACOES = [
   "Confirmação assim que o cliente agenda",
   "Pedido de confirmação no dia anterior",
   "Lembrete antes do horário",

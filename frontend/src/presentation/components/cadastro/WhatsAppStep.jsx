@@ -1,4 +1,4 @@
-// ONB — Cadastro 7/8: conectar o WhatsApp (extra opcional). Só a tela.
+// ONB — Cadastro 7/8: conectar o WhatsApp (opcional; grátis pelo número do negócio). Só a tela.
 // /cadastro/7 mostra o QR para conectar; /cadastro/7?estado=conectado mostra o "WhatsApp conectado".
 import { useNavigate, useSearchParams } from "react-router";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
@@ -91,7 +91,7 @@ export function WhatsAppStep() {
   return (
     <CadastroLayout
       passo={7}
-      selo="Extra opcional · 7 dias grátis"
+      selo="Opcional · grátis com o seu número"
       title="Conecte seu WhatsApp"
       description="É por ele que saem as confirmações e lembretes para seus clientes."
       submitLabel="Já escaneei, verificar conexão"
@@ -114,8 +114,9 @@ export function WhatsAppStep() {
         </ol>
       </div>
       <CadastroNota>
-        É um extra: você pode ativar depois, na aba WhatsApp. Sem o WhatsApp conectado, os clientes
-        ainda conseguem agendar, mas não recebem lembretes automáticos.
+        Usando o seu número, não tem custo. Você pode conectar depois, na aba WhatsApp. Sem o
+        WhatsApp conectado, os clientes ainda conseguem agendar, mas não recebem lembretes
+        automáticos.
       </CadastroNota>
     </CadastroLayout>
   );

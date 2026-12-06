@@ -7,10 +7,10 @@ const CAMINHO = ["WhatsApp", "Configurações", "Aparelhos conectados", "Conecta
 
 const PASSOS = [
   {
-    titulo: "Ative o extra",
+    titulo: "Comece a conexão",
     texto: (
       <>
-        Na aba <strong>WhatsApp</strong>, toque em <strong>Testar 7 dias grátis</strong>.
+        Na aba <strong>WhatsApp</strong>, toque em <strong>Conectar meu WhatsApp</strong>.
       </>
     ),
   },
@@ -18,7 +18,7 @@ const PASSOS = [
     titulo: "Escolha o número",
     texto: (
       <>
-        Recomendamos <strong>o seu número</strong>: o cliente responde direto para você.
+        Recomendamos <strong>o seu número</strong>: é grátis e o cliente responde direto para você.
       </>
     ),
   },
@@ -43,6 +43,11 @@ const PASSOS = [
 ];
 
 const DUVIDAS = [
+  {
+    pergunta: "Tem custo?",
+    resposta:
+      "Usando o seu número, não. O extra pago é só para quem quiser enviar as mensagens do número do marqueiflow.",
+  },
   {
     pergunta: "Preciso deixar o celular ligado?",
     resposta:

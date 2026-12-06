@@ -1,4 +1,5 @@
 // P16 — Desconectar WhatsApp e P17 — Cancelar extra do WhatsApp (Figma · Modais). Só a tela.
+// O extra pago é só o número do marqueiflow; pelo número do negócio não há cobrança.
 import { useState } from "react";
 import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
@@ -38,7 +39,7 @@ export function DesconectarSheet({ open, onClose, onConfirmar }) {
       description="As confirmações e os lembretes param de sair. Seus clientes continuam agendando pelo link."
     >
       <AvisoWhatsApp icone={infoIcon}>
-        O extra continua ativo. Para parar de pagar, cancele em <strong>WhatsApp › Gerenciar</strong>.
+        Usando o seu número não há cobrança. Para voltar a enviar, é só conectar de novo.
       </AvisoWhatsApp>
       <Acoes confirmar="Desconectar" voltar="Voltar" onConfirmar={onConfirmar} onClose={onClose} />
     </BottomSheet>
@@ -65,8 +66,8 @@ export function CancelarExtraSheet({ open, onClose, onConfirmar }) {
     <BottomSheet
       open={open}
       onClose={onClose}
-      title="Cancelar o extra do WhatsApp?"
-      description="As automações param em 04/01/2027, no fim do período já pago. Sua agenda e seu link continuam funcionando."
+      title="Cancelar o número do marqueiflow?"
+      description="As mensagens deixam de sair do número do marqueiflow em 04/01/2027, no fim do período já pago. Você pode conectar o seu próprio WhatsApp, de graça."
     >
       <ul className="whatsapp-perde">
         {PERDE.map((item) => (

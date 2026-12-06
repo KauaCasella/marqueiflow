@@ -34,12 +34,24 @@ export function Selo({ tom = "verde", className, children }) {
   return <span className={cn("whatsapp-selo", `whatsapp-selo-${tom}`, className)}>{children}</span>;
 }
 
-/** Faixa "EXTRA ATIVO · Automações WhatsApp · R$ 19,90/mês · Gerenciar" (17 e 17b). */
-export function FaixaExtraAtivo() {
+/**
+ * Faixa do plano das automações (17 e 17b).
+ * numero "meu" (padrão): grátis, sai do número do negócio.
+ * numero "marqueiflow": o extra pago, com "Gerenciar".
+ */
+export function FaixaExtraAtivo({ numero = "meu" }) {
+  if (numero === "meu") {
+    return (
+      <div className="whatsapp-faixa-extra">
+        <Selo>GRÁTIS</Selo>
+        <p className="whatsapp-faixa-extra-texto">Automações WhatsApp · do seu número, sem custo</p>
+      </div>
+    );
+  }
   return (
     <div className="whatsapp-faixa-extra">
       <Selo>EXTRA ATIVO</Selo>
-      <p className="whatsapp-faixa-extra-texto">Automações WhatsApp · {PRECO_EXTRA}/mês</p>
+      <p className="whatsapp-faixa-extra-texto">Número do marqueiflow · {PRECO_EXTRA}/mês</p>
       <Link to="/painel/whatsapp/extra" className="whatsapp-link">
         Gerenciar
       </Link>
@@ -131,7 +143,9 @@ export function ListaAutomacoes({ ativas, onTrocar, bloqueada = false }) {
           <span className="whatsapp-automacao-icone" aria-hidden="true">
             <img src={bloqueada ? m.iconeClaro : m.icone} alt="" width={20} height={20} />
           </span>
-          <div className={cn("whatsapp-automacao-texto", bloqueada && "whatsapp-automacao-texto-off")}>
+          <div
+            className={cn("whatsapp-automacao-texto", bloqueada && "whatsapp-automacao-texto-off")}
+          >
             <p className="whatsapp-automacao-titulo">{m.titulo}</p>
             <p className="whatsapp-automacao-quando">{m.quando}</p>
             {!bloqueada && (
