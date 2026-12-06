@@ -93,7 +93,7 @@ export default function SeusDadosPage() {
           Confirmar agendamento
         </Button>
         <p className="seus-dados-texto-5">
-          Ao confirmar, você concorda com os{" "}
+          Ao confirmar, você recebe a confirmação e os lembretes pelo WhatsApp e concorda com os{" "}
           <Link to="/termos" className="seus-dados-link">
             Termos de uso
           </Link>{" "}
