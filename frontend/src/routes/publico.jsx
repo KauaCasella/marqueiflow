@@ -11,15 +11,37 @@ import {
   SeuAgendamentoPage,
   SeusDadosPage,
 } from "@/presentation/pages/publico";
+// TODO(PUB-01): o nome do negócio no título vem do back-end (por enquanto, o exemplo).
+import { NEGOCIO } from "@/presentation/components/agendamento/agendarExemplo";
 
 export const publicoRoutes = [
-  { path: "/meus-horarios", element: <MeusHorariosPage /> }, // CLI-01
-  { path: "/a/:token", element: <SeuAgendamentoPage /> }, // CLI-02
-  { path: "/a/:token/remarcar", element: <RemarcarPage /> }, // CLI-03
-  { path: "/a/:token/remarcado", element: <RemarcadoPage /> }, // CLI-03
-  { path: "/a/:token/cancelado", element: <CanceladoPage /> }, // CLI-04
-  { path: "/:slug", element: <ProfissionalPage /> }, // PUB-01
-  { path: "/:slug/agendar", element: <EscolherHorarioPage /> }, // BOOK-01
-  { path: "/:slug/agendar/dados", element: <SeusDadosPage /> }, // BOOK-03
-  { path: "/:slug/agendar/pronto", element: <AgendamentoProntoPage /> }, // BOOK-05/06
+  { path: "/meus-horarios", element: <MeusHorariosPage />, handle: { titulo: "Meus horários" } }, // CLI-01
+  { path: "/a/:token", element: <SeuAgendamentoPage />, handle: { titulo: "Seu agendamento" } }, // CLI-02
+  { path: "/a/:token/remarcar", element: <RemarcarPage />, handle: { titulo: "Remarcar" } }, // CLI-03
+  {
+    path: "/a/:token/remarcado",
+    element: <RemarcadoPage />,
+    handle: { titulo: "Horário remarcado" },
+  }, // CLI-03
+  {
+    path: "/a/:token/cancelado",
+    element: <CanceladoPage />,
+    handle: { titulo: "Horário cancelado" },
+  }, // CLI-04
+  { path: "/:slug", element: <ProfissionalPage />, handle: { titulo: () => NEGOCIO.nome } }, // PUB-01
+  {
+    path: "/:slug/agendar",
+    element: <EscolherHorarioPage />,
+    handle: { titulo: () => `Agendar · ${NEGOCIO.nome}` },
+  }, // BOOK-01
+  {
+    path: "/:slug/agendar/dados",
+    element: <SeusDadosPage />,
+    handle: { titulo: () => `Seus dados · ${NEGOCIO.nome}` },
+  }, // BOOK-03
+  {
+    path: "/:slug/agendar/pronto",
+    element: <AgendamentoProntoPage />,
+    handle: { titulo: () => `Agendamento · ${NEGOCIO.nome}` },
+  }, // BOOK-05/06
 ];

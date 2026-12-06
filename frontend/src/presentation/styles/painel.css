@@ -1658,6 +1658,21 @@
   width: 100%;
 }
 
+/* ---------- components/clientes/ExcluirClienteSheet.jsx ---------- */
+.excluir-cliente-folha {
+  gap: 20px;
+}
+
+.excluir-cliente-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.excluir-cliente-botao {
+  width: 100%;
+}
+
 /* ---------- components/servicos/ServicoForm.jsx ---------- */
 .servico-form {
   display: flex;

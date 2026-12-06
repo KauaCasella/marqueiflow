@@ -8,6 +8,7 @@ import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { NovoAgendamentoSheet } from "@/presentation/components/agenda/NovoAgendamentoSheet";
 import { BotaoNovoCliente } from "@/presentation/components/clientes/BotaoNovoCliente";
 import { EditarClienteSheet } from "@/presentation/components/clientes/ClienteSheets";
+import { ExcluirClienteSheet } from "@/presentation/components/clientes/ExcluirClienteSheet";
 import { ColunaClientes } from "@/presentation/components/clientes/ColunaClientes";
 import { avisar } from "@/presentation/utils/avisos";
 import { acharCliente } from "@/presentation/components/clientes/clientesExemplo";
@@ -43,6 +44,7 @@ export default function ClientePage() {
   const [agendando, setAgendando] = useState(false);
   const [anotacao, setAnotacao] = useState(ANOTACAO);
   const [editando, setEditando] = useState(false);
+  const [excluindo, setExcluindo] = useState(false);
   // Muda a cada abertura do P14 para os campos voltarem aos dados do cliente.
   const [vezEditar, setVezEditar] = useState(0);
 
@@ -164,8 +166,18 @@ export default function ClientePage() {
           setEditando(false);
           avisar("Cliente atualizado");
         }}
+        // "Excluir cliente" fecha a edição e pede confirmação antes de apagar.
         onExcluir={() => {
           setEditando(false);
+          setExcluindo(true);
+        }}
+      />
+      <ExcluirClienteSheet
+        open={excluindo}
+        onClose={() => setExcluindo(false)}
+        nome={cliente.nome}
+        onConfirmar={() => {
+          setExcluindo(false);
           navigate("/painel/clientes");
           avisar("Cliente excluído");
         }}
