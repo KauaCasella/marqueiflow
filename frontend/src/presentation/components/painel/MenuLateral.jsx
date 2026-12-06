@@ -33,8 +33,15 @@ export function MenuLateral({ ativa, onNotificacoes }) {
             >
               {/* Fundo do item ativo: peça própria para deslizar até o item novo ao trocar de seção. */}
               {isAtiva && <span className="menu-lateral-indicador" aria-hidden="true" />}
-              <img src={isAtiva ? aba.iconeAtivo : aba.icone} alt="" width={22} height={22} />
-              {aba.label}
+              {/* Ícone e texto com nome próprio na transição: ficam por cima do fundo que desliza
+                  (sem isso o fundo cobre o texto por um instante e ele "pisca"). */}
+              <span
+                className="menu-lateral-item-conteudo"
+                style={{ viewTransitionName: `menu-item-${aba.id}` }}
+              >
+                <img src={isAtiva ? aba.iconeAtivo : aba.icone} alt="" width={22} height={22} />
+                {aba.label}
+              </span>
             </Link>
           );
         })}

@@ -1,6 +1,9 @@
 // Grade de horários da agenda em calendário (Figma · 08b dia e 10b semana).
 // Cada coluna é um dia ou um profissional; cada atendimento é um bloco na altura do seu horário.
+import { useSituacao } from "@/presentation/hooks/useSituacao";
 import { cn } from "@/presentation/utils/cn";
+
+const DESCRICAO_SITUACAO = { atendido: ", atendido", faltou: ", faltou" };
 
 const paraMinutos = (hhmm) => {
   const [h, m] = hhmm.split(":").map(Number);
@@ -41,6 +44,7 @@ function emFaixas(eventos) {
 /**
  * colunas: [{ id, cabecalho?, eventos, fechado? }]. eventos: { id, inicio "HH:MM", duracao (min),
  * cliente, servicoCurto, status }. Status "aguardando-sinal" fica laranja; o resto, verde.
+ * Pela situação do atendimento (useSituacao): atendido fica cinza com borda preta; faltou, riscado.
  * inicio/fim: horas da grade (8 e 19 = das 08:00 às 19:00). agora: "HH:MM" da linha laranja,
  * na coluna agoraNaColuna (índice; sem ele a linha atravessa todas).
  * pausa: { inicio, fim, rotulo } — faixa tracejada em todos os dias abertos.
@@ -58,6 +62,7 @@ export function AgendaGrade({
   onAbrir,
   className,
 }) {
+  const { situacaoDe } = useSituacao();
   // A grade vai até a hora cheia depois do último atendimento, para nenhum bloco passar do fim.
   const ultimoFim = Math.max(
     0,
@@ -130,15 +135,17 @@ export function AgendaGrade({
                   )}
                   {emFaixas(c.eventos).map((e, ei) => {
                     const longo = e.duracao >= 45;
+                    const situacao = situacaoDe(e);
                     return (
                       <button
                         key={e.id}
                         type="button"
                         onClick={() => onAbrir?.(e)}
-                        aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${e.status === "aguardando-sinal" ? ", aguardando sinal" : ""}`}
+                        aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${e.status === "aguardando-sinal" ? ", aguardando sinal" : ""}${DESCRICAO_SITUACAO[situacao] ?? ""}`}
                         className={cn(
                           "grade-bloco",
                           e.status === "aguardando-sinal" && "grade-bloco-aguardando",
+                          situacao !== "a-atender" && `grade-bloco-${situacao}`,
                           longo && "grade-bloco-longo",
                         )}
                         style={{

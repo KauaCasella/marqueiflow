@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { AuthLayout } from "@/presentation/components/auth/AuthLayout";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 const RODAPE = { pergunta: "Lembrou a senha?", acao: "Entrar", to: "/entrar" };
 
@@ -35,6 +36,8 @@ export default function EsqueciSenhaPage() {
     >
       <TextField
         label="E-mail"
+        {...REGRA.email}
+        required
         type="email"
         inputMode="email"
         autoComplete="email"

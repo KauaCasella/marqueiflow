@@ -6,6 +6,7 @@ import { NotaAjustes, TelaAjustes } from "@/presentation/components/ajustes/Tela
 import { PessoaChips } from "@/presentation/components/ui/PessoaChips";
 import { PhotoInput } from "@/presentation/components/ui/PhotoInput";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 const LOCAIS = [
   { value: "espaco", label: "No meu espaço" },
@@ -42,15 +43,25 @@ export default function EmpresaPage() {
         </Link>
       </div>
 
-      <TextField label="Nome do negócio" autoComplete="organization" defaultValue="Rafa Barber" />
+      <TextField
+        label="Nome do negócio"
+        {...REGRA.texto}
+        required
+        autoComplete="organization"
+        defaultValue="Rafa Barber"
+      />
       <TextField
         label="Seu link"
+        {...REGRA.link}
+        required
         autoCapitalize="none"
         spellCheck={false}
         defaultValue="marqueiflow.com.br/rafabarber"
       />
       <TextField
         label="WhatsApp do negócio"
+        {...REGRA.whatsapp}
+        required
         type="tel"
         autoComplete="tel-national"
         defaultValue="(19) 9 8123-4567"
@@ -58,6 +69,7 @@ export default function EmpresaPage() {
       />
       <TextField
         label="Instagram (opcional)"
+        {...REGRA.instagram}
         autoCapitalize="none"
         spellCheck={false}
         defaultValue="@rafabarber"

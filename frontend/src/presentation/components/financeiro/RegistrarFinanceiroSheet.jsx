@@ -8,7 +8,9 @@ import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { SegmentedControl } from "@/presentation/components/ui/SegmentedControl";
 import { TextField } from "@/presentation/components/ui/TextField";
 import { Toast } from "@/presentation/components/ui/Toast";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import { CATEGORIAS, FORMAS_PAGAMENTO } from "./financeiroExemplo";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 const TIPOS = [
   { value: "entrada", label: "Entrada" },
@@ -31,6 +33,7 @@ export function RegistrarFinanceiroSheet({ open, onClose }) {
 
   const registrar = (e) => {
     e.preventDefault();
+    if (!validarFormulario(e.currentTarget)) return;
     onClose();
     setAviso(tipo === "entrada" ? "Entrada registrada" : "Saída registrada");
   };
@@ -43,7 +46,7 @@ export function RegistrarFinanceiroSheet({ open, onClose }) {
         title="Registrar no financeiro"
         description="Aparece no resumo do mês."
       >
-        <form onSubmit={registrar} className="financeiro-form">
+        <form onSubmit={registrar} noValidate className="financeiro-form">
           <SegmentedControl
             label="Tipo"
             options={TIPOS}
@@ -51,9 +54,17 @@ export function RegistrarFinanceiroSheet({ open, onClose }) {
             onChange={trocarTipo}
             className="segmentado-papel"
           />
-          <TextField label="Valor" inputMode="decimal" placeholder="R$ 150,00" />
+          <TextField
+            label="Valor"
+            {...REGRA.dinheiro}
+            required
+            inputMode="decimal"
+            placeholder="R$ 150,00"
+          />
           <TextField
             label="Descrição"
+            {...REGRA.texto}
+            required
             placeholder={tipo === "entrada" ? "Venda de pomada modeladora" : "Compra de lâminas"}
           />
           <fieldset className="grupo-escolha">
@@ -76,7 +87,7 @@ export function RegistrarFinanceiroSheet({ open, onClose }) {
               comCheck
             />
           </fieldset>
-          <TextField label="Data" defaultValue="Hoje, seg 9/11" />
+          <TextField label="Data" required defaultValue="Hoje, seg 9/11" />
           <Button type="submit" className="financeiro-botao">
             {tipo === "entrada" ? "Registrar entrada" : "Registrar saída"}
           </Button>

@@ -11,13 +11,14 @@ const VISOES = [
   { id: "mes", label: "Mês", to: "/painel/mes" },
 ];
 
-const comModo = (to, modo) => (modo === "calendario" ? `${to}?ver=calendario` : to);
+// O calendário é o modo principal (sem nada na URL); a lista fica em ?ver=lista.
+const comModo = (to, modo) => (modo === "lista" ? `${to}?ver=lista` : to);
 
 /**
  * Alternância Dia / Semana / Mês e, ao lado, lista ou calendário (Figma · Agenda).
- * ativa: "dia" | "semana" | "mes". modo: "lista" | "calendario" — continua o mesmo ao trocar a visão.
+ * ativa: "dia" | "semana" | "mes". modo: "calendario" (padrão) | "lista" — continua o mesmo ao trocar a visão.
  */
-export function VisaoAgenda({ ativa, modo = "lista" }) {
+export function VisaoAgenda({ ativa, modo = "calendario" }) {
   const atual = VISOES.find((v) => v.id === ativa);
 
   return (

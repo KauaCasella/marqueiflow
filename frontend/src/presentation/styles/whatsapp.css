@@ -905,6 +905,32 @@
   color: var(--color-ink);
 }
 
+/* Preço de cada forma de envio: "Grátis" ou "R$ 19,90/mês · EXTRA" */
+.whatsapp-numero-preco {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: normal;
+}
+
+.whatsapp-numero-preco-valor {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.48px;
+  color: var(--color-ink);
+}
+
+.whatsapp-numero-preco-mes {
+  margin-right: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.whatsapp-numero-preco .whatsapp-selo {
+  align-self: center;
+}
+
 .whatsapp-numero-cliente {
   display: flex;
   align-items: center;
@@ -983,6 +1009,86 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+/* Termo do WhatsApp com "Li e aceito" (antes do código/QR) */
+.whatsapp-termo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  padding: 16px;
+}
+
+.whatsapp-termo-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-ink);
+}
+
+.whatsapp-termo-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.whatsapp-termo-item {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.whatsapp-termo-item::marker {
+  color: var(--color-ink-3);
+}
+
+.whatsapp-termo-aceite {
+  display: flex;
+  min-height: 44px;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.whatsapp-termo-aceite .marcar {
+  flex-shrink: 0;
+}
+
+/* Código/QR apagado até aceitar o termo */
+.whatsapp-conectar-area {
+  position: relative;
+}
+
+.whatsapp-conectar-bloqueado {
+  filter: blur(6px);
+  opacity: 0.4;
+  pointer-events: none;
+  user-select: none;
+}
+
+.whatsapp-conectar-aviso {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 999px;
+  background-color: var(--color-ink);
+  padding: 8px 14px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-surface);
 }
 
 .whatsapp-codigo {

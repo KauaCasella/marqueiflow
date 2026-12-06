@@ -6,6 +6,7 @@ import { NotaAjustes, TelaAjustes } from "@/presentation/components/ajustes/Tela
 import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { TextField } from "@/presentation/components/ui/TextField";
 import copiarIcon from "@/presentation/assets/icons/copiar-14-branco.svg";
+import { REGRA, regraChavePix } from "@/presentation/utils/regrasDeCampo";
 
 const TIPOS = [
   { value: "cpf", label: "CPF", placeholder: "000.000.000-00", inputMode: "numeric" },
@@ -46,6 +47,8 @@ export default function PixPage() {
 
       <TextField
         label="Chave Pix"
+        {...regraChavePix(tipo)}
+        required
         placeholder={atual.placeholder}
         inputMode={atual.inputMode}
         autoCapitalize="none"
@@ -55,6 +58,8 @@ export default function PixPage() {
       <div className="campo-com-nota">
         <TextField
           label="Nome de quem recebe"
+          {...REGRA.texto}
+          required
           autoComplete="name"
           value={nome}
           onChange={(e) => setNome(e.target.value)}

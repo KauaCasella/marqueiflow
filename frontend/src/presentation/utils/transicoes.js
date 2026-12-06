@@ -79,13 +79,20 @@ export function ligarTransicoes(router) {
   };
 }
 
+// Algum modal (BottomSheet) está aberto na tela?
+const temModalAberto = () => document.querySelector('[role="dialog"]') !== null;
+
 /**
  * Troca de conteúdo dentro da tela (aba interna, item que entra ou sai de uma lista) com crossfade
  * e os elementos com view-transition-name deslizando até o lugar novo.
  * trocarComTransicao(() => setAba("saida"));
+ *
+ * Com um modal aberto, troca direto: a transição da tela fotografa a página inteira e desenha os
+ * elementos com view-transition-name (ex.: lançamentos do Resumo, destaque do menu) por cima do
+ * modal. Ali o fundo do controle segmentado desliza pela própria transição do CSS.
  */
 export function trocarComTransicao(mudar) {
-  if (!suportado()) {
+  if (!suportado() || temModalAberto()) {
     mudar();
     return;
   }

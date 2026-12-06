@@ -1,6 +1,6 @@
 // 08c — Botão + flutuante da agenda e o menu do que dá para criar (só a tela).
-// Agendamento, Bloqueio e Entrada/saída abrem os modais (P2, P4 e P11). Cliente, Serviço e Profissional
-// levam para a tela mais próxima até os modais deles (P10, P5 e 13j) ficarem prontos.
+// Agendamento, Bloqueio, Cliente e Entrada/saída abrem os modais (P2, P4, P10 e P11). Serviço e
+// Profissional levam para a tela mais próxima até os modais deles (P5 e 13j) ficarem prontos.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { BloquearHorarioSheet } from "@/presentation/components/folgas/BloquearHorarioSheet";
@@ -14,6 +14,8 @@ import clienteIcon from "@/presentation/assets/icons/pessoa-mais-18.svg";
 import servicoIcon from "@/presentation/assets/icons/tesoura-18.svg";
 import profissionalIcon from "@/presentation/assets/icons/equipe-18.svg";
 import financeiroIcon from "@/presentation/assets/icons/setas-18.svg";
+import { NovoClienteSheet } from "@/presentation/components/clientes/ClienteSheets";
+import { avisar } from "@/presentation/utils/avisos";
 import { NovoAgendamentoSheet } from "./NovoAgendamentoSheet";
 
 const ITENS = [
@@ -35,7 +37,6 @@ const ITENS = [
     titulo: "Cliente",
     texto: "Cadastrar um cliente novo",
     icone: clienteIcon,
-    to: "/painel/clientes",
   },
   {
     id: "servico",
@@ -93,10 +94,16 @@ export function MenuNovo({ destacar = false }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [aberto]);
 
+  // Muda a cada abertura do P10 para o formulário começar vazio.
+  const [vezCliente, setVezCliente] = useState(0);
+
   const escolher = (item) => {
     fechar();
     if (item.to) navigate(item.to);
-    else setModal(item.id);
+    else {
+      if (item.id === "cliente") setVezCliente((v) => v + 1);
+      setModal(item.id);
+    }
   };
 
   return (
@@ -166,6 +173,19 @@ export function MenuNovo({ destacar = false }) {
 
       <NovoAgendamentoSheet open={modal === "agendamento"} onClose={() => setModal(null)} />
       <BloquearHorarioSheet open={modal === "bloqueio"} onClose={() => setModal(null)} />
+      <NovoClienteSheet
+        key={vezCliente}
+        open={modal === "cliente"}
+        onClose={() => setModal(null)}
+        onSalvar={() => {
+          setModal(null);
+          avisar("Cliente salvo");
+        }}
+        onSalvarEAgendar={() => {
+          avisar("Cliente salvo");
+          setModal("agendamento");
+        }}
+      />
       <RegistrarFinanceiroSheet open={modal === "financeiro"} onClose={() => setModal(null)} />
     </>
   );

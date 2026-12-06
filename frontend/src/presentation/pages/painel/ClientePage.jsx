@@ -6,7 +6,11 @@ import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { NovoAgendamentoSheet } from "@/presentation/components/agenda/NovoAgendamentoSheet";
+import { BotaoNovoCliente } from "@/presentation/components/clientes/BotaoNovoCliente";
+import { EditarClienteSheet } from "@/presentation/components/clientes/ClienteSheets";
+import { ExcluirClienteSheet } from "@/presentation/components/clientes/ExcluirClienteSheet";
 import { ColunaClientes } from "@/presentation/components/clientes/ColunaClientes";
+import { avisar } from "@/presentation/utils/avisos";
 import { acharCliente } from "@/presentation/components/clientes/clientesExemplo";
 import { Button } from "@/presentation/components/ui/Button";
 import { IconButton } from "@/presentation/components/ui/IconButton";
@@ -40,6 +44,9 @@ export default function ClientePage() {
   const [agendando, setAgendando] = useState(false);
   const [anotacao, setAnotacao] = useState(ANOTACAO);
   const [editando, setEditando] = useState(false);
+  const [excluindo, setExcluindo] = useState(false);
+  // Muda a cada abertura do P14 para os campos voltarem aos dados do cliente.
+  const [vezEditar, setVezEditar] = useState(0);
 
   const cliente = acharCliente(id);
   if (!cliente) return <Navigate to="/painel/clientes" replace />;
@@ -55,7 +62,7 @@ export default function ClientePage() {
       {/* Computador: o título e a lista ficam à esquerda, como na tela Clientes. No celular não aparecem. */}
       <header className="clientes-cabecalho clientes-tela-so-computador">
         <p className="clientes-titulo">Clientes</p>
-        <p className="clientes-texto">128 no total</p>
+        <BotaoNovoCliente />
       </header>
       <div className="clientes-tela-lista clientes-tela-so-computador">
         <ColunaClientes />
@@ -130,32 +137,51 @@ export default function ClientePage() {
         <section className="cliente-secao-2">
           <div className="cliente-bloco-6">
             <h2 className={TITULO}>Anotação</h2>
+            {/* "Editar" abre o P14 · Editar cliente (nome, WhatsApp, aniversário e anotação). */}
             <button
               type="button"
-              onClick={() => setEditando((v) => !v)}
+              onClick={() => {
+                setVezEditar((v) => v + 1);
+                setEditando(true);
+              }}
               className="cliente-botao-2"
             >
-              {editando ? "Pronto" : "Editar"}
+              Editar
             </button>
           </div>
           <div className="cliente-bloco-7">
-            {editando ? (
-              <textarea
-                value={anotacao}
-                onChange={(e) => setAnotacao(e.target.value)}
-                aria-label="Anotação sobre o cliente"
-                autoFocus
-                onFocus={(e) => e.target.setSelectionRange(anotacao.length, anotacao.length)}
-                className="cliente-area-texto"
-              />
-            ) : (
-              <p className="cliente-texto-6">{anotacao}</p>
-            )}
+            <p className="cliente-texto-6">{anotacao}</p>
           </div>
         </section>
       </div>
 
       <NovoAgendamentoSheet open={agendando} onClose={() => setAgendando(false)} />
+      <EditarClienteSheet
+        key={vezEditar}
+        open={editando}
+        onClose={() => setEditando(false)}
+        cliente={{ nome: cliente.nome, whatsapp: cliente.whatsapp, anotacao, desde: "março" }}
+        onSalvar={(dados) => {
+          setAnotacao(dados.anotacao);
+          setEditando(false);
+          avisar("Cliente atualizado");
+        }}
+        // "Excluir cliente" fecha a edição e pede confirmação antes de apagar.
+        onExcluir={() => {
+          setEditando(false);
+          setExcluindo(true);
+        }}
+      />
+      <ExcluirClienteSheet
+        open={excluindo}
+        onClose={() => setExcluindo(false)}
+        nome={cliente.nome}
+        onConfirmar={() => {
+          setExcluindo(false);
+          navigate("/painel/clientes");
+          avisar("Cliente excluído");
+        }}
+      />
     </PainelLayout>
   );
 }

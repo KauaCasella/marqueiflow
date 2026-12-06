@@ -8,7 +8,9 @@ import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { ListRow } from "@/presentation/components/ui/ListRow";
 import { Switch } from "@/presentation/components/ui/Switch";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
+import { REGRA, regraInteiro, regraDinheiroAte } from "@/presentation/utils/regrasDeCampo";
 
 const duracoes = [
   { value: 15, label: "15 min" },
@@ -67,6 +69,7 @@ export function ServicoForm({
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!validarFormulario(e.currentTarget)) return;
     onSave();
   };
 
@@ -80,6 +83,8 @@ export function ServicoForm({
       <main className="servico-form-conteudo">
         <TextField
           label="Nome do serviço"
+          {...REGRA.texto}
+          required
           placeholder="Sobrancelha na navalha"
           value={nome}
           onChange={(e) => setNome(e.target.value)}
@@ -100,6 +105,8 @@ export function ServicoForm({
           {duracao === "outro" && (
             <TextField
               aria-label="Duração em minutos"
+              {...regraInteiro(5, 480, "minutos")}
+              required
               inputMode="numeric"
               placeholder="Ex.: 40"
               value={duracaoOutro}
@@ -111,6 +118,8 @@ export function ServicoForm({
 
         <TextField
           label="Preço"
+          {...REGRA.dinheiro}
+          required
           prefix="R$"
           prefixClassName="servico-form-campo-prefixo"
           inputMode="decimal"
@@ -144,6 +153,8 @@ export function ServicoForm({
               {sinal === "fixo" && (
                 <TextField
                   aria-label="Valor do sinal"
+                  {...regraDinheiroAte(preco, "preço do serviço")}
+                  required
                   prefix="R$"
                   prefixClassName="servico-form-campo-prefixo"
                   inputMode="decimal"

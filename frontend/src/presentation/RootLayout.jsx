@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, Outlet, ScrollRestoration, useMatches } from "react-router";
 import { AvisoGlobal } from "@/presentation/components/ui/AvisoGlobal";
 import { Logo } from "@/presentation/components/ui/Logo";
@@ -9,12 +10,21 @@ import { cn } from "@/presentation/utils/cn";
  * - semLogo: a tela já mostra a logo grande (Entrar, início, link não encontrado), então sem faixa;
  * - logoInicio: tocar na logo volta para a página inicial (telas de cadastro). No computador, nessas
  *   telas a faixa vira uma barra branca com a logo à esquerda.
+ * - titulo: o nome da tela na aba do navegador ("Agenda · MarqueiFlow"). Pode ser uma função que
+ *   recebe os params da rota (ex.: o nome do negócio na página pública).
  */
 export function RootLayout() {
   const matches = useMatches();
   const semLogo = matches.some((m) => m.handle?.semLogo);
   const logoInicio = matches.some((m) => m.handle?.logoInicio);
   const logo = <Logo as="span" className="root-layout-logo" />;
+
+  const comTitulo = matches.findLast((m) => m.handle?.titulo);
+  const titulo = comTitulo?.handle.titulo;
+  const tituloDaTela = typeof titulo === "function" ? titulo(comTitulo.params) : titulo;
+  useEffect(() => {
+    document.title = tituloDaTela ? `${tituloDaTela} · MarqueiFlow` : "MarqueiFlow";
+  }, [tituloDaTela]);
 
   return (
     <div className="root-layout">

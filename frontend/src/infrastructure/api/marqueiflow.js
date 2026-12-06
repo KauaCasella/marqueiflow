@@ -16,6 +16,15 @@ export async function entrar(email, senha) {
   guardarToken(access_token);
 }
 
+/**
+ * Login de demonstração enquanto as telas de entrar e criar conta não chamam o back-end:
+ * guarda um token de mentira só para liberar o painel neste navegador.
+ * TODO(AUTH-01/AUTH-03): trocar por entrar(email, senha) e pelo cadastro de verdade.
+ */
+export function entrarDemonstracao() {
+  guardarToken("demonstracao");
+}
+
 export function sair() {
   apagarToken();
 }

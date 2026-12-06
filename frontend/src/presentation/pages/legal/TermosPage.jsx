@@ -25,6 +25,11 @@ const SECOES = [
       "Quando houver sinal, o pagamento vai direto para o profissional. Devoluções são combinadas entre cliente e profissional.",
   },
   {
+    titulo: "Mensagens pelo WhatsApp",
+    texto:
+      "Quando o profissional conecta o WhatsApp dele, o MarqueiFlow envia em nome dele confirmações, lembretes e avisos de alteração ou cancelamento dos agendamentos. Só mensagens de agendamento, nunca propaganda. O WhatsApp pode limitar ou bloquear números que mandam mensagens automáticas, e o MarqueiFlow não responde por isso. O profissional é responsável pelos dados dos seus clientes e por ter a permissão deles para receber essas mensagens, e pode desconectar quando quiser. Quem agenda pode pedir ao profissional para não receber mais as mensagens.",
+  },
+  {
     titulo: "Uso proibido",
     texto:
       "Não use o MarqueiFlow para mandar spam, se passar por outra pessoa ou oferecer serviços ilegais.",

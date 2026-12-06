@@ -17,7 +17,11 @@ export const router = createBrowserRouter([
       ...painelRoutes,
       ...legalRoutes,
       ...publicoRoutes, // por último: "/:slug" pega qualquer caminho de um nível
-      { path: "*", element: <NotFoundPage />, handle: { semLogo: true } }, // PUB-04
+      {
+        path: "*",
+        element: <NotFoundPage />,
+        handle: { titulo: "Página não encontrada", semLogo: true },
+      }, // PUB-04
     ],
   },
 ]);

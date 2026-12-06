@@ -145,6 +145,53 @@
   opacity: 0.5;
 }
 
+/* ---------- components/clientes/ClienteSheets.jsx (P10 Novo cliente, P14 Editar cliente) ---------- */
+.cliente-folha-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cliente-folha-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cliente-folha-acoes-editar {
+  align-items: center;
+  gap: 4px;
+}
+
+.cliente-folha-botao {
+  width: 100%;
+}
+
+.cliente-folha-excluir {
+  display: flex;
+  height: 44px;
+  transition:
+    transform 120ms ease-out,
+    opacity 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  align-items: center;
+  padding-inline: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: var(--color-danger);
+}
+
+.cliente-folha-excluir:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cliente-folha-excluir:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 /* ---------- components/agendamento/PrazoEncerradoSheet.jsx ---------- */
 .prazo-encerrado-folha {
   gap: 20px;

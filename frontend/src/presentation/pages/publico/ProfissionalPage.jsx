@@ -9,23 +9,13 @@ import { ListRow } from "@/presentation/components/ui/ListRow";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { LinksLegais } from "@/presentation/components/legal/LinksLegais";
 import infoIcon from "@/presentation/assets/icons/info-18.svg";
-
-// Exemplo até existir back-end.
-const PROFISSIONAL = {
-  iniciais: "RB",
-  nome: "Rafa Barber",
-  descricao: "Barbearia no centro de Campinas",
-  horario: "Seg a Sáb · 9h às 19h",
-  endereco: "R. Barão de Jaguara, 1200 · Centro",
-  proximoLivre: "Hoje, 16:30",
-  fotosExtras: 3,
-};
-
-const SERVICOS = [
-  { id: "1", nome: "Corte", detalhe: "30 min", preco: "R$ 40" },
-  { id: "2", nome: "Corte + barba", detalhe: "50 min · sinal de R$ 18", preco: "R$ 60" },
-  { id: "3", nome: "Barba", detalhe: "20 min", preco: "R$ 25" },
-];
+import {
+  NEGOCIO as PROFISSIONAL,
+  SERVICOS_PUBLICOS as SERVICOS,
+  detalheDoServico,
+  escolhaNaUrl,
+  precoEmReais,
+} from "@/presentation/components/agendamento/agendarExemplo";
 
 // Regras do sinal (exemplo igual ao padrão de Ajustes › Sinal).
 // TODO(PUB-01): vir do que o profissional salvou em Ajustes › Sinal quando houver back-end.
@@ -106,10 +96,24 @@ export default function ProfissionalPage() {
         <ListGroup className={cn(pausada && "profissional-lista-pausada")}>
           {SERVICOS.map((s) =>
             pausada ? (
-              <ListRow key={s.id} title={s.nome} description={s.detalhe} trailing={s.preco} />
+              <ListRow
+                key={s.id}
+                title={s.nome}
+                description={detalheDoServico(s)}
+                trailing={precoEmReais(s.preco)}
+              />
             ) : (
-              <Link key={s.id} to={agendar} className="profissional-link-2">
-                <ListRow title={s.nome} description={s.detalhe} trailing={s.preco} />
+              // O serviço tocado vai junto para a escolha de horário.
+              <Link
+                key={s.id}
+                to={`${agendar}${escolhaNaUrl({ servico: s.id })}`}
+                className="profissional-link-2"
+              >
+                <ListRow
+                  title={s.nome}
+                  description={detalheDoServico(s)}
+                  trailing={precoEmReais(s.preco)}
+                />
               </Link>
             ),
           )}

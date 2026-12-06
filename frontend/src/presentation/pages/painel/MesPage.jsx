@@ -1,5 +1,5 @@
 // Agenda › Mês (Figma 10c em calendário e 10d em lista; só a tela, exemplos do Figma).
-// /painel/mes mostra as semanas do mês em lista; /painel/mes?ver=calendario, o calendário.
+// /painel/mes mostra o calendário do mês; /painel/mes?ver=lista, as semanas em lista.
 // Só há exemplo de novembro de 2026, então as setas ficam desligadas.
 import { useSearchParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
@@ -12,7 +12,7 @@ import { MES_RESUMO, MES_TITULO } from "@/presentation/components/agenda/calenda
 
 export default function MesPage() {
   const [params] = useSearchParams();
-  const calendario = params.get("ver") === "calendario";
+  const calendario = params.get("ver") !== "lista";
 
   return (
     <PainelLayout aba="agenda" calendario className="mes-painel-layout agenda-painel-layout">

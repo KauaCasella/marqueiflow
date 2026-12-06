@@ -2,6 +2,7 @@ import { Button } from "@/presentation/components/ui/Button";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { StepProgress } from "@/presentation/components/ui/StepProgress";
 import { cn } from "@/presentation/utils/cn";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import voltar18 from "@/presentation/assets/icons/voltar-18.svg";
 import voltar20 from "@/presentation/assets/icons/voltar-20.svg";
 
@@ -12,7 +13,7 @@ export const TOTAL_PASSOS = 8;
  * conteúdo e botão fixo embaixo. onBack mostra o botão de voltar (do passo 2 em diante).
  * backIcon: "20" ou "18" — o Figma usa tamanhos diferentes de seta por passo.
  * passoDetalhe: texto depois de "Passo X de 8" (ex.: "opcional").
- * selo: etiqueta laranja acima do título (ex.: "Extra opcional · 7 dias grátis").
+ * selo: etiqueta laranja acima do título (ex.: "Opcional · grátis com o seu número").
  * acaoSecundaria: { label, onClick, perigo } — botão de texto embaixo do principal
  * (ex.: "Pular por enquanto"; perigo pinta de vermelho, como em "Remover serviço").
  */
@@ -33,6 +34,8 @@ export function CadastroLayout({
 }) {
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Campo obrigatório vazio: mostra o erro nele e não vai para o próximo passo.
+    if (!validarFormulario(e.currentTarget)) return;
     if (canSubmit) onSubmit();
   };
 

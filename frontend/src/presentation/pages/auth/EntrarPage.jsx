@@ -1,16 +1,23 @@
 // AUTH-03 — Entrar com e-mail e senha ou Google (só a tela; Figma 01 · Entrar — e-mail e senha)
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
+import { entrarDemonstracao } from "@/infrastructure/api/marqueiflow";
 import { AuthLayout } from "@/presentation/components/auth/AuthLayout";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 export default function EntrarPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
 
-  // TODO(AUTH-03): ligar ao login quando o back-end existir. Por enquanto só abre o painel.
-  const entrar = () => navigate("/painel");
+  // TODO(AUTH-03): ligar ao login quando o back-end existir. Por enquanto entra em modo de
+  // demonstração e volta para a tela que pediu o login (ou a agenda).
+  const entrar = () => {
+    entrarDemonstracao();
+    navigate(location.state?.voltarPara ?? "/painel", { replace: true });
+  };
 
   return (
     <AuthLayout
@@ -24,6 +31,8 @@ export default function EntrarPage() {
     >
       <TextField
         label="E-mail"
+        {...REGRA.email}
+        required
         type="email"
         inputMode="email"
         autoComplete="email"
@@ -35,6 +44,7 @@ export default function EntrarPage() {
       <div className="entrar-bloco">
         <TextField
           label="Senha"
+          required
           type="password"
           autoComplete="current-password"
           placeholder="Sua senha"

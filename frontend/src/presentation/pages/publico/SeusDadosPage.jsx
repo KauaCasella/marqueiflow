@@ -9,8 +9,18 @@ import { Button } from "@/presentation/components/ui/Button";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { StepProgress } from "@/presentation/components/ui/StepProgress";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
 import cadeadoIcon from "@/presentation/assets/icons/cadeado-20.svg";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
+import {
+  NEGOCIO,
+  escolhaNaUrl,
+  lerEscolha,
+  nomeDeQuem,
+  precoEmReais,
+  somarMinutos,
+} from "@/presentation/components/agendamento/agendarExemplo";
 
 export default function SeusDadosPage() {
   const { slug } = useParams();
@@ -22,13 +32,28 @@ export default function SeusDadosPage() {
   const horarioTomado = params.get("estado") === "reservado";
   const [avisoReservado, setAvisoReservado] = useState(false);
 
+  // A escolha da tela anterior vem pela URL; sem ela, volta a escolher o horário.
+  const escolha = lerEscolha(params);
+  const { servico, profissional, dia, hora } = escolha;
+  const completa = servico && dia && hora;
+  const naUrl = escolhaNaUrl({
+    servico: servico?.id,
+    com: profissional?.id,
+    dia: dia?.id,
+    hora,
+  });
+  const voltarAoHorario = () => navigate(`/${slug}/agendar${naUrl}`);
+  const irParaPronto = () => navigate(`/${slug}/agendar/pronto${naUrl}`);
+
   const [carregando, executar] = useCarregando();
   const confirmar = (e) => {
     e.preventDefault();
+    // Nome ou WhatsApp vazio: mostra o erro no campo e não confirma.
+    if (!validarFormulario(e.currentTarget)) return;
     // O botão mostra "carregando" enquanto confirma (o tempo imita o servidor).
     executar(() => {
       if (horarioTomado) setAvisoReservado(true);
-      else navigate(`/${slug}/agendar/pronto`);
+      else irParaPronto();
     });
   };
 
@@ -39,7 +64,7 @@ export default function SeusDadosPage() {
           icon={voltarIcon}
           iconSize={18}
           label="Voltar"
-          onClick={() => navigate(`/${slug}/agendar`)}
+          onClick={voltarAoHorario}
           className="seus-dados-botao-icone"
         />
         <h1 className="seus-dados-titulo">Seus dados</h1>
@@ -47,14 +72,29 @@ export default function SeusDadosPage() {
       <StepProgress current={2} total={3} className="seus-dados-passos" />
 
       <main className="seus-dados-conteudo">
-        <section className="seus-dados-secao">
-          <h2 className="seus-dados-subtitulo">Corte + barba</h2>
-          <p className="seus-dados-texto">Segunda, 9 de novembro · 17:00 às 17:50</p>
-          <p className="seus-dados-texto">Rafa Barber · R$ 60</p>
-        </section>
+        {completa ? (
+          <section className="seus-dados-secao">
+            <h2 className="seus-dados-subtitulo">{servico.nome}</h2>
+            <p className="seus-dados-texto">
+              {dia.longo} · {hora} às {somarMinutos(hora, servico.minutos)}
+            </p>
+            <p className="seus-dados-texto">
+              {NEGOCIO.nome} · com {nomeDeQuem(profissional)} · {precoEmReais(servico.preco)}
+            </p>
+          </section>
+        ) : (
+          <section className="seus-dados-secao">
+            <h2 className="seus-dados-subtitulo">Falta escolher o horário</h2>
+            <Button variant="secundario" onClick={voltarAoHorario}>
+              Escolher horário
+            </Button>
+          </section>
+        )}
 
         <TextField
           label="Seu nome"
+          {...REGRA.texto}
+          required
           placeholder="Lucas Andrade"
           autoComplete="name"
           value={nome}
@@ -62,6 +102,8 @@ export default function SeusDadosPage() {
         />
         <TextField
           label="WhatsApp"
+          {...REGRA.whatsapp}
+          required
           type="tel"
           inputMode="tel"
           autoComplete="tel"
@@ -89,11 +131,16 @@ export default function SeusDadosPage() {
 
       <footer className="seus-dados-rodape">
         <p className="seus-dados-texto-4">Você pode cancelar ou remarcar até 2h antes.</p>
-        <Button type="submit" className="seus-dados-botao" carregando={carregando}>
+        <Button
+          type="submit"
+          className="seus-dados-botao"
+          carregando={carregando}
+          disabled={!completa}
+        >
           Confirmar agendamento
         </Button>
         <p className="seus-dados-texto-5">
-          Ao confirmar, você concorda com os{" "}
+          Ao confirmar, você recebe a confirmação e os lembretes pelo WhatsApp e concorda com os{" "}
           <Link to="/termos" className="seus-dados-link">
             Termos de uso
           </Link>{" "}
@@ -108,8 +155,8 @@ export default function SeusDadosPage() {
       <HorarioReservadoSheet
         open={avisoReservado}
         onClose={() => setAvisoReservado(false)}
-        onFicar={() => navigate(`/${slug}/agendar/pronto`)}
-        onOutrosDias={() => navigate(`/${slug}/agendar`)}
+        onFicar={irParaPronto}
+        onOutrosDias={voltarAoHorario}
       />
     </form>
   );

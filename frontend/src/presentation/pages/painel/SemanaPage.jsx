@@ -1,7 +1,7 @@
 // AG-03 — Semana (só a tela; dados de exemplo do Figma)
 // As setas trocam entre 3 semanas de exemplo: a anterior, a atual e a próxima.
 // Em lista, tocar num dia abre a agenda dele (AG-04); hoje abre a Agenda de hoje.
-// /painel/semana?ver=calendario mostra a semana numa grade de horários (Figma 10b).
+// Por padrão a semana aparece numa grade de horários (Figma 10b); /painel/semana?ver=lista, em lista.
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
@@ -31,7 +31,7 @@ const paraDetalhes = (e) => ({
 
 export default function SemanaPage() {
   const [params] = useSearchParams();
-  const calendario = params.get("ver") === "calendario";
+  const calendario = params.get("ver") !== "lista";
   const [indice, setIndice] = useState(ATUAL);
   const [aberto, setAberto] = useState(null);
   const semana = SEMANAS[indice];

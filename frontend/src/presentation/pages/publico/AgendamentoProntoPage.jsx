@@ -1,5 +1,6 @@
 // BOOK-05/06 — Confirmação do agendamento (só a tela; dados de exemplo do Figma 04 e 05)
-// /:slug/agendar/pronto mostra "aguardando sinal" (04); com ?sinal=nao, "confirmado" (05).
+// Mostra o que o cliente escolheu (?servico=&com=&dia=&hora=). Serviço com sinal: "aguardando
+// sinal" (04); sem sinal, ou com ?sinal=nao, "confirmado" (05). Sem escolha na URL, o exemplo do Figma.
 import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button } from "@/presentation/components/ui/Button";
@@ -11,17 +12,36 @@ import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
 import checkIcon from "@/presentation/assets/icons/check-28.svg";
 import calendarioIcon from "@/presentation/assets/icons/calendario-18.svg";
 
-// Exemplo até existir back-end.
-const CHAVE_PIX = "rafabarber@email.com";
-const RESUMO = [
-  { label: "Serviço", valor: "Corte + barba" },
-  { label: "Quando", valor: "Seg 9/11, 17:00" },
-  { label: "Onde", valor: "Rafa Barber · Centro" },
-];
+import {
+  DIAS,
+  NEGOCIO,
+  acharServico,
+  lerEscolha,
+  precoEmReais,
+} from "@/presentation/components/agendamento/agendarExemplo";
+
+const CHAVE_PIX = NEGOCIO.chavePix;
+
+// Exemplo do Figma 04 quando a URL não traz a escolha.
+const EXEMPLO = {
+  servico: acharServico("corte-barba"),
+  profissional: null,
+  dia: DIAS[0],
+  hora: "17:00",
+};
 
 export default function AgendamentoProntoPage() {
   const [params] = useSearchParams();
-  const comSinal = params.get("sinal") !== "nao";
+  const lida = lerEscolha(params);
+  const { servico, profissional, dia, hora } =
+    lida.servico && lida.dia && lida.hora ? lida : EXEMPLO;
+  const comSinal = servico.sinal > 0 && params.get("sinal") !== "nao";
+  const resumo = [
+    { label: "Serviço", valor: servico.nome },
+    { label: "Quando", valor: `${dia.curto}, ${hora}` },
+    { label: "Com", valor: profissional ? profissional.nome : "Qualquer profissional" },
+    { label: "Onde", valor: `${NEGOCIO.nome} · ${NEGOCIO.bairro}` },
+  ];
   const [copiado, setCopiado] = useState(false);
   const fecharAviso = useCallback(() => setCopiado(false), []);
 
@@ -46,12 +66,14 @@ export default function AgendamentoProntoPage() {
             {comSinal ? "Horário reservado." : "Horário confirmado."}
           </h1>
           <p className="agendamento-pronto-texto">
-            {comSinal ? "Falta só o sinal para confirmar." : "Te esperamos segunda, às 17:00."}
+            {comSinal
+              ? "Falta só o sinal para confirmar."
+              : `Te esperamos ${dia.nome}, às ${hora}.`}
           </p>
         </header>
 
         <section className="agendamento-pronto-secao">
-          {RESUMO.map((r) => (
+          {resumo.map((r) => (
             <p key={r.label} className="agendamento-pronto-texto-2">
               <span className="agendamento-pronto-rotulo-2">{r.label}</span>
               <span className="agendamento-pronto-rotulo-3">{r.valor}</span>
@@ -60,7 +82,7 @@ export default function AgendamentoProntoPage() {
           <hr className="agendamento-pronto-hr" />
           <p className="agendamento-pronto-texto-2">
             <span className="agendamento-pronto-rotulo-2">Total</span>
-            <span className="agendamento-pronto-rotulo-4">R$ 60</span>
+            <span className="agendamento-pronto-rotulo-4">{precoEmReais(servico.preco)}</span>
           </p>
         </section>
 
@@ -70,7 +92,7 @@ export default function AgendamentoProntoPage() {
               <h2 className="agendamento-pronto-subtitulo">Sinal via Pix</h2>
               <StatusBadge status="aguardando-sinal" />
             </div>
-            <p className="agendamento-pronto-titulo">R$ 18</p>
+            <p className="agendamento-pronto-titulo">{precoEmReais(servico.sinal)}</p>
             <div className="agendamento-pronto-bloco-2">
               <span className="agendamento-pronto-rotulo-5">{CHAVE_PIX}</span>
               <button
@@ -84,7 +106,7 @@ export default function AgendamentoProntoPage() {
               </button>
             </div>
             <p className="agendamento-pronto-texto-3">
-              O Rafa confirma assim que receber. O restante você paga no dia.
+              O {NEGOCIO.nome} confirma assim que receber. O restante você paga no dia.
             </p>
           </section>
         ) : (

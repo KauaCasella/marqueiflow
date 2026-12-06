@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { TextField } from "@/presentation/components/ui/TextField";
 import { cn } from "@/presentation/utils/cn";
+import { regraInteiro } from "@/presentation/utils/regrasDeCampo";
 
 const OPCOES = [
   { value: "2", label: "2 h" },
@@ -41,6 +42,8 @@ export function PrazoRemarcar({ className }) {
       {outro && (
         <TextField
           label="Quantas horas antes"
+          {...regraInteiro(0, LIMITE_HORAS, "horas")}
+          required
           className="prazo-remarcar-campo mov-aparece"
           inputMode="numeric"
           placeholder="Ex.: 6"

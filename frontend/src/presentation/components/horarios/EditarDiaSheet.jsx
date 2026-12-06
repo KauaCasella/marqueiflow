@@ -6,6 +6,8 @@ import { Button } from "@/presentation/components/ui/Button";
 import { Checkbox } from "@/presentation/components/ui/Checkbox";
 import { DashedButton } from "@/presentation/components/ui/DashedButton";
 import { TextField } from "@/presentation/components/ui/TextField";
+import { validarFormulario } from "@/presentation/utils/validarFormulario";
+import { regraFimDepoisDe } from "@/presentation/utils/regrasDeCampo";
 import maisIcon from "@/presentation/assets/icons/mais.svg";
 import relogioIcon from "@/presentation/assets/icons/relogio-18.svg";
 
@@ -14,10 +16,13 @@ const PERIODOS_EXEMPLO = [
   { id: 2, abre: "13:00", fecha: "19:00" },
 ];
 
-function CampoHora({ label, value, onChange }) {
+/** regra: ex.: regraFimDepoisDe(abre) no "Fecha às". */
+function CampoHora({ label, value, onChange, regra }) {
   return (
     <TextField
       label={label}
+      required
+      {...regra}
       type="time"
       step={900}
       value={value}
@@ -57,6 +62,7 @@ export function EditarDiaSheet({
     e.preventDefault();
     // A folha abre fora da tela (portal), mas o envio ainda sobe pelo React até o form do passo.
     e.stopPropagation();
+    if (!validarFormulario(e.currentTarget)) return;
     onClose();
   };
 
@@ -86,6 +92,7 @@ export function EditarDiaSheet({
               />
               <CampoHora
                 label="Fecha às"
+                regra={regraFimDepoisDe(p.abre, "horário de abrir")}
                 value={p.fecha}
                 onChange={(fecha) => mudar(p.id, { fecha })}
               />

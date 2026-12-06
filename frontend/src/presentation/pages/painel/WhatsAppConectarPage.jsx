@@ -1,12 +1,19 @@
 // 17e — WhatsApp · Conectar (passo 2 de 2). Só a tela.
 // No celular aparece o código para digitar no WhatsApp; no computador, o QR code (Figma 17e
 // computador). O link de baixo troca um pelo outro.
-// Fase só de front: depois de alguns segundos "aguardando", a tela finge que conectou e volta
-// para a aba com o número conectado (17). TODO(WA-03): trocar pela resposta do servidor.
+// Antes do código/QR aparece o termo do WhatsApp: só depois de marcar "Li e aceito" o código
+// fica visível. Texto provisório, revisar com jurídico.
+// Fase só de front: depois de aceitar e de alguns segundos "aguardando", a tela finge que conectou
+// e volta para a aba com o número conectado (17). TODO(WA-03): trocar pela resposta do servidor
+// e guardar o aceite (data, hora e versão do termo) no back-end.
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { Button } from "@/presentation/components/ui/Button";
+import {
+  BloqueioAteAceitar,
+  TermoWhatsApp,
+} from "@/presentation/components/whatsapp/TermoWhatsApp";
 import { AvisoWhatsApp, TopoWhatsApp } from "@/presentation/components/whatsapp/PartesWhatsApp";
 import { useCopiado } from "@/presentation/hooks/useCopiado";
 import { avisar } from "@/presentation/utils/avisos";
@@ -46,7 +53,10 @@ function ComCodigo() {
     <>
       <section className="whatsapp-codigo" aria-label="Seu código">
         <p className="whatsapp-codigo-rotulo">Seu código</p>
-        <p className="whatsapp-codigo-letras" aria-label={`${CODIGO.slice(0, 4)} ${CODIGO.slice(4)}`}>
+        <p
+          className="whatsapp-codigo-letras"
+          aria-label={`${CODIGO.slice(0, 4)} ${CODIGO.slice(4)}`}
+        >
           {[...CODIGO].map((letra, i) => (
             <span key={i} className="whatsapp-codigo-grupo" aria-hidden="true">
               {i === 4 && <span className="whatsapp-codigo-traco">–</span>}
@@ -119,14 +129,17 @@ export default function WhatsAppConectarPage() {
   // null = segue o aparelho (QR no computador, código no celular); o link de baixo troca.
   const [escolha, setEscolha] = useState(null);
   const qr = escolha ?? (computador ? "qr" : "codigo");
+  const [aceito, setAceito] = useState(false);
 
+  // A "conexão" de mentira só começa a contar depois do aceite.
   useEffect(() => {
+    if (!aceito) return;
     const t = setTimeout(() => {
       navigate("/painel/whatsapp?estado=conectado");
       avisar("WhatsApp conectado");
     }, ESPERA_CONEXAO);
     return () => clearTimeout(t);
-  }, [navigate]);
+  }, [aceito, navigate]);
 
   return (
     <PainelLayout aba="whatsapp" className="whatsapp-painel-layout">
@@ -149,9 +162,13 @@ export default function WhatsAppConectarPage() {
         )}
       </div>
 
-      <div key={qr} className="whatsapp-conectar mov-aparece">
-        {qr === "qr" ? <ComQr /> : <ComCodigo />}
-      </div>
+      <TermoWhatsApp aceito={aceito} onAceitar={setAceito} />
+
+      <BloqueioAteAceitar aceito={aceito} oQue={qr === "qr" ? "QR code" : "código"}>
+        <div key={qr} className="whatsapp-conectar mov-aparece">
+          {qr === "qr" ? <ComQr /> : <ComCodigo />}
+        </div>
+      </BloqueioAteAceitar>
 
       <AvisoWhatsApp icone={localIcon}>
         O WhatsApp pode avisar que o aparelho conectado está <strong>em outra cidade</strong>. É o
@@ -171,7 +188,9 @@ export default function WhatsAppConectarPage() {
           className="whatsapp-botao"
           onClick={() => setEscolha(qr === "qr" ? "codigo" : "qr")}
         >
-          {qr === "qr" ? "Não consegue escanear? Conectar com código" : "Prefere QR code? Use o computador"}
+          {qr === "qr"
+            ? "Não consegue escanear? Conectar com código"
+            : "Prefere QR code? Use o computador"}
         </Button>
         <p className="whatsapp-termos">
           Ao conectar, você concorda com os Termos de uso do WhatsApp.

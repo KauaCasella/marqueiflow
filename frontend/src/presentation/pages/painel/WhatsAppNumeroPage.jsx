@@ -1,10 +1,15 @@
-// 17d — WhatsApp · Escolher número (passo 1 de 2). Só a tela: "Do número do marqueiflow" ainda
-// não existe (EM BREVE), então a escolha fica no número do negócio.
+// 17d — WhatsApp · Escolher número (passo 1 de 2). Abre ao tocar em "Conectar meu WhatsApp".
+// Mostra as duas formas com o preço: do seu número (grátis) ou do número do marqueiflow (extra).
+// Só a tela: o número do marqueiflow ainda não existe (EM BREVE), então a escolha fica no seu.
 import { useNavigate } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { Button } from "@/presentation/components/ui/Button";
-import { AvisoWhatsApp, Selo, TopoWhatsApp } from "@/presentation/components/whatsapp/PartesWhatsApp";
-import { NEGOCIO } from "@/presentation/components/whatsapp/whatsappExemplo";
+import {
+  AvisoWhatsApp,
+  Selo,
+  TopoWhatsApp,
+} from "@/presentation/components/whatsapp/PartesWhatsApp";
+import { NEGOCIO, PRECO_EXTRA } from "@/presentation/components/whatsapp/whatsappExemplo";
 import { cn } from "@/presentation/utils/cn";
 import celularIcon from "@/presentation/assets/icons/celular-20.svg";
 import lojaIcon from "@/presentation/assets/icons/loja-20.svg";
@@ -20,12 +25,13 @@ const OPCOES = [
     titulo: "Do meu número",
     icone: celularIcon,
     selo: <Selo>RECOMENDADO</Selo>,
+    preco: { valor: "Grátis" },
     avatar: NEGOCIO.iniciais,
     clienteVe: `${NEGOCIO.nome} · (19) 98123-4567`,
     itens: [
+      "Sem limite de mensagens",
       "O cliente responde direto para você",
       "Usa o WhatsApp que você já tem",
-      "Sem limite de mensagens",
     ],
   },
   {
@@ -33,10 +39,12 @@ const OPCOES = [
     titulo: "Do número do marqueiflow",
     icone: lojaIcon,
     selo: <Selo tom="cinza">EM BREVE</Selo>,
+    preco: { valor: PRECO_EXTRA, mes: true, extra: true },
     avatar: "m.",
     clienteVe: "marqueiflow",
     aviso: "Não é o seu número.",
     itens: [
+      "7 dias grátis para testar",
       "Respostas do cliente chegam como notificação no marqueiflow",
       "Para quem não quer usar o próprio WhatsApp",
     ],
@@ -59,14 +67,21 @@ export default function WhatsAppNumeroPage() {
         <p className="whatsapp-cabecalho-texto">Confirmações e lembretes dos agendamentos.</p>
       </div>
 
-      <div role="radiogroup" aria-label="Número que envia as mensagens" className="whatsapp-numeros">
+      <div
+        role="radiogroup"
+        aria-label="Número que envia as mensagens"
+        className="whatsapp-numeros"
+      >
         {OPCOES.map((o) => (
           <div
             key={o.id}
             role="radio"
             aria-checked={!o.emBreve}
             aria-disabled={o.emBreve || undefined}
-            className={cn("whatsapp-numero", o.emBreve ? "whatsapp-numero-em-breve" : "whatsapp-numero-ativo")}
+            className={cn(
+              "whatsapp-numero",
+              o.emBreve ? "whatsapp-numero-em-breve" : "whatsapp-numero-ativo",
+            )}
           >
             <div className="whatsapp-numero-topo">
               <span className="whatsapp-numero-icone" aria-hidden="true">
@@ -78,6 +93,11 @@ export default function WhatsAppNumeroPage() {
               </div>
               <img src={o.emBreve ? radioDesligado : radioLigado} alt="" width={20} height={20} />
             </div>
+            <p className="whatsapp-numero-preco">
+              <span className="whatsapp-numero-preco-valor">{o.preco.valor}</span>
+              {o.preco.mes && <span className="whatsapp-numero-preco-mes">/mês</span>}
+              {o.preco.extra && <Selo tom="forte">EXTRA</Selo>}
+            </p>
             <div
               className={cn(
                 "whatsapp-numero-cliente",

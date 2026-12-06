@@ -4,6 +4,7 @@
 // Copiar o link troca o ícone por um check verde por 2 s, para mostrar que deu certo.
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { sair } from "@/infrastructure/api/marqueiflow";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { SairDaContaSheet } from "@/presentation/components/ajustes/SairDaContaSheet";
 import { SecaoAjustes } from "@/presentation/components/ajustes/SecaoAjustes";
@@ -116,11 +117,14 @@ export default function AjustesPage() {
       <SecaoAjustes titulo="Ajuda" itens={AJUDA} />
       <SecaoAjustes titulo="Conta" itens={conta} />
 
-      {/* TODO(AJ-01): encerrar a sessão de verdade quando o back-end existir. */}
+      {/* Apaga o login deste navegador; o painel volta a pedir para entrar. */}
       <SairDaContaSheet
         open={saindo}
         onClose={() => setSaindo(false)}
-        onConfirmar={() => navigate("/entrar")}
+        onConfirmar={() => {
+          sair();
+          navigate("/entrar", { replace: true });
+        }}
       />
     </PainelLayout>
   );

@@ -8,6 +8,7 @@ import { TextField } from "@/presentation/components/ui/TextField";
 import { cn } from "@/presentation/utils/cn";
 import { NotaAjustes } from "./TelaAjustes";
 import { SERVICOS } from "./equipeExemplo";
+import { REGRA } from "@/presentation/utils/regrasDeCampo";
 
 /**
  * profissional: o da equipe que está sendo editado (sem ele, é um novo).
@@ -34,6 +35,8 @@ export function ProfissionalForm({ profissional, horario, horarioPara }) {
     <>
       <TextField
         label="Nome"
+        {...REGRA.texto}
+        required
         placeholder="Lucas Andrade"
         autoComplete="off"
         value={nome}
@@ -41,6 +44,8 @@ export function ProfissionalForm({ profissional, horario, horarioPara }) {
       />
       <TextField
         label="WhatsApp"
+        {...REGRA.whatsapp}
+        required
         type="tel"
         placeholder="(19) 9 0000-0000"
         value={whatsapp}

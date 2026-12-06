@@ -485,6 +485,16 @@
     animation-timing-function: var(--mov-entra);
   }
 
+  /* Só desliza, sem apagar e acender: senão o destaque pisca a cada troca dentro da tela
+     (filtros, Entrada/Saída, abas internas), quando ele nem sai do lugar. */
+  ::view-transition-old(menu-indicador) {
+    display: none;
+  }
+
+  ::view-transition-new(menu-indicador) {
+    animation: none;
+  }
+
   /* Ícone da seção nova dá um pulinho (só ao trocar de seção, não ao abrir o app). */
   html[data-nav="aba"] .barra-de-abas-link[aria-current="page"] img,
   html[data-nav="aba"] .menu-lateral-item-ativo img {

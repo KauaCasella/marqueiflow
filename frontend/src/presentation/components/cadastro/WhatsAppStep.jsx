@@ -1,7 +1,13 @@
-// ONB — Cadastro 7/8: conectar o WhatsApp (extra opcional). Só a tela.
+// ONB — Cadastro 7/8: conectar o WhatsApp (opcional; grátis pelo número do negócio). Só a tela.
 // /cadastro/7 mostra o QR para conectar; /cadastro/7?estado=conectado mostra o "WhatsApp conectado".
+// O QR só aparece depois de aceitar o termo do WhatsApp.
+import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
+import {
+  BloqueioAteAceitar,
+  TermoWhatsApp,
+} from "@/presentation/components/whatsapp/TermoWhatsApp";
 import checkVerde from "@/presentation/assets/icons/check-14-verde.svg";
 import conversaIcon from "@/presentation/assets/icons/conversa-18.svg";
 import conversaVerde from "@/presentation/assets/icons/conversa-18-verde.svg";
@@ -58,6 +64,7 @@ export function WhatsAppStep() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const conectado = params.get("estado") === "conectado";
+  const [aceito, setAceito] = useState(false);
 
   if (conectado) {
     return (
@@ -91,31 +98,41 @@ export function WhatsAppStep() {
   return (
     <CadastroLayout
       passo={7}
-      selo="Extra opcional · 7 dias grátis"
+      selo="Opcional · grátis com o seu número"
       title="Conecte seu WhatsApp"
       description="É por ele que saem as confirmações e lembretes para seus clientes."
       submitLabel="Já escaneei, verificar conexão"
+      canSubmit={aceito}
       onSubmit={() => navigate("/cadastro/7?estado=conectado")}
       onBack={() => navigate("/cadastro/6")}
       acaoSecundaria={{ label: "Pular por enquanto", onClick: () => navigate("/cadastro/8") }}
     >
       <NumeroDoNegocio />
-      <div className="whatsapp-step-qr">
-        <img src={qrIlustrativo} alt="QR code para conectar o WhatsApp" width={132} height={132} />
-        <ol className="whatsapp-step-passos">
-          {PASSOS_QR.map((p, i) => (
-            <li key={p} className="whatsapp-step-passo">
-              <span className="whatsapp-step-passo-numero" aria-hidden="true">
-                {i + 1}
-              </span>
-              {p}
-            </li>
-          ))}
-        </ol>
-      </div>
+      <TermoWhatsApp aceito={aceito} onAceitar={setAceito} />
+      <BloqueioAteAceitar aceito={aceito} oQue="QR code">
+        <div className="whatsapp-step-qr">
+          <img
+            src={qrIlustrativo}
+            alt="QR code para conectar o WhatsApp"
+            width={132}
+            height={132}
+          />
+          <ol className="whatsapp-step-passos">
+            {PASSOS_QR.map((p, i) => (
+              <li key={p} className="whatsapp-step-passo">
+                <span className="whatsapp-step-passo-numero" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {p}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </BloqueioAteAceitar>
       <CadastroNota>
-        É um extra: você pode ativar depois, na aba WhatsApp. Sem o WhatsApp conectado, os clientes
-        ainda conseguem agendar, mas não recebem lembretes automáticos.
+        Usando o seu número, não tem custo. Você pode conectar depois, na aba WhatsApp. Sem o
+        WhatsApp conectado, os clientes ainda conseguem agendar, mas não recebem lembretes
+        automáticos.
       </CadastroNota>
     </CadastroLayout>
   );
