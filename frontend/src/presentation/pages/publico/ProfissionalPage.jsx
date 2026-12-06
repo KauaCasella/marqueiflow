@@ -1,5 +1,6 @@
 // PUB-01 — Página do profissional (só a tela; dados de exemplo do Figma 01 e 13)
 // Com ?estado=pausada, mostra a agenda pausada (férias) e os serviços sem dar para agendar.
+// "Sinal e remarcação": as regras do sinal que o profissional escolheu em Ajustes › Sinal.
 import { Link, useParams, useSearchParams } from "react-router";
 import { cn } from "@/presentation/utils/cn";
 import pausaIcon from "@/presentation/assets/icons/pausa-16.svg";
@@ -7,6 +8,7 @@ import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { ListRow } from "@/presentation/components/ui/ListRow";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { LinksLegais } from "@/presentation/components/legal/LinksLegais";
+import infoIcon from "@/presentation/assets/icons/info-18.svg";
 
 // Exemplo até existir back-end.
 const PROFISSIONAL = {
@@ -23,6 +25,14 @@ const SERVICOS = [
   { id: "1", nome: "Corte", detalhe: "30 min", preco: "R$ 40" },
   { id: "2", nome: "Corte + barba", detalhe: "50 min · sinal de R$ 18", preco: "R$ 60" },
   { id: "3", nome: "Barba", detalhe: "20 min", preco: "R$ 25" },
+];
+
+// Regras do sinal (exemplo igual ao padrão de Ajustes › Sinal).
+// TODO(PUB-01): vir do que o profissional salvou em Ajustes › Sinal quando houver back-end.
+const REGRAS_SINAL = [
+  "Serviços com sinal pedem um Pix para garantir o horário.",
+  "Remarque até 24 h antes sem pagar outro sinal. Depois disso, é preciso pagar um novo sinal.",
+  "Cancelando com menos de 24 h, o sinal não é devolvido.",
 ];
 
 const acao = "profissional-acao";
@@ -104,6 +114,18 @@ export default function ProfissionalPage() {
             ),
           )}
         </ListGroup>
+
+        <section className="profissional-regras" aria-labelledby="profissional-regras-titulo">
+          <h2 id="profissional-regras-titulo" className="profissional-regras-titulo">
+            <img src={infoIcon} alt="" width={18} height={18} />
+            Sinal e remarcação
+          </h2>
+          <ul className="profissional-regras-lista">
+            {REGRAS_SINAL.map((regra) => (
+              <li key={regra}>{regra}</li>
+            ))}
+          </ul>
+        </section>
       </main>
 
       <footer className="profissional-rodape">

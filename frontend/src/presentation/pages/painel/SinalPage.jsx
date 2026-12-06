@@ -1,8 +1,10 @@
 // 13l — Ajustes › Sinal (só a tela; dados de exemplo do Figma).
 // Desligar "Cobrar sinal" esconde as opções. O exemplo de baixo acompanha a escolha.
+// "Remarcar sem pagar outro sinal" (PrazoRemarcar): opções rápidas ou um prazo livre em horas.
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { NotaAjustes, TelaAjustes } from "@/presentation/components/ajustes/TelaAjustes";
+import { PrazoRemarcar } from "@/presentation/components/pagamento/PrazoRemarcar";
 import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { SegmentedControl } from "@/presentation/components/ui/SegmentedControl";
@@ -139,6 +141,8 @@ export default function SinalPage() {
             />
             <NotaAjustes>Antes disso, o sinal é devolvido pelo Pix.</NotaAjustes>
           </fieldset>
+
+          <PrazoRemarcar />
 
           <p className="aviso-info">
             <img src={infoIcon} alt="" width={18} height={18} />

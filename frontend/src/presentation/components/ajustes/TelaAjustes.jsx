@@ -15,8 +15,10 @@ import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
 /**
  * titulo: texto do topo. voltarPara: rota do voltar (padrão: Ajustes).
  * descricao: texto cinza logo abaixo do topo (opcional).
- * botao: { label, onClick } — botão principal do rodapé. secundario: { label, onClick } — ação em
- * texto vermelho embaixo do botão (ex.: "Remover da equipe").
+ * botao: { label, onClick, variant? } — botão principal do rodapé (variant do Button; padrão primario).
+ * secundario: { label, onClick, neutro? } — ação em texto embaixo do botão, vermelha
+ * (ex.: "Remover da equipe") ou preta com neutro (ex.: "Restaurar texto padrão").
+ * aba: aba acesa no menu lateral do computador (padrão: Ajustes).
  * onSubmit: com ele, a tela vira um formulário e o botão principal envia (mostra "carregando" um
  * instante e depois o aviso `aviso`, que por padrão é "Salvo").
  * className: ajustes do conteúdo (ex.: outro espaçamento).
@@ -29,6 +31,7 @@ export function TelaAjustes({
   secundario,
   onSubmit,
   aviso = "Salvo",
+  aba = "ajustes",
   className,
   children,
 }) {
@@ -46,7 +49,7 @@ export function TelaAjustes({
     : undefined;
 
   return (
-    <MolduraAjustes>
+    <MolduraAjustes aba={aba}>
       <Tag className="tela-ajustes" onSubmit={enviar} noValidate={onSubmit ? true : undefined}>
         <header className="tela-ajustes-cabecalho">
           <IconButton
@@ -68,6 +71,7 @@ export function TelaAjustes({
             {botao && (
               <Button
                 type={onSubmit ? "submit" : "button"}
+                variant={botao.variant}
                 onClick={onSubmit ? undefined : botao.onClick}
                 carregando={carregando}
                 className="tela-ajustes-botao"
@@ -76,7 +80,11 @@ export function TelaAjustes({
               </Button>
             )}
             {secundario && (
-              <button type="button" onClick={secundario.onClick} className="tela-ajustes-perigo">
+              <button
+                type="button"
+                onClick={secundario.onClick}
+                className={cn("tela-ajustes-perigo", secundario.neutro && "tela-ajustes-neutro")}
+              >
                 {secundario.label}
               </button>
             )}

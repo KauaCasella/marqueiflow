@@ -24,6 +24,10 @@ import {
   SinalPage,
   ServicoPage,
   ServicosPage,
+  WhatsAppConectarPage,
+  WhatsAppExtraPage,
+  WhatsAppMensagemPage,
+  WhatsAppNumeroPage,
   WhatsAppPage,
 } from "@/presentation/pages/painel";
 
@@ -33,7 +37,11 @@ export const painelRoutes = [
   { path: "/painel/semana/:dia", element: <DiaPage /> }, // AG-04
   { path: "/painel/mes", element: <MesPage /> }, // 10c / 10d
   { path: "/painel/notificacoes", element: <NotificacoesPage /> }, // 08d
-  { path: "/painel/whatsapp", element: <WhatsAppPage /> }, // aba WhatsApp (telas 17 na próxima etapa)
+  { path: "/painel/whatsapp", element: <WhatsAppPage /> }, // 17a / 17f / 17 / 17b (?aba, ?estado)
+  { path: "/painel/whatsapp/numero", element: <WhatsAppNumeroPage /> }, // 17d
+  { path: "/painel/whatsapp/conectar", element: <WhatsAppConectarPage /> }, // 17e
+  { path: "/painel/whatsapp/mensagens/:id", element: <WhatsAppMensagemPage /> }, // 17c
+  { path: "/painel/whatsapp/extra", element: <WhatsAppExtraPage /> }, // 17g
   { path: "/painel/clientes", element: <ClientesPage /> }, // CLT-01
   { path: "/painel/clientes/:id", element: <ClientePage /> }, // CLT-02
   { path: "/painel/resumo", element: <ResumoPage /> }, // RES-01

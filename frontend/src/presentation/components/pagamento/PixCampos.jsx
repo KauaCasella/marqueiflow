@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { ListRow } from "@/presentation/components/ui/ListRow";
+import { PrazoRemarcar } from "./PrazoRemarcar";
 import { Switch } from "@/presentation/components/ui/Switch";
 import { TextField } from "@/presentation/components/ui/TextField";
 
@@ -80,6 +81,7 @@ export function PixCampos({ inicial = {} }) {
               value={sinal}
               onChange={setSinal}
             />
+            <PrazoRemarcar className="pix-campos-prazo" />
           </div>
         )}
       </ListGroup>

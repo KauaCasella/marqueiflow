@@ -8,8 +8,6 @@ export const TOTAIS = [
   { id: "saldo", valor: "R$ 3.510", rotulo: "Saldo" },
 ];
 
-export const SALDO_DO_MES = "Saldo de novembro: R$ 3.510";
-
 // tipo: "entrada" | "saida". Agrupados por dia, do mais novo para o mais antigo.
 export const LANCAMENTOS = [
   {

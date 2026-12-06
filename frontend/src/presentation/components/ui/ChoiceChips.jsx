@@ -7,6 +7,7 @@ import checkIcon from "@/presentation/assets/icons/check-14.svg";
  * Opções de escolha única em pílulas (ex.: duração, % do sinal).
  * options: [{ value, label }]. Selecionada = fundo preto.
  * comCheck: pílula redonda com o check na escolhida (Figma · filtros e categorias do financeiro).
+ * iconeCheck: troca o check da escolhida (ex.: o check duplo das telas do WhatsApp).
  * A que acabou de ser tocada dá um pulinho (só no toque, não ao abrir a tela).
  * filtro: as opções filtram o conteúdo da tela, que troca com crossfade (itens saem encolhendo).
  */
@@ -16,6 +17,7 @@ export function ChoiceChips({
   value,
   onChange,
   comCheck = false,
+  iconeCheck = checkIcon,
   filtro = false,
   className,
 }) {
@@ -42,7 +44,7 @@ export function ChoiceChips({
               selecionada && classePop(opcao.value),
             )}
           >
-            {comCheck && selecionada && <img src={checkIcon} alt="" width={14} height={14} />}
+            {comCheck && selecionada && <img src={iconeCheck} alt="" width={14} height={14} />}
             {opcao.label}
           </button>
         );
