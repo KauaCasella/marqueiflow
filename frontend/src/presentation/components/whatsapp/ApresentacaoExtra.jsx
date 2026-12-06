@@ -1,10 +1,10 @@
-// 17a — WhatsApp · Visão geral (quem ainda não conectou): o que é, conversas de exemplo, o que vem
-// nas automações e quanto custa — grátis pelo seu número; extra só pelo número do marqueiflow.
-// Só a tela; os botões ficam na página.
+// 17a — WhatsApp · Visão geral (quem ainda não conectou): o que é, conversas de exemplo e o que vem
+// nas automações. Os preços (grátis pelo seu número, extra pelo do marqueiflow) aparecem na próxima
+// tela, a de escolher o número. Só a tela; os botões ficam na página.
 import { cn } from "@/presentation/utils/cn";
 import checksVerde from "@/presentation/assets/icons/check-duplo-12-verde.svg";
 import checkBranco from "@/presentation/assets/icons/check-12-branco.svg";
-import { CONVERSAS, INCLUSO_AUTOMACOES, PRECO_EXTRA } from "./whatsappExemplo";
+import { CONVERSAS, INCLUSO_AUTOMACOES } from "./whatsappExemplo";
 import { Selo } from "./PartesWhatsApp";
 
 /** Uma linha do balão: texto simples, { forte } em negrito, ou uma lista misturando os dois. */
@@ -105,34 +105,6 @@ export function ApresentacaoExtra() {
           </li>
         ))}
       </ul>
-
-      <h3 className="whatsapp-secao">Quanto custa</h3>
-      <section className="whatsapp-preco" aria-label="Preço usando o seu número">
-        <div className="whatsapp-preco-linha">
-          <p className="whatsapp-preco-nome">Do seu número</p>
-          <Selo>GRÁTIS</Selo>
-        </div>
-        <p className="whatsapp-preco-valor">
-          <span className="whatsapp-preco-numero">R$ 0</span>
-          <span className="whatsapp-preco-mes">/mês</span>
-        </p>
-        <p className="whatsapp-preco-nota">
-          Sem limite de mensagens. O cliente responde direto para você.
-        </p>
-      </section>
-      <section className="whatsapp-preco" aria-label="Preço usando o número do marqueiflow">
-        <div className="whatsapp-preco-linha">
-          <p className="whatsapp-preco-nome">Do número do marqueiflow</p>
-          <Selo tom="forte">EXTRA</Selo>
-        </div>
-        <p className="whatsapp-preco-valor">
-          <span className="whatsapp-preco-numero">{PRECO_EXTRA}</span>
-          <span className="whatsapp-preco-mes">/mês</span>
-        </p>
-        <p className="whatsapp-preco-nota">
-          Só se você não quiser usar o seu WhatsApp. Em breve, com 7 dias grátis para testar.
-        </p>
-      </section>
     </>
   );
 }

@@ -905,6 +905,32 @@
   color: var(--color-ink);
 }
 
+/* Preço de cada forma de envio: "Grátis" ou "R$ 19,90/mês · EXTRA" */
+.whatsapp-numero-preco {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: normal;
+}
+
+.whatsapp-numero-preco-valor {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.48px;
+  color: var(--color-ink);
+}
+
+.whatsapp-numero-preco-mes {
+  margin-right: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.whatsapp-numero-preco .whatsapp-selo {
+  align-self: center;
+}
+
 .whatsapp-numero-cliente {
   display: flex;
   align-items: center;

@@ -1,5 +1,6 @@
-// 17d — WhatsApp · Escolher número (passo 1 de 2). Só a tela: "Do número do marqueiflow" ainda
-// não existe (EM BREVE), então a escolha fica no número do negócio.
+// 17d — WhatsApp · Escolher número (passo 1 de 2). Abre ao tocar em "Conectar meu WhatsApp".
+// Mostra as duas formas com o preço: do seu número (grátis) ou do número do marqueiflow (extra).
+// Só a tela: o número do marqueiflow ainda não existe (EM BREVE), então a escolha fica no seu.
 import { useNavigate } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { Button } from "@/presentation/components/ui/Button";
@@ -24,10 +25,11 @@ const OPCOES = [
     titulo: "Do meu número",
     icone: celularIcon,
     selo: <Selo>RECOMENDADO</Selo>,
+    preco: { valor: "Grátis" },
     avatar: NEGOCIO.iniciais,
     clienteVe: `${NEGOCIO.nome} · (19) 98123-4567`,
     itens: [
-      "Grátis, sem limite de mensagens",
+      "Sem limite de mensagens",
       "O cliente responde direto para você",
       "Usa o WhatsApp que você já tem",
     ],
@@ -37,11 +39,12 @@ const OPCOES = [
     titulo: "Do número do marqueiflow",
     icone: lojaIcon,
     selo: <Selo tom="cinza">EM BREVE</Selo>,
+    preco: { valor: PRECO_EXTRA, mes: true, extra: true },
     avatar: "m.",
     clienteVe: "marqueiflow",
     aviso: "Não é o seu número.",
     itens: [
-      `Extra de ${PRECO_EXTRA}/mês`,
+      "7 dias grátis para testar",
       "Respostas do cliente chegam como notificação no marqueiflow",
       "Para quem não quer usar o próprio WhatsApp",
     ],
@@ -90,6 +93,11 @@ export default function WhatsAppNumeroPage() {
               </div>
               <img src={o.emBreve ? radioDesligado : radioLigado} alt="" width={20} height={20} />
             </div>
+            <p className="whatsapp-numero-preco">
+              <span className="whatsapp-numero-preco-valor">{o.preco.valor}</span>
+              {o.preco.mes && <span className="whatsapp-numero-preco-mes">/mês</span>}
+              {o.preco.extra && <Selo tom="forte">EXTRA</Selo>}
+            </p>
             <div
               className={cn(
                 "whatsapp-numero-cliente",
