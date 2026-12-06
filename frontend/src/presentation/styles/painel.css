@@ -3452,6 +3452,13 @@
     color: var(--color-ink);
   }
 
+  /* Ícone + texto do item (peça própria para ficar por cima do fundo durante as transições). */
+  .menu-lateral-item-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
   /* O fundo cinza do ativo é uma peça à parte (desliza entre os itens ao trocar de seção). */
   .menu-lateral-indicador {
     position: absolute;

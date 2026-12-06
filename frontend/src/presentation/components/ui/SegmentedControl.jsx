@@ -21,7 +21,7 @@ export function SegmentedControl({ label, options, value, onChange, className })
           aria-hidden="true"
         />
       )}
-      {options.map((opcao) => {
+      {options.map((opcao, i) => {
         const selecionada = opcao.value === value;
         return (
           <button
@@ -29,6 +29,9 @@ export function SegmentedControl({ label, options, value, onChange, className })
             type="button"
             role="radio"
             aria-checked={selecionada}
+            // Nome próprio na transição: o texto fica por cima do fundo branco que desliza
+            // (sem isso o fundo cobre o texto por um instante e ele "pisca").
+            style={{ viewTransitionName: `${nome}-opcao-${i}` }}
             onClick={() => {
               if (!selecionada) trocarComTransicao(() => onChange(opcao.value));
             }}
