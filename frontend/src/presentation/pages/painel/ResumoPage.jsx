@@ -1,7 +1,7 @@
 // RES-01 — Resumo do mês (só a tela; dados de exemplo do Figma)
 // As setas trocam entre 3 meses de exemplo; novembro (o atual) é o último, então a seta da direita
 // fica apagada nele. No gráfico, tocar numa barra mostra o número daquele dia.
-// No mês atual, as entradas e saídas (12b) vêm primeiro e o gráfico logo abaixo.
+// Em todo mês, as entradas e saídas (12b) vêm primeiro e o gráfico logo abaixo.
 import { Fragment, useState } from "react";
 import { cn } from "@/presentation/utils/cn";
 import { EntradasESaidas } from "@/presentation/components/financeiro/EntradasESaidas";
@@ -66,8 +66,6 @@ export default function ResumoPage() {
   const [indice, setIndice] = useState(MESES.length - 1);
   const [registrando, setRegistrando] = useState(false);
   const mes = MESES[indice];
-  // Só há lançamentos de exemplo do mês atual (novembro).
-  const mesAtual = indice === MESES.length - 1;
   const dias = mes.dias.map((altura, i) => ({
     id: DIAS_SEMANA[i],
     label: DIAS_SEMANA[i],
@@ -103,17 +101,16 @@ export default function ResumoPage() {
         </div>
       </header>
 
-      {mesAtual && (
-        <section className="resumo-entradas" aria-labelledby="resumo-entradas-titulo">
-          <h2 id="resumo-entradas-titulo" className="resumo-subtitulo-2">
-            Entradas e saídas
-          </h2>
-          <EntradasESaidas />
-          <Button className="resumo-entradas-botao" onClick={() => setRegistrando(true)}>
-            Nova entrada ou saída
-          </Button>
-        </section>
-      )}
+      <section className="resumo-entradas" aria-labelledby="resumo-entradas-titulo">
+        <h2 id="resumo-entradas-titulo" className="resumo-subtitulo-2">
+          Entradas e saídas
+        </h2>
+        {/* key: o filtro volta para "Todos" ao trocar de mês. */}
+        <EntradasESaidas key={mes.nome} mes={mes.nome} />
+        <Button className="resumo-entradas-botao" onClick={() => setRegistrando(true)}>
+          Nova entrada ou saída
+        </Button>
+      </section>
 
       {/* Computador: faturamento e números à esquerda; dias e mais vendidos à direita. */}
       <div className="resumo-coluna-principal">
