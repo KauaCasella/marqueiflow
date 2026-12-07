@@ -8,6 +8,7 @@ import enviar from "@/presentation/assets/icons/enviar-20.svg";
 import enviarClaro from "@/presentation/assets/icons/enviar-20-claro.svg";
 import resposta from "@/presentation/assets/icons/resposta-20.svg";
 import respostaClaro from "@/presentation/assets/icons/resposta-20-claro.svg";
+import { linkDaPagina } from "@/domain/linkPublico";
 
 export const NEGOCIO = { nome: "Rafa Barber", telefone: "(19) 9 8123-4567", iniciais: "RB" };
 
@@ -22,7 +23,7 @@ export const EXEMPLO_VARIAVEIS = {
   data: "sáb, 19/12",
   serviço: "Corte + barba",
   profissional: "Rafa",
-  link: "marqueiflow.com.br/rafabarber",
+  link: linkDaPagina("rafabarber"),
 };
 
 /** Pílulas "Toque para inserir no texto" (17c): rótulo e a variável que entra no texto. */
@@ -98,7 +99,7 @@ export const CONVERSAS = [
       {
         de: "negocio",
         hora: "10:24",
-        linhas: ["Claro! Escolha seu horário aqui:", "marqueiflow.com.br/rafabarber"],
+        linhas: ["Claro! Escolha seu horário aqui:", linkDaPagina("rafabarber")],
       },
       {
         de: "negocio",
@@ -108,7 +109,7 @@ export const CONVERSAS = [
           "Corte + barba com Rafa",
           { forte: "Sáb, 19/12 às 14:30" },
           "",
-          "Para remarcar: marqueiflow.com.br/r/f20c",
+          `Para remarcar: ${linkDaPagina("a/f20c")}`,
         ],
       },
       { de: "cliente", hora: "10:32", linhas: ["Valeu!"] },

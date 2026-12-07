@@ -2064,3 +2064,985 @@
   color: var(--color-ink);
   text-decoration-line: underline;
 }
+
+/* ---------- components/agendamento/FluxoAgendar.jsx ---------- */
+/* Celular: uma coluna, resumo em cima e a ação presa embaixo.
+   Computador (1024+): conteúdo à esquerda e o resumo com a ação à direita. */
+.fluxo {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 430px;
+  flex: 1;
+  flex-direction: column;
+  background-color: var(--color-paper);
+  padding-top: 12px;
+  line-height: normal;
+}
+
+.fluxo-cabecalho {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 20px;
+}
+
+.fluxo-voltar {
+  border-radius: 16px;
+}
+
+.fluxo-titulo {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.17px;
+  color: var(--color-ink);
+}
+
+.fluxo-passos {
+  padding-inline: 20px;
+  padding-block: 4px;
+}
+
+.fluxo-passo {
+  padding-inline: 20px;
+  padding-top: 8px;
+  font-size: 12px;
+  color: var(--color-ink-2);
+}
+
+.fluxo-passo strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.fluxo-grade {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.fluxo-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-x: hidden;
+  padding-inline: 20px;
+}
+
+/* No celular o lado "some" e o resumo e a ação entram na coluna, em cima e embaixo. */
+.fluxo-lado {
+  display: contents;
+}
+
+.fluxo-resumo {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-inline: 20px;
+}
+
+.fluxo-resumo-titulo {
+  display: none;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.17px;
+  color: var(--color-ink);
+}
+
+.fluxo-so-computador {
+  display: none;
+}
+
+.fluxo-acao {
+  order: 1;
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--color-paper);
+  padding-inline: 20px;
+  padding-top: 12px;
+  padding-bottom: 34px;
+}
+
+.fluxo-acao > button,
+.fluxo-acao > a {
+  width: 100%;
+}
+
+/* "Trocar serviço ou profissional", "Ver calendário": links de texto em laranja. */
+.fluxo-link {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.fluxo-link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .fluxo {
+    max-width: 1088px;
+    padding: 40px 24px 64px;
+  }
+
+  .fluxo-cabecalho,
+  .fluxo-passos,
+  .fluxo-passo {
+    padding-inline: 0;
+  }
+
+  .fluxo-passos {
+    padding-block: 16px 8px;
+  }
+
+  .fluxo-passo {
+    padding-top: 16px;
+    font-size: 13px;
+  }
+
+  .fluxo-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: 48px;
+    padding-top: 24px;
+  }
+
+  .fluxo-conteudo {
+    padding-inline: 0;
+    overflow-x: visible;
+  }
+
+  .fluxo-lado {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fluxo-resumo {
+    padding-inline: 0;
+  }
+
+  .fluxo-resumo-titulo,
+  .fluxo-so-computador {
+    display: flex;
+  }
+
+  .fluxo-resumo.fluxo-so-computador {
+    display: flex;
+  }
+
+  .fluxo-acao {
+    position: static;
+    margin-top: 0;
+    padding: 0;
+    background-color: transparent;
+  }
+}
+
+/* ---------- components/agendamento/CalendarioSheet.jsx (C7) ---------- */
+.calendario-folha {
+  gap: 14px;
+}
+
+.calendario-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendario-mes {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.calendario-setas {
+  display: flex;
+  gap: 4px;
+}
+
+.calendario-grade {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  row-gap: 6px;
+}
+
+.calendario-semana {
+  padding-block: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+.calendario-dia {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-3);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 120ms ease-out,
+    background-color 160ms ease-out;
+}
+
+.calendario-dia:disabled {
+  cursor: default;
+}
+
+.calendario-dia-livre {
+  border-color: var(--color-line);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.calendario-dia-livre:active {
+  transform: scale(0.94);
+}
+
+.calendario-dia-ativo {
+  background-color: var(--color-ink);
+  font-weight: 600;
+  color: var(--color-surface);
+}
+
+.calendario-dia:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.calendario-legenda {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--color-ink-2);
+}
+
+.calendario-legenda span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendario-bolinha {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--color-line);
+}
+
+.calendario-bolinha-livre {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.calendario-botao {
+  width: 100%;
+}
+
+/* ---------- pages/publico/EscolherServicoPage.jsx (01b) ---------- */
+.escolher-servico-subtitulo {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.17px;
+  color: var(--color-ink);
+}
+
+.escolher-servico-quem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.escolher-servico-quem-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.escolher-servico-dica {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-ink-2);
+}
+
+/* ---------- pages/publico/EscolherHorarioPage.jsx · Mais cedo disponível ---------- */
+.escolher-horario-cedo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 14px;
+  background-color: var(--color-accent-soft);
+  padding: 12px 12px 12px 16px;
+}
+
+.escolher-horario-cedo-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.escolher-horario-cedo-rotulo {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-accent-strong);
+}
+
+.escolher-horario-cedo-hora {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.escolher-horario-cedo-botao {
+  min-height: 32px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  padding-inline: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-surface);
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+.escolher-horario-cedo-botao:active {
+  transform: scale(0.97);
+}
+
+.escolher-horario-cedo-botao:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .escolher-horario-bloco-2 {
+    grid-template-columns: repeat(auto-fill, 86px);
+  }
+}
+
+/* ---------- pages/publico/SeusDadosPage.jsx · lembrar e ação ---------- */
+.seus-dados-lembrar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  padding: 12px 12px 12px 16px;
+}
+
+.seus-dados-lembrar-texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fluxo-acao .seus-dados-texto-4 {
+  text-align: center;
+}
+
+.fluxo-acao .seus-dados-texto-5 {
+  align-self: center;
+}
+
+@media (min-width: 1024px) {
+  .fluxo-acao .seus-dados-texto-4 {
+    text-align: left;
+  }
+}
+
+/* ---------- pages/publico/ProfissionalPage.jsx · colunas, etapas, equipe (Figma 01) ---------- */
+/* Celular: as duas colunas "somem" e as partes entram numa coluna só, na ordem do Figma. */
+.profissional-coluna {
+  display: contents;
+}
+
+.profissional-cabecalho {
+  order: 1;
+}
+.profissional-secao {
+  order: 2;
+}
+.profissional-destaque {
+  order: 3;
+}
+.profissional-etapas {
+  order: 4;
+}
+.profissional-equipe {
+  order: 5;
+}
+.profissional-fotos {
+  order: 6;
+}
+.profissional-servicos {
+  order: 7;
+}
+.profissional-regras {
+  order: 8;
+}
+.profissional-agendar {
+  order: 9;
+}
+
+.profissional-etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  padding: 14px 16px;
+}
+
+.profissional-etapas-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.profissional-etapas-lista li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+.profissional-etapas-lista li:last-child {
+  flex: none;
+}
+
+.profissional-etapa-seta {
+  margin-inline: auto;
+}
+
+.profissional-etapa-numero {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-surface);
+}
+
+.profissional-etapa-pronto {
+  background-color: var(--color-success);
+}
+
+.profissional-etapas-texto {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.profissional-equipe,
+.profissional-fotos,
+.profissional-servicos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profissional-equipe-lista {
+  display: flex;
+  gap: 20px;
+}
+
+.profissional-pessoa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.profissional-pessoa-avatar {
+  display: flex;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.profissional-pessoa-avatar-dono {
+  background-color: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.profissional-pessoa-nome {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.profissional-pessoa-cargo {
+  font-size: 12px;
+  color: var(--color-ink-2);
+}
+
+.profissional-servico-lado {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.profissional-servico-agendar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.profissional-agendar {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background-color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-surface);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease-out;
+}
+
+.profissional-agendar:active {
+  transform: scale(0.98);
+}
+
+.profissional-agendar:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .profissional {
+    max-width: 1088px;
+    padding-inline: 24px;
+    padding-top: 48px;
+  }
+
+  .profissional-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: 48px;
+    padding-inline: 0;
+    padding-top: 0;
+  }
+
+  .profissional-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .profissional-coluna-direita {
+    gap: 16px;
+  }
+
+  .profissional-coluna > * {
+    order: 0;
+  }
+
+  .profissional-agendar {
+    order: -1;
+  }
+
+  .profissional-servicos {
+    padding-top: 8px;
+  }
+
+  .profissional-rodape {
+    padding-top: 96px;
+  }
+}
+
+/* ---------- pages/publico/AgendamentoProntoPage.jsx · Pix, ações (Figma 04, 04b, 05) ---------- */
+/* QR e o segundo "Copiar código Pix" só no computador (no celular se paga no próprio aparelho). */
+.agendamento-pronto .pronto-so-computador {
+  display: none;
+}
+
+.pronto-pix {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 18px;
+  background-color: var(--color-surface);
+  padding: 18px;
+}
+
+.pronto-pix-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pronto-pix-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.pronto-pix-texto {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.pronto-pix-contador {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.pronto-pix-valor {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  color: var(--color-ink);
+}
+
+.pronto-pix-meio {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pronto-pix-qr {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--color-ink-2);
+}
+
+.pronto-pix-passos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  counter-reset: passo;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.pronto-pix-passos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  counter-increment: passo;
+}
+
+.pronto-pix-passos li::before {
+  content: counter(passo);
+  display: flex;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-accent-soft);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.pronto-pix-passos strong {
+  font-weight: 600;
+}
+
+.pronto-pix-chave {
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.pronto-pix-chave:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.pronto-nota {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.pronto-acoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pronto-acao {
+  display: flex;
+  min-height: 64px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+.pronto-acao:active {
+  transform: scale(0.97);
+}
+
+.pronto-acao:focus-visible,
+.pronto-ver:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.pronto-ver {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background-color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-surface);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease-out;
+}
+
+.pronto-ver:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 1024px) {
+  .agendamento-pronto {
+    padding-top: 32px;
+  }
+
+  .agendamento-pronto .pronto-so-celular {
+    display: none;
+  }
+
+  .agendamento-pronto .pronto-so-computador {
+    display: flex;
+  }
+
+  .pronto-pix {
+    padding: 24px;
+  }
+}
+
+/* ---------- pages/publico/SeuAgendamentoPage.jsx · selos, atalhos e colunas (Figma 07) ---------- */
+.seu-agendamento-coluna {
+  display: contents;
+}
+
+.seu-agendamento-selos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.seu-agendamento-faltam {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.seu-agendamento-atalhos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.seu-agendamento-conteudo > .seu-agendamento-coluna > .seu-agendamento-botao {
+  margin-top: 4px;
+}
+
+@media (min-width: 1024px) {
+  .seu-agendamento {
+    max-width: 1088px;
+    padding: 40px 24px 64px;
+  }
+
+  .seu-agendamento-cabecalho {
+    padding-inline: 0;
+  }
+
+  .seu-agendamento-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: 48px;
+    padding-inline: 0;
+    padding-top: 24px;
+  }
+
+  .seu-agendamento-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+/* ---------- pages/publico/RemarcarPage.jsx · colunas (Figma 08) ---------- */
+.remarcar-escolha,
+.remarcar-lado {
+  display: contents;
+}
+
+.remarcar-lado > .remarcar-secao {
+  order: -1;
+}
+
+.remarcar-lado > .remarcar-rodape {
+  order: 1;
+  margin: auto -20px -16px;
+}
+
+@media (min-width: 1024px) {
+  .remarcar {
+    max-width: 1088px;
+    padding: 40px 24px 64px;
+  }
+
+  .remarcar-cabecalho {
+    padding-inline: 0;
+  }
+
+  .remarcar-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: 48px;
+    overflow-x: visible;
+    padding-inline: 0;
+    padding-top: 24px;
+  }
+
+  .remarcar-escolha,
+  .remarcar-lado {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .remarcar-lado {
+    position: sticky;
+    top: 24px;
+    gap: 12px;
+  }
+
+  .remarcar-lado > .remarcar-rodape {
+    position: static;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .remarcar-bloco-2 {
+    grid-template-columns: repeat(auto-fill, 86px);
+  }
+
+  .meus-horarios {
+    max-width: 688px;
+    padding: 40px 24px 64px;
+  }
+}
+
+/* ---------- components/agendamento/ResultadoAgendamento.jsx · computador (Figma 09 e 10) ---------- */
+@media (min-width: 1024px) {
+  .resultado-agendamento {
+    justify-content: flex-start;
+    padding-top: 32px;
+  }
+
+  .resultado-agendamento-conteudo {
+    flex: none;
+  }
+
+  .resultado-agendamento-rodape {
+    padding-top: 0;
+  }
+}

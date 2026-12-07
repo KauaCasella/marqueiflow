@@ -20,7 +20,7 @@ export const router = createBrowserRouter([
       {
         path: "*",
         element: <NotFoundPage />,
-        handle: { titulo: "Página não encontrada", semLogo: true },
+        handle: { titulo: "Página não encontrada", semLogo: true, barraNoComputador: true },
       }, // PUB-04
     ],
   },

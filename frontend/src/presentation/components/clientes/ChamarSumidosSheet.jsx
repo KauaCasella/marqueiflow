@@ -3,6 +3,7 @@ import { useState } from "react";
 import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
 import { cn } from "@/presentation/utils/cn";
+import { linkDaPagina } from "@/domain/linkPublico";
 
 // Exemplo até existir back-end.
 const SUMIDOS = [
@@ -11,8 +12,7 @@ const SUMIDOS = [
   { iniciais: "TM", nome: "Thiago" },
   { iniciais: "VC", nome: "Vitor" },
 ];
-const MENSAGEM =
-  "Faz um tempinho que você não aparece por aqui. Tenho horários livres esta semana — é só escolher: marqueiflow.com.br/rafabarber";
+const MENSAGEM = `Faz um tempinho que você não aparece por aqui. Tenho horários livres esta semana — é só escolher: ${linkDaPagina("rafabarber")}`;
 
 /**
  * Manda a mesma mensagem para os clientes sumidos, um de cada vez: cada toque no botão abre o

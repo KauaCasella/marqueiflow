@@ -14,6 +14,11 @@ export const NEGOCIO = {
   bairro: "Centro",
   proximoLivre: "Hoje, 16:30",
   chavePix: "rafabarber@email.com",
+  titularPix: "Rafael Souza",
+  // Pix copia e cola de exemplo (o real vem do back-end, com o valor do sinal).
+  codigoPix:
+    "00020126360014br.gov.bcb.pix0114rafabarber@email.com520400005303986540518.005802BR5912RAFAEL SOUZA6008CAMPINAS62070503***6304A1B2",
+  whatsapp: "5519981234567",
   fotosExtras: 3,
 };
 
@@ -43,58 +48,50 @@ export const SERVICOS_PUBLICOS = [
     sinal: 0,
     profissionais: ["rafa", "lucas"],
   },
+  {
+    id: "sobrancelha",
+    nome: "Sobrancelha na navalha",
+    minutos: 20,
+    preco: 25,
+    sinal: 0,
+    profissionais: ["rafa"],
+  },
 ];
 
-export const DIAS = [
-  {
-    id: "9",
-    semana: "Seg",
-    dia: 9,
-    curto: "Seg 9/11",
-    longo: "Segunda, 9 de novembro",
-    nome: "segunda",
-  },
-  {
-    id: "10",
-    semana: "Ter",
-    dia: 10,
-    curto: "Ter 10/11",
-    longo: "Terça, 10 de novembro",
-    nome: "terça",
-  },
-  {
-    id: "11",
-    semana: "Qua",
-    dia: 11,
-    curto: "Qua 11/11",
-    longo: "Quarta, 11 de novembro",
-    nome: "quarta",
-  },
-  {
-    id: "12",
-    semana: "Qui",
-    dia: 12,
-    curto: "Qui 12/11",
-    longo: "Quinta, 12 de novembro",
-    nome: "quinta",
-  },
-  {
-    id: "13",
-    semana: "Sex",
-    dia: 13,
-    curto: "Sex 13/11",
-    longo: "Sexta, 13 de novembro",
-    nome: "sexta",
-  },
-  {
-    id: "14",
-    semana: "Sáb",
-    dia: 14,
-    curto: "Sáb 14/11",
-    longo: "Sábado, 14 de novembro",
-    nome: "sábado",
-  },
-];
+/** Quem atende, como aparece na página do profissional (Figma 01 · "Quem atende"). */
+export const EQUIPE_PUBLICA = EQUIPE.map((p) => ({
+  id: p.id,
+  iniciais: p.iniciais,
+  nome: p.nome.split(" ")[0],
+  cargo: p.dono ? "Dono" : "Barbeiro",
+  dono: Boolean(p.dono),
+}));
+
+/** Primeiro horário livre (Figma 02 · "Mais cedo disponível"). */
+export const MAIS_CEDO = { dia: "9", hora: "16:30", texto: "Hoje, 16:30" };
+
+// Novembro de 2026 começa num domingo. O negócio abre de segunda a sábado; até o dia 8 já passou.
+const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const SEMANA_LONGA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+export const HOJE = 9;
+export const DIAS_NO_MES = 30;
+export const semanaDoDia = (dia) => (dia - 1) % 7; // 0 = domingo
+export const diaAberto = (dia) => dia >= HOJE && dia <= DIAS_NO_MES && semanaDoDia(dia) !== 0;
+
+/** Dias com agenda aberta, de hoje até o fim do mês (a faixa de dias rola para o lado). */
+export const DIAS = Array.from({ length: DIAS_NO_MES }, (_, i) => i + 1)
+  .filter(diaAberto)
+  .map((dia) => {
+    const nome = SEMANA_LONGA[semanaDoDia(dia)];
+    return {
+      id: String(dia),
+      semana: SEMANA[semanaDoDia(dia)],
+      dia,
+      curto: `${SEMANA[semanaDoDia(dia)]} ${dia}/11`,
+      longo: `${nome[0].toUpperCase()}${nome.slice(1)}, ${dia} de novembro`,
+      nome,
+    };
+  });
 
 // Horários de exemplo do dia. Só aparecem os que terminam até o negócio fechar.
 const HORARIOS = [
@@ -127,10 +124,13 @@ export function somarMinutos(hora, minutos) {
   return `${h}:${m}`;
 }
 
-/** Horários do dia que cabem o serviço inteiro antes de fechar, por período. */
+/** Horários livres do dia que cabem o serviço inteiro antes de fechar, por período. */
 export function periodosPara(servico) {
   const fecha = paraMinutos(NEGOCIO.fechaAs);
-  const cabem = HORARIOS.filter((h) => paraMinutos(h.hora) + servico.minutos <= fecha);
+  // Horário já ocupado não aparece (Figma 02: "Só aparecem horários livres").
+  const cabem = HORARIOS.filter(
+    (h) => !h.ocupado && paraMinutos(h.hora) + servico.minutos <= fecha,
+  );
   const periodos = [];
   for (const h of cabem) {
     const atual = periodos.at(-1);
@@ -167,3 +167,27 @@ export function escolhaNaUrl({ servico, com, dia, hora }) {
 /** "Lucas" ou "qualquer profissional". */
 export const nomeDeQuem = (profissional) =>
   profissional ? profissional.nome.split(" ")[0] : "qualquer profissional";
+
+/**
+ * A escolha da URL, ou o exemplo do Figma (Corte + barba, seg 9/11, 17:00) quando ela está
+ * incompleta — assim as telas de demonstração (?estado=erro, ?sinal=nao) abrem sem o fluxo todo.
+ */
+export function escolhaOuExemplo(params) {
+  const lida = lerEscolha(params);
+  if (lida.servico && lida.dia && lida.hora) return lida;
+  return { servico: acharServico("corte-barba"), profissional: null, dia: DIAS[0], hora: "17:00" };
+}
+
+/** Dia e hora do agendamento como Date (novembro de 2026). */
+export function dataDoHorario(dia, hora, somar = 0) {
+  const total = paraMinutos(hora) + somar;
+  return new Date(2026, 10, dia.dia, Math.floor(total / 60), total % 60);
+}
+
+/** Conversa no WhatsApp do negócio, já com uma mensagem. */
+export const linkWhatsAppDoNegocio = (mensagem = "") =>
+  `https://wa.me/${NEGOCIO.whatsapp}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
+
+/** Endereço do negócio no mapa. */
+export const linkMapaDoNegocio = () =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${NEGOCIO.endereco}, Campinas`)}`;

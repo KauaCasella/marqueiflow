@@ -181,20 +181,25 @@
   padding-left: 14px;
 }
 
+/* O domínio encolhe com reticências; o nome do link (slug) aparece sempre inteiro. */
 .agenda-vazia-texto-2 {
+  display: flex;
   min-width: 0;
   flex: 1;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
 }
 
 .agenda-vazia-rotulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-ink-3);
 }
 
 .agenda-vazia-rotulo-2 {
+  flex-shrink: 0;
   font-weight: 600;
   color: var(--color-surface);
 }
@@ -1954,18 +1959,24 @@
   color: var(--color-ink);
 }
 
+/* O domínio encolhe com reticências; o nome do link (slug) aparece sempre inteiro. */
 .ajustes-texto-2 {
+  display: flex;
+  min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
 }
 
 .ajustes-rotulo-2 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-ink-2);
 }
 
 .ajustes-rotulo-3 {
+  flex-shrink: 0;
   font-weight: 600;
   color: var(--color-ink);
 }

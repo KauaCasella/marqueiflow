@@ -873,21 +873,26 @@
   padding-left: 18px;
 }
 
+/* O domínio encolhe com reticências; o nome do link (slug) aparece sempre inteiro. */
 .cadastro-pronto-texto-2 {
+  display: flex;
   min-width: 0;
   flex: 1;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   text-align: left;
   font-size: 15px;
 }
 
 .cadastro-pronto-rotulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-ink-3);
 }
 
 .cadastro-pronto-rotulo-2 {
+  flex-shrink: 0;
   font-weight: 600;
   color: var(--color-surface);
 }

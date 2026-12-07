@@ -7,6 +7,7 @@ import { PessoaChips } from "@/presentation/components/ui/PessoaChips";
 import { PhotoInput } from "@/presentation/components/ui/PhotoInput";
 import { TextField } from "@/presentation/components/ui/TextField";
 import { REGRA } from "@/presentation/utils/regrasDeCampo";
+import { DOMINIO_DO_SITE } from "@/domain/linkPublico";
 
 const LOCAIS = [
   { value: "espaco", label: "No meu espaço" },
@@ -56,7 +57,8 @@ export default function EmpresaPage() {
         required
         autoCapitalize="none"
         spellCheck={false}
-        defaultValue="marqueiflow.com.br/rafabarber"
+        prefix={`${DOMINIO_DO_SITE}/`}
+        defaultValue="rafabarber"
       />
       <TextField
         label="WhatsApp do negócio"

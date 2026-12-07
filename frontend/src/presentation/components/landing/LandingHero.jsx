@@ -4,6 +4,7 @@ import { TimeSlot } from "@/presentation/components/ui/TimeSlot";
 import fotoProfissional from "@/presentation/assets/images/landing/hero-profissional.jpg";
 import checkIcon from "@/presentation/assets/icons/check-14-verde.svg";
 import whatsappIcon from "@/presentation/assets/icons/whatsapp-18-verde.svg";
+import { linkDaPagina } from "@/domain/linkPublico";
 
 // Exemplo ilustrativo do link do cliente (Figma · Landing v2).
 const HORARIOS = [
@@ -81,7 +82,7 @@ export function LandingHero() {
               <span className="landing-celular-avatar">R</span>
               <div>
                 <p className="landing-celular-nome">Rafa Barber</p>
-                <p className="landing-celular-link">marqueiflow.com.br/rafabarber</p>
+                <p className="landing-celular-link">{linkDaPagina("rafabarber")}</p>
               </div>
             </div>
             <div className="landing-celular-servico">

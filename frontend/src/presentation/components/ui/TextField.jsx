@@ -19,7 +19,7 @@ function mensagemDeErro(entrada) {
 
 /**
  * Campo de texto (Figma · Componentes base). Em foco a borda fica preta.
- * prefix: texto fixo antes do valor (ex.: "marqueiflow.com.br/" ou "R$").
+ * prefix: texto fixo antes do valor (ex.: o domínio do link ou "R$").
  * suffix: ícone no fim da caixa. hintTone: "neutro" | "sucesso" | "erro" (erro também pinta a borda).
  * Movimento: a borda muda suave no foco; ao entrar em erro a caixa treme e a mensagem aparece.
  *

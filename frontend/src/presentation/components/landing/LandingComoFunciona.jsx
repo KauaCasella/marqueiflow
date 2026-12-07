@@ -1,10 +1,10 @@
 import { LandingSecao } from "./LandingSecao";
+import { linkDaPagina } from "@/domain/linkPublico";
 
 const PASSOS = [
   {
     titulo: "Crie seu link",
-    texto:
-      "Cadastre serviços, horários e a chave Pix. Sua página fica em marqueiflow.com.br/seunome.",
+    texto: `Cadastre serviços, horários e a chave Pix. Sua página fica em ${linkDaPagina("seunome")}.`,
   },
   {
     titulo: "Mande para os clientes",

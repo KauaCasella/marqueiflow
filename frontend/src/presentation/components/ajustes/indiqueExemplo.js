@@ -1,5 +1,6 @@
 // Dados de exemplo do Indique e ganhe (13g/13h/13i), tirados do Figma.
-export const LINK_CONVITE = "marqueiflow.com.br/convite/rafa7k2";
+import { linkDaPagina } from "@/domain/linkPublico";
+export const LINK_CONVITE = linkDaPagina("convite/rafa7k2");
 export const CODIGO_CONVITE = "RAFA7K2";
 export const MENSAGEM_CONVITE = `Oi! Uso o marqueiflow na agenda da barbearia e meus clientes marcam sozinhos pelo link. Cria sua conta pelo meu convite e ganha 7 dias extras de teste: ${LINK_CONVITE}`;
 

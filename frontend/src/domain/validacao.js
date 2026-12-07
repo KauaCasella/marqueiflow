@@ -3,6 +3,8 @@
  * As telas usam isto pelas regras de campo (presentation/components/ui/regrasDeCampo.js).
  */
 
+import { DOMINIO_DO_SITE } from "./linkPublico";
+
 export const soDigitos = (texto = "") => String(texto).replace(/\D/g, "");
 
 // ---------------------------------------------------------------- Telefone / WhatsApp
@@ -187,9 +189,9 @@ export function fimDepoisDoInicio(inicio, fim) {
 
 // ---------------------------------------------------------------- Link e Instagram
 
-const DOMINIO_LINK = "marqueiflow.com.br/";
+const DOMINIO_LINK = `${DOMINIO_DO_SITE}/`;
 
-/** Link da página: "marqueiflow.com.br/rafabarber" ou só "rafabarber" (3 a 30, letras minúsculas, números e hífen). */
+/** Link da página: "marqueiflow-three.vercel.app/rafabarber" ou só "rafabarber" (3 a 30, letras minúsculas, números e hífen). */
 export function linkValido(texto = "") {
   const v = texto.trim().toLowerCase();
   const slug = v.startsWith(DOMINIO_LINK) ? v.slice(DOMINIO_LINK.length) : v;

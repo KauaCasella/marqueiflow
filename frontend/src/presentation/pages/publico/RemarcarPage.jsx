@@ -1,4 +1,4 @@
-// CLI-03 — Remarcar (só a tela; dados de exemplo do Figma)
+// CLI-03 (celular e computador: os dias à esquerda, o horário atual e o botão à direita) — Remarcar (só a tela; dados de exemplo do Figma)
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { SeletorDias } from "@/presentation/components/agendamento/SeletorDias";
@@ -57,47 +57,53 @@ export default function RemarcarPage() {
       </header>
 
       <main className="remarcar-conteudo">
-        <section className="remarcar-secao">
-          <p className="remarcar-texto">
-            Atual:
-            <span className="remarcar-rotulo">Seg 9/11, 17:00</span>
-          </p>
-          <p className="remarcar-texto-2">Corte + barba · 50 min</p>
-        </section>
+        <div className="remarcar-escolha">
+          <div className="remarcar-bloco">
+            <h2 className="remarcar-subtitulo">Novembro</h2>
+            <p className="remarcar-texto-3">Próximos 14 dias</p>
+          </div>
 
-        <div className="remarcar-bloco">
-          <h2 className="remarcar-subtitulo">Novembro</h2>
-          <p className="remarcar-texto-3">Próximos 14 dias</p>
+          <SeletorDias dias={DIAS} value={dia} onChange={setDia} />
+
+          {PERIODOS.map((p) => (
+            <section key={`${dia}-${p.id}`} className="remarcar-secao-2">
+              <h2 className="remarcar-subtitulo">{p.titulo}</h2>
+              <div className="remarcar-bloco-2 mov-lista">
+                {p.horarios.map((h) => (
+                  <TimeSlot
+                    key={h.hora}
+                    time={h.hora}
+                    className="remarcar-horario"
+                    state={h.ocupado ? "indisponivel" : h.hora === hora ? "selecionado" : "livre"}
+                    onSelect={() => setHora(h.hora)}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
 
-        <SeletorDias dias={DIAS} value={dia} onChange={setDia} />
-
-        {PERIODOS.map((p) => (
-          <section key={`${dia}-${p.id}`} className="remarcar-secao-2">
-            <h2 className="remarcar-subtitulo">{p.titulo}</h2>
-            <div className="remarcar-bloco-2 mov-lista">
-              {p.horarios.map((h) => (
-                <TimeSlot
-                  key={h.hora}
-                  time={h.hora}
-                  className="remarcar-horario"
-                  state={h.ocupado ? "indisponivel" : h.hora === hora ? "selecionado" : "livre"}
-                  onSelect={() => setHora(h.hora)}
-                />
-              ))}
-            </div>
+        {/* No computador, à direita: o horário atual e o botão de trocar. */}
+        <div className="remarcar-lado">
+          <section className="remarcar-secao">
+            <p className="remarcar-texto">
+              Atual:
+              <span className="remarcar-rotulo">Seg 9/11, 17:00</span>
+            </p>
+            <p className="remarcar-texto-2">Corte + barba · 50 min</p>
           </section>
-        ))}
+          <div className="remarcar-rodape">
+            <p className="remarcar-texto-4">
+              O Rafa recebe um aviso. O sinal pago continua valendo.
+            </p>
+            <Button className="remarcar-horario" onClick={() => navigate(`/a/${token}/remarcado`)}>
+              <span key={`${dia}-${hora}`} className="troca-suave">
+                Trocar para {diaEscolhido.curto}, {hora}
+              </span>
+            </Button>
+          </div>
+        </div>
       </main>
-
-      <footer className="remarcar-rodape">
-        <p className="remarcar-texto-4">O Rafa recebe um aviso. O sinal pago continua valendo.</p>
-        <Button className="remarcar-horario" onClick={() => navigate(`/a/${token}/remarcado`)}>
-          <span key={`${dia}-${hora}`} className="troca-suave">
-            Trocar para {diaEscolhido.curto}, {hora}
-          </span>
-        </Button>
-      </footer>
     </div>
   );
 }

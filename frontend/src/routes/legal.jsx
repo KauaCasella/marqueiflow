@@ -5,7 +5,11 @@ export const legalRoutes = [
   {
     path: "/privacidade",
     element: <PrivacidadePage />,
-    handle: { titulo: "Política de privacidade" },
+    handle: { barraCliente: true, titulo: "Política de privacidade" },
   }, // LGL-03
-  { path: "/termos", element: <TermosPage />, handle: { titulo: "Termos de uso" } }, // LGL-03
+  {
+    path: "/termos",
+    element: <TermosPage />,
+    handle: { barraCliente: true, titulo: "Termos de uso" },
+  }, // LGL-03
 ];

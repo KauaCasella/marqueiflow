@@ -2,6 +2,7 @@
 import { useNavigate } from "react-router";
 import { ResultadoAgendamento } from "@/presentation/components/agendamento/ResultadoAgendamento";
 import { Button } from "@/presentation/components/ui/Button";
+import { linkWhatsAppDoNegocio } from "@/presentation/components/agendamento/agendarExemplo";
 import fecharIcon from "@/presentation/assets/icons/fechar-28.svg";
 
 // Exemplo até existir back-end.
@@ -27,8 +28,11 @@ export default function CanceladoPage() {
           <Button className="cancelado-botao" onClick={() => navigate(`/${SLUG}/agendar`)}>
             Agendar outro horário
           </Button>
-          {/* TODO(CLI-04): WhatsApp do profissional. */}
-          <Button variant="texto" className="cancelado-botao">
+          <Button
+            variant="texto"
+            className="cancelado-botao"
+            onClick={() => window.open(linkWhatsAppDoNegocio(), "_blank", "noopener")}
+          >
             Falar com o Rafa no WhatsApp
           </Button>
         </>

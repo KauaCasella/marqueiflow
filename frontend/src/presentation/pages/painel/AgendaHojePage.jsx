@@ -25,6 +25,7 @@ import {
   PROFISSIONAIS,
 } from "@/presentation/components/agenda/calendarioExemplo";
 import { useComputador } from "@/presentation/utils/useComputador";
+import { linkDaPagina } from "@/domain/linkPublico";
 
 // Exemplo até existir back-end.
 // detalhes: o que aparece no modal P1 ao tocar no atendimento.
@@ -41,7 +42,7 @@ const PROXIMO = {
 // Mensagem do lembrete (modal P3).
 const LEMBRETE = [
   "Oi, Lucas! Passando para lembrar do seu horário hoje às 16:30 — Corte + barba, na Rafa Barber.",
-  "Precisa remarcar? marqueiflow.com.br/rafabarber",
+  `Precisa remarcar? ${linkDaPagina("rafabarber")}`,
 ].join("\n");
 
 const MAIS_TARDE = [

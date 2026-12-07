@@ -1,17 +1,22 @@
-// PUB-01 — Página do profissional (só a tela; dados de exemplo do Figma 01 e 13)
+// PUB-01 — Página do profissional (Figma 01 e 13, celular e computador; dados de exemplo).
+// Celular: uma coluna. Computador: o negócio à esquerda; agendar e os serviços à direita.
 // Com ?estado=pausada, mostra a agenda pausada (férias) e os serviços sem dar para agendar.
 // "Sinal e remarcação": as regras do sinal que o profissional escolheu em Ajustes › Sinal.
 import { Link, useParams, useSearchParams } from "react-router";
 import { cn } from "@/presentation/utils/cn";
-import pausaIcon from "@/presentation/assets/icons/pausa-16.svg";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { ListRow } from "@/presentation/components/ui/ListRow";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { LinksLegais } from "@/presentation/components/legal/LinksLegais";
+import pausaIcon from "@/presentation/assets/icons/pausa-16.svg";
 import infoIcon from "@/presentation/assets/icons/info-18.svg";
+import checkIcon from "@/presentation/assets/icons/check-12-branco.svg";
+import setaCinza from "@/presentation/assets/icons/seta-direita-12-cinza.svg";
+import setaLaranja from "@/presentation/assets/icons/seta-direita-14-laranja.svg";
 import {
-  NEGOCIO as PROFISSIONAL,
-  SERVICOS_PUBLICOS as SERVICOS,
+  EQUIPE_PUBLICA,
+  NEGOCIO,
+  SERVICOS_PUBLICOS,
   detalheDoServico,
   escolhaNaUrl,
   precoEmReais,
@@ -35,101 +40,191 @@ export default function ProfissionalPage() {
 
   return (
     <div className="profissional">
-      <main className="profissional-conteudo mov-lista">
-        <header className="profissional-cabecalho">
-          <span className="profissional-rotulo">{PROFISSIONAL.iniciais}</span>
-          <div className="profissional-bloco">
-            <h1 className="profissional-titulo">{PROFISSIONAL.nome}</h1>
-            <p className="profissional-texto">{PROFISSIONAL.descricao}</p>
-          </div>
-        </header>
+      <main className={cn("profissional-conteudo mov-lista", pausada && "profissional-pausada")}>
+        {/* Coluna da esquerda no computador; no celular as partes se intercalam com a direita. */}
+        <div className="profissional-coluna">
+          <header className="profissional-cabecalho">
+            <span className="profissional-rotulo">{NEGOCIO.iniciais}</span>
+            <div className="profissional-bloco">
+              <h1 className="profissional-titulo">{NEGOCIO.nome}</h1>
+              <p className="profissional-texto">{NEGOCIO.descricao}</p>
+            </div>
+          </header>
 
-        <section className="profissional-secao">
-          <p className="profissional-texto-2">{PROFISSIONAL.horario}</p>
-          <p className="profissional-texto-3">{PROFISSIONAL.endereco}</p>
-          {/* TODO(PUB-01): links reais do mapa e do WhatsApp do profissional. */}
-          <div className="profissional-bloco-2">
-            <button type="button" className={acao}>
-              Abrir no mapa
-            </button>
-            <button type="button" className={acao}>
-              Falar no WhatsApp
-            </button>
-          </div>
-        </section>
-
-        {pausada ? (
-          <section className="profissional-secao-2">
-            <span className="profissional-rotulo-2">
-              <img src={pausaIcon} alt="" width={16} height={16} />
-            </span>
-            <div className="profissional-bloco-3">
-              <h2 className="profissional-subtitulo">Agenda pausada até 15/11</h2>
-              <p className="profissional-texto-4">
-                O Rafa está de férias. Novos horários abrem na volta — dá para falar com ele no
-                WhatsApp.
-              </p>
+          <section className="profissional-secao">
+            <p className="profissional-texto-2">{NEGOCIO.horario}</p>
+            <p className="profissional-texto-3">{NEGOCIO.endereco}</p>
+            {/* TODO(PUB-01): links reais do mapa e do WhatsApp do profissional. */}
+            <div className="profissional-bloco-2">
+              <button type="button" className={acao}>
+                Abrir no mapa
+              </button>
+              <button type="button" className={acao}>
+                Falar no WhatsApp
+              </button>
             </div>
           </section>
-        ) : (
-          <section className="profissional-secao-3 mov-brilho">
-            <div className="profissional-bloco-4">
-              <p className="profissional-texto-5">Próximo horário livre</p>
-              <p className="profissional-texto-6">{PROFISSIONAL.proximoLivre}</p>
-            </div>
-            <Link to={agendar} className="profissional-link">
-              Agendar
-            </Link>
-          </section>
-        )}
 
-        {/* TODO(PUB-01): fotos do portfólio. */}
-        <section aria-label="Fotos" className="profissional-secao-4">
-          {["Foto", "Foto", "Foto", `+${PROFISSIONAL.fotosExtras}`].map((rotulo, i) => (
-            <div key={i} className="profissional-bloco-5">
-              {rotulo}
-            </div>
-          ))}
-        </section>
-
-        <h2 className="profissional-subtitulo-2">Serviços</h2>
-        <ListGroup className={cn(pausada && "profissional-lista-pausada")}>
-          {SERVICOS.map((s) =>
-            pausada ? (
-              <ListRow
-                key={s.id}
-                title={s.nome}
-                description={detalheDoServico(s)}
-                trailing={precoEmReais(s.preco)}
-              />
-            ) : (
-              // O serviço tocado vai junto para a escolha de horário.
-              <Link
-                key={s.id}
-                to={`${agendar}${escolhaNaUrl({ servico: s.id })}`}
-                className="profissional-link-2"
-              >
-                <ListRow
-                  title={s.nome}
-                  description={detalheDoServico(s)}
-                  trailing={precoEmReais(s.preco)}
-                />
-              </Link>
-            ),
+          {!pausada && (
+            <section className="profissional-etapas" aria-label="Como agendar">
+              <ol className="profissional-etapas-lista">
+                <li>
+                  <span className="profissional-etapa-numero">1</span> Serviço
+                  <img
+                    src={setaCinza}
+                    alt=""
+                    width={12}
+                    height={12}
+                    className="profissional-etapa-seta"
+                  />
+                </li>
+                <li>
+                  <span className="profissional-etapa-numero">2</span> Horário
+                  <img
+                    src={setaCinza}
+                    alt=""
+                    width={12}
+                    height={12}
+                    className="profissional-etapa-seta"
+                  />
+                </li>
+                <li>
+                  <span className="profissional-etapa-numero profissional-etapa-pronto">
+                    <img src={checkIcon} alt="" width={12} height={12} />
+                  </span>{" "}
+                  Pronto
+                </li>
+              </ol>
+              <p className="profissional-etapas-texto">Leva 1 minuto. Sem cadastro e sem senha.</p>
+            </section>
           )}
-        </ListGroup>
 
-        <section className="profissional-regras" aria-labelledby="profissional-regras-titulo">
-          <h2 id="profissional-regras-titulo" className="profissional-regras-titulo">
-            <img src={infoIcon} alt="" width={18} height={18} />
-            Sinal e remarcação
-          </h2>
-          <ul className="profissional-regras-lista">
-            {REGRAS_SINAL.map((regra) => (
-              <li key={regra}>{regra}</li>
-            ))}
-          </ul>
-        </section>
+          {!pausada && (
+            <section className="profissional-equipe" aria-labelledby="profissional-equipe-titulo">
+              <h2 id="profissional-equipe-titulo" className="profissional-subtitulo-2">
+                Quem atende
+              </h2>
+              <ul className="profissional-equipe-lista">
+                {EQUIPE_PUBLICA.map((p) => (
+                  <li key={p.id} className="profissional-pessoa">
+                    <span
+                      className={cn(
+                        "profissional-pessoa-avatar",
+                        p.dono && "profissional-pessoa-avatar-dono",
+                      )}
+                      aria-hidden="true"
+                    >
+                      {p.iniciais}
+                    </span>
+                    <span className="profissional-pessoa-nome">{p.nome}</span>
+                    <span className="profissional-pessoa-cargo">{p.cargo}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* TODO(PUB-01): fotos do portfólio. */}
+          <section aria-labelledby="profissional-fotos-titulo" className="profissional-fotos">
+            {!pausada && (
+              <h2 id="profissional-fotos-titulo" className="profissional-subtitulo-2">
+                Trabalhos recentes
+              </h2>
+            )}
+            <div className="profissional-secao-4">
+              {["Foto", "Foto", "Foto", `+${NEGOCIO.fotosExtras}`].map((rotulo, i) => (
+                <div key={i} className="profissional-bloco-5">
+                  {rotulo}
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className="profissional-coluna profissional-coluna-direita">
+          {pausada ? (
+            <section className="profissional-secao-2 profissional-destaque">
+              <span className="profissional-rotulo-2">
+                <img src={pausaIcon} alt="" width={16} height={16} />
+              </span>
+              <div className="profissional-bloco-3">
+                <h2 className="profissional-subtitulo">Agenda pausada até 15/11</h2>
+                <p className="profissional-texto-4">
+                  O Rafa está de férias. Novos horários abrem na volta — dá para falar com ele no
+                  WhatsApp.
+                </p>
+              </div>
+            </section>
+          ) : (
+            <>
+              <Link to={agendar} className="profissional-agendar">
+                Agendar horário
+              </Link>
+              <section className="profissional-secao-3 profissional-destaque mov-brilho">
+                <div className="profissional-bloco-4">
+                  <p className="profissional-texto-5">Próximo horário livre</p>
+                  <p className="profissional-texto-6">{NEGOCIO.proximoLivre}</p>
+                </div>
+                <Link to={agendar} className="profissional-link">
+                  Agendar
+                </Link>
+              </section>
+            </>
+          )}
+
+          <section className="profissional-servicos" aria-labelledby="profissional-servicos-titulo">
+            <h2 id="profissional-servicos-titulo" className="profissional-subtitulo-2">
+              Serviços
+            </h2>
+            <ListGroup className={cn(pausada && "profissional-lista-pausada")}>
+              {SERVICOS_PUBLICOS.map((s) =>
+                pausada ? (
+                  <ListRow
+                    key={s.id}
+                    title={s.nome}
+                    description={detalheDoServico(s)}
+                    trailing={precoEmReais(s.preco)}
+                  />
+                ) : (
+                  // O serviço tocado já chega escolhido no passo 1.
+                  <Link
+                    key={s.id}
+                    to={`${agendar}${escolhaNaUrl({ servico: s.id })}`}
+                    className="profissional-link-2"
+                  >
+                    <ListRow
+                      title={s.nome}
+                      description={detalheDoServico(s)}
+                      trailing={
+                        <span className="profissional-servico-lado">
+                          <span className="linha-valor linha-titulo-lg">
+                            {precoEmReais(s.preco)}
+                          </span>
+                          <span className="profissional-servico-agendar">
+                            Agendar
+                            <img src={setaLaranja} alt="" width={14} height={14} />
+                          </span>
+                        </span>
+                      }
+                    />
+                  </Link>
+                ),
+              )}
+            </ListGroup>
+          </section>
+
+          <section className="profissional-regras" aria-labelledby="profissional-regras-titulo">
+            <h2 id="profissional-regras-titulo" className="profissional-regras-titulo">
+              <img src={infoIcon} alt="" width={18} height={18} />
+              Sinal e remarcação
+            </h2>
+            <ul className="profissional-regras-lista">
+              {REGRAS_SINAL.map((regra) => (
+                <li key={regra}>{regra}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </main>
 
       <footer className="profissional-rodape">

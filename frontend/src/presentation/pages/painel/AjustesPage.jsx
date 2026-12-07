@@ -14,13 +14,14 @@ import copiarIcon from "@/presentation/assets/icons/copiar-15.svg";
 import copiadoIcon from "@/presentation/assets/icons/check.svg";
 import presenteIcon from "@/presentation/assets/icons/presente-20-branco.svg";
 import setaLaranja from "@/presentation/assets/icons/seta-direita-18-laranja.svg";
+import { DOMINIO_DO_SITE, urlDaPagina } from "@/domain/linkPublico";
 
 // Exemplo até existir back-end.
 const SLUG = "rafabarber";
 
 const copiarLink = async () => {
   try {
-    await navigator.clipboard.writeText(`https://marqueiflow.com.br/${SLUG}`);
+    await navigator.clipboard.writeText(urlDaPagina(SLUG));
   } catch {
     // Sem permissão de área de transferência: nada a fazer nesta fase.
   }
@@ -87,7 +88,7 @@ export default function AjustesPage() {
         <div className="ajustes-bloco">
           <p className="ajustes-texto">Rafa Barber</p>
           <p className="ajustes-texto-2">
-            <span className="ajustes-rotulo-2">marqueiflow.com.br/</span>
+            <span className="ajustes-rotulo-2">{DOMINIO_DO_SITE}/</span>
             <span className="ajustes-rotulo-3">{SLUG}</span>
           </p>
         </div>

@@ -2,6 +2,7 @@ import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
 import { TimeSlot } from "@/presentation/components/ui/TimeSlot";
 import checkDuploIcon from "@/presentation/assets/icons/check-duplo-16-verde.svg";
 import { LandingSecao } from "./LandingSecao";
+import { DOMINIO_DO_SITE } from "@/domain/linkPublico";
 
 // Pedaços das telas do app, só como ilustração (dados de exemplo do Figma · Landing v2).
 
@@ -9,7 +10,7 @@ function IlustracaoLink() {
   return (
     <>
       <p className="landing-ilus-link">
-        marqueiflow.com.br/<strong>rafabarber</strong>
+        {DOMINIO_DO_SITE}/<strong>rafabarber</strong>
         <span className="landing-ilus-link-copiar">Copiar</span>
       </p>
       <div className="landing-ilus-horarios">

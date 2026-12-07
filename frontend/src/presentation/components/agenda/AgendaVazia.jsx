@@ -3,10 +3,11 @@ import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { cn } from "@/presentation/utils/cn";
 import whatsappIcon from "@/presentation/assets/icons/whatsapp-16.svg";
 import checkIcon from "@/presentation/assets/icons/check-14.svg";
+import { DOMINIO_DO_SITE, urlDaPagina } from "@/domain/linkPublico";
 
 // Exemplo até existir back-end.
 const SLUG = "rafabarber";
-const LINK = `https://marqueiflow.com.br/${SLUG}`;
+const LINK = urlDaPagina(SLUG);
 
 const mandar = (texto) =>
   window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
@@ -56,7 +57,7 @@ export function AgendaVazia() {
         </p>
         <div className="agenda-vazia-bloco">
           <p className="agenda-vazia-texto-2">
-            <span className="agenda-vazia-rotulo">marqueiflow.com.br/</span>
+            <span className="agenda-vazia-rotulo">{DOMINIO_DO_SITE}/</span>
             <span className="agenda-vazia-rotulo-2">{SLUG}</span>
           </p>
           <button
