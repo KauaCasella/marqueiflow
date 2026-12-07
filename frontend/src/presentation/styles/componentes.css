@@ -1426,4 +1426,73 @@
       transition: none;
     }
   }
+
+  /* ---------- EstadoDaTela: carregando, erro e vazio ---------- */
+  .estado-carregando {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .estado-carregando-linha {
+    display: block;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(
+      90deg,
+      var(--color-line) 0%,
+      var(--color-paper) 50%,
+      var(--color-line) 100%
+    );
+    background-size: 200% 100%;
+    animation: estado-brilho 1.2s ease-in-out infinite;
+  }
+
+  @keyframes estado-brilho {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  .estado-erro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background-color: var(--color-surface);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .estado-erro-texto {
+    max-width: 32ch;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-ink-2);
+  }
+
+  .estado-erro-botao {
+    width: auto;
+    padding-inline: 24px;
+  }
+
+  .estado-vazio {
+    border: 1px dashed var(--color-line);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-ink-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .estado-carregando-linha {
+      animation: none;
+    }
+  }
 }

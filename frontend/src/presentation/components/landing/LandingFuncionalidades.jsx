@@ -3,6 +3,7 @@ import { TimeSlot } from "@/presentation/components/ui/TimeSlot";
 import checkDuploIcon from "@/presentation/assets/icons/check-duplo-16-verde.svg";
 import { LandingSecao } from "./LandingSecao";
 import { DOMINIO_DO_SITE } from "@/domain/linkPublico";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 // Pedaços das telas do app, só como ilustração (dados de exemplo do Figma · Landing v2).
 
@@ -48,7 +49,7 @@ function IlustracaoPix() {
           <p className="landing-ilus-rotulo">Sinal</p>
           <p className="landing-ilus-valor">R$ 20,00</p>
         </div>
-        <StatusBadge status="confirmado" />
+        <StatusBadge status={CONFIRMACAO.CONFIRMADO} />
       </div>
       <p className="landing-ilus-chave">
         Chave Pix: (11) 98765-4321

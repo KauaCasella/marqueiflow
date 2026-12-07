@@ -1,6 +1,7 @@
 // AUTH-03 — Entrar com e-mail e senha ou Google (só a tela; Figma 01 · Entrar — e-mail e senha)
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+import { PAPEL } from "@/domain/papeis";
 import { entrarDemonstracao } from "@/infrastructure/api/marqueiflow";
 import { AuthLayout } from "@/presentation/components/auth/AuthLayout";
 import { TextField } from "@/presentation/components/ui/TextField";
@@ -14,8 +15,10 @@ export default function EntrarPage() {
 
   // TODO(AUTH-03): ligar ao login quando o back-end existir. Por enquanto entra em modo de
   // demonstração e volta para a tela que pediu o login (ou a agenda).
+  // /entrar?como=profissional entra como profissional da equipe (vê menos coisas no painel).
   const entrar = () => {
-    entrarDemonstracao();
+    const como = new URLSearchParams(location.search).get("como");
+    entrarDemonstracao(como === PAPEL.PROFISSIONAL ? PAPEL.PROFISSIONAL : PAPEL.DONO);
     navigate(location.state?.voltarPara ?? "/painel", { replace: true });
   };
 

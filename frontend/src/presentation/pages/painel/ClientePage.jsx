@@ -19,12 +19,13 @@ import { NumeroAnimado } from "@/presentation/components/ui/NumeroAnimado";
 import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
 import { cn } from "@/presentation/utils/cn";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 // Exemplo até existir back-end.
 const PROXIMO = {
   quando: "Hoje, 16:30",
   detalhe: "Corte + barba · sinal pago",
-  status: "confirmado",
+  status: CONFIRMACAO.CONFIRMADO,
 };
 const HISTORICO = [
   { data: "26/10", servico: "Corte + barba", valor: "R$ 60" },

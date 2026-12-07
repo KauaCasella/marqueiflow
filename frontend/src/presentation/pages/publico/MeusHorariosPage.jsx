@@ -5,6 +5,7 @@ import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
 import setaIcon from "@/presentation/assets/icons/seta-direita-16-clara.svg";
 import whatsappIcon from "@/presentation/assets/icons/whatsapp-18-cinza.svg";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 // Exemplo até existir back-end (no app, vem do que ficou salvo neste celular).
 const PROXIMO = {
@@ -13,7 +14,7 @@ const PROXIMO = {
   dia: 9,
   titulo: "17:00 · Corte + barba",
   onde: "Rafa Barber · Centro",
-  status: "confirmado",
+  status: CONFIRMACAO.CONFIRMADO,
 };
 
 const ANTERIORES = [

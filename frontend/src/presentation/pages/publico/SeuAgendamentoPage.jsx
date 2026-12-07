@@ -26,6 +26,7 @@ import {
   linkMapaDoNegocio,
   linkWhatsAppDoNegocio,
 } from "@/presentation/components/agendamento/agendarExemplo";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 // TODO(CLI-02): o horário vem do back-end pelo token.
 const INICIO = new Date(2026, 10, 9, 17, 0);
@@ -119,7 +120,7 @@ export default function SeuAgendamentoPage() {
         <div className="seu-agendamento-coluna">
           <section className="seu-agendamento-secao mov-aparece">
             <div className="seu-agendamento-selos">
-              <StatusBadge status="confirmado" />
+              <StatusBadge status={CONFIRMACAO.CONFIRMADO} />
               <span className="seu-agendamento-faltam">
                 <img src={relogioIcon} alt="" width={14} height={14} />
                 Faltam 2 dias

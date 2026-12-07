@@ -258,6 +258,11 @@
   }
 }
 
+/* Link não encontrado aberto por /:slug: a faixa de cima já tem a logo, então sai a da tela. */
+.root-layout-bloco + .not-found .not-found-logo {
+  display: none;
+}
+
 /* Link não encontrado no computador (Figma 14): conteúdo no meio da tela, logo na barra de cima. */
 @media (min-width: 1024px) {
   .not-found {

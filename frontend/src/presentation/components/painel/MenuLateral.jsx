@@ -1,7 +1,7 @@
 // Menu lateral do painel no computador (Figma · Telas — Profissional (Desktop) · Menu lateral).
 // No celular fica escondido e quem aparece é a barra de abas de baixo.
 import { Link } from "react-router";
-import { ABAS_PAINEL } from "@/presentation/components/painel/abasPainel";
+import { abasDoPainel } from "@/presentation/components/painel/abasPainel";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { BotaoNotificacoes } from "@/presentation/components/agenda/AgendaTopo";
 import { cn } from "@/presentation/utils/cn";
@@ -22,7 +22,7 @@ export function MenuLateral({ ativa, onNotificacoes }) {
       </div>
 
       <nav aria-label="Painel" className="menu-lateral-itens">
-        {ABAS_PAINEL.map((aba) => {
+        {abasDoPainel().map((aba) => {
           const isAtiva = aba.id === ativa;
           return (
             <Link

@@ -9,11 +9,12 @@ import { useSituacao } from "@/presentation/hooks/useSituacao";
 import { avisar } from "@/presentation/utils/avisos";
 import lapisIcon from "@/presentation/assets/icons/lapis-18.svg";
 import relogioIcon from "@/presentation/assets/icons/relogio-18.svg";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 const AVISOS = {
-  atendido: "Marcado como atendido",
-  faltou: "Marcado como falta",
-  "a-atender": "Voltou para a atender",
+  [ATENDIMENTO.ATENDIDO]: "Marcado como atendido",
+  [ATENDIMENTO.FALTOU]: "Marcado como falta",
+  [ATENDIMENTO.A_ATENDER]: "Voltou para a atender",
 };
 
 /**
@@ -26,7 +27,7 @@ export function DetalhesAgendamentoSheet({ agendamento, onClose }) {
   const situacao = situacaoDe(a);
 
   const trocarSituacao = (nova) => {
-    const final = situacao === nova ? "a-atender" : nova;
+    const final = situacao === nova ? ATENDIMENTO.A_ATENDER : nova;
     marcar(a, final);
     avisar(AVISOS[final]);
     onClose();
@@ -69,25 +70,25 @@ export function DetalhesAgendamentoSheet({ agendamento, onClose }) {
 
           {/* TODO(AG-01): ações de verdade quando houver back-end. */}
           <div className="detalhes-agendamento-bloco-3">
-            {a.status === "aguardando-sinal" && (
+            {a.status === CONFIRMACAO.AGUARDANDO_SINAL && (
               <Button className="detalhes-agendamento-botao" onClick={onClose}>
                 Marcar sinal recebido
               </Button>
             )}
             <div className="detalhes-agendamento-bloco-4">
               <Button
-                variant={situacao === "atendido" ? "primario" : "secundario"}
+                variant={situacao === ATENDIMENTO.ATENDIDO ? "primario" : "secundario"}
                 className="detalhes-agendamento-botao-2"
-                aria-pressed={situacao === "atendido"}
-                onClick={() => trocarSituacao("atendido")}
+                aria-pressed={situacao === ATENDIMENTO.ATENDIDO}
+                onClick={() => trocarSituacao(ATENDIMENTO.ATENDIDO)}
               >
                 Atendido
               </Button>
               <Button
-                variant={situacao === "faltou" ? "primario" : "secundario"}
+                variant={situacao === ATENDIMENTO.FALTOU ? "primario" : "secundario"}
                 className="detalhes-agendamento-botao-2"
-                aria-pressed={situacao === "faltou"}
-                onClick={() => trocarSituacao("faltou")}
+                aria-pressed={situacao === ATENDIMENTO.FALTOU}
+                onClick={() => trocarSituacao(ATENDIMENTO.FALTOU)}
               >
                 Faltou
               </Button>

@@ -1,7 +1,8 @@
 // Funções para cada rota que a API do MarqueiFlow já tem. As telas usam estas, não o chamarApi direto.
 // Rotas novas do back entram aqui, uma função por rota.
 import { chamarApi } from "./cliente";
-import { apagarToken, guardarToken, lerToken } from "./sessao";
+import { PAPEL } from "@/domain/papeis";
+import { apagarToken, guardarPapel, guardarToken, lerPapel, lerToken } from "./sessao";
 
 const parte = (valor) => encodeURIComponent(String(valor));
 
@@ -19,14 +20,23 @@ export async function entrar(email, senha) {
 /**
  * Login de demonstração enquanto as telas de entrar e criar conta não chamam o back-end:
  * guarda um token de mentira só para liberar o painel neste navegador.
- * TODO(AUTH-01/AUTH-03): trocar por entrar(email, senha) e pelo cadastro de verdade.
+ * papel: "dono" (padrão) ou "profissional" (/entrar?como=profissional, para ver o painel da equipe).
+ * TODO(AUTH-01/AUTH-03): trocar por entrar(email, senha) e pelo cadastro de verdade; o papel
+ * passa a vir de GET /eu.
  */
-export function entrarDemonstracao() {
+export function entrarDemonstracao(papel = PAPEL.DONO) {
   guardarToken("demonstracao");
+  guardarPapel(papel);
 }
 
 export function sair() {
   apagarToken();
+  guardarPapel(null);
+}
+
+/** Papel de quem está logado. Sem papel guardado, dono (quem criou a conta). */
+export function papelAtual() {
+  return lerPapel() === PAPEL.PROFISSIONAL ? PAPEL.PROFISSIONAL : PAPEL.DONO;
 }
 
 /** Se há um token guardado. Não confere se ainda vale: a primeira chamada autenticada confere. */

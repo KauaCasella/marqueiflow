@@ -1,5 +1,7 @@
 // Abas do painel do profissional: as mesmas no celular (barra de baixo) e no computador (menu lateral).
-// Ícones do Figma no estado inativo e ativo.
+// Ícones do Figma no estado inativo e ativo. abasDoPainel() tira as que o papel não vê.
+import { podeVerAba } from "@/domain/papeis";
+import { papelAtual } from "@/infrastructure/api/marqueiflow";
 import agenda from "@/presentation/assets/icons/aba-agenda.svg";
 import agendaAtiva from "@/presentation/assets/icons/aba-agenda-ativa.svg";
 import clientes from "@/presentation/assets/icons/aba-clientes.svg";
@@ -36,3 +38,6 @@ export const ABAS_PAINEL = [
     iconeAtivo: ajustesAtiva,
   },
 ];
+
+/** As abas que quem está logado pode ver (profissional da equipe não vê Resumo nem WhatsApp). */
+export const abasDoPainel = () => ABAS_PAINEL.filter((aba) => podeVerAba(papelAtual(), aba.id));

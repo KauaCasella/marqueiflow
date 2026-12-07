@@ -2,6 +2,7 @@
 // Cada coluna é um dia ou um profissional; cada atendimento é um bloco na altura do seu horário.
 import { useSituacao } from "@/presentation/hooks/useSituacao";
 import { cn } from "@/presentation/utils/cn";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 const DESCRICAO_SITUACAO = { atendido: ", atendido", faltou: ", faltou" };
 
@@ -43,7 +44,7 @@ function emFaixas(eventos) {
 
 /**
  * colunas: [{ id, cabecalho?, eventos, fechado? }]. eventos: { id, inicio "HH:MM", duracao (min),
- * cliente, servicoCurto, status }. Status "aguardando-sinal" fica laranja; o resto, verde.
+ * cliente, servicoCurto, status }. Aguardando sinal fica laranja; o resto, verde.
  * Pela situação do atendimento (useSituacao): atendido fica cinza com borda preta; faltou, riscado.
  * inicio/fim: horas da grade (8 e 19 = das 08:00 às 19:00). agora: "HH:MM" da linha laranja,
  * na coluna agoraNaColuna (índice; sem ele a linha atravessa todas).
@@ -141,11 +142,11 @@ export function AgendaGrade({
                         key={e.id}
                         type="button"
                         onClick={() => onAbrir?.(e)}
-                        aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${e.status === "aguardando-sinal" ? ", aguardando sinal" : ""}${DESCRICAO_SITUACAO[situacao] ?? ""}`}
+                        aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${e.status === CONFIRMACAO.AGUARDANDO_SINAL ? ", aguardando sinal" : ""}${DESCRICAO_SITUACAO[situacao] ?? ""}`}
                         className={cn(
                           "grade-bloco",
-                          e.status === "aguardando-sinal" && "grade-bloco-aguardando",
-                          situacao !== "a-atender" && `grade-bloco-${situacao}`,
+                          e.status === CONFIRMACAO.AGUARDANDO_SINAL && "grade-bloco-aguardando",
+                          situacao !== ATENDIMENTO.A_ATENDER && `grade-bloco-${situacao}`,
                           longo && "grade-bloco-longo",
                         )}
                         style={{

@@ -1,6 +1,7 @@
 // Dados de exemplo das visões em calendário da agenda (Figma · 08b dia, 10b semana, 10c/10d mês)
 // até existir back-end. Hoje é segunda, 9 de novembro de 2026, e "agora" são 15:35.
 import { atendimentosDoDia, SEMANAS } from "./semanasExemplo";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 export const AGORA = "15:35";
 export const PAUSA = { inicio: "12:00", fim: "13:00", rotulo: "Almoço" };
@@ -20,9 +21,14 @@ const SERVICOS = {
 let proximoId = 1;
 
 /** Um atendimento no formato da grade e do modal de detalhes (P1). */
-const ag = (inicio, cliente, servico, { status = "confirmado", prof, dia = "Hoje" } = {}) => {
+const ag = (
+  inicio,
+  cliente,
+  servico,
+  { status = CONFIRMACAO.CONFIRMADO, prof, dia = "Hoje" } = {},
+) => {
   const s = SERVICOS[servico];
-  const pendente = status === "aguardando-sinal";
+  const pendente = status === CONFIRMACAO.AGUARDANDO_SINAL;
   return {
     id: proximoId++,
     inicio,
@@ -50,7 +56,7 @@ export const DIA_HOJE = [
   ag("11:00", "André Costa", "corte", { prof: "bruno" }),
   ag("14:00", "Thiago Reis", "barba", { prof: "bruno" }),
   ag("16:30", "Lucas Andrade", "combo", { prof: "rafa" }),
-  ag("17:00", "Marcos Lima", "corte", { prof: "lucas", status: "aguardando-sinal" }),
+  ag("17:00", "Marcos Lima", "corte", { prof: "lucas", status: CONFIRMACAO.AGUARDANDO_SINAL }),
   ag("18:00", "Pedro Alves", "barba", { prof: "bruno" }),
   ag("18:30", "João Souza", "combo", { prof: "rafa" }),
 ];
@@ -58,7 +64,7 @@ export const DIA_HOJE = [
 // ---------- Semana (10b) ----------
 export const SEMANA_RESUMO = "44 atendimentos · R$ 2.480 previstos";
 
-const A = "aguardando-sinal";
+const A = CONFIRMACAO.AGUARDANDO_SINAL;
 // [início, cliente, serviço, aguardando sinal?] por dia da semana atual (9 a 15 de novembro).
 const SEMANA_ATUAL = {
   seg: [

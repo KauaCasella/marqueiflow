@@ -1,6 +1,7 @@
 // PUB-01 — Página do profissional (Figma 01 e 13, celular e computador; dados de exemplo).
 // Celular: uma coluna. Computador: o negócio à esquerda; agendar e os serviços à direita.
 // Com ?estado=pausada, mostra a agenda pausada (férias) e os serviços sem dar para agendar.
+// Os dados vêm de application/paginaPublica.js (hoje simulada). Link que não existe → Figma 14.
 // "Sinal e remarcação": as regras do sinal que o profissional escolheu em Ajustes › Sinal.
 import { Link, useParams, useSearchParams } from "react-router";
 import { cn } from "@/presentation/utils/cn";
@@ -13,10 +14,11 @@ import infoIcon from "@/presentation/assets/icons/info-18.svg";
 import checkIcon from "@/presentation/assets/icons/check-12-branco.svg";
 import setaCinza from "@/presentation/assets/icons/seta-direita-12-cinza.svg";
 import setaLaranja from "@/presentation/assets/icons/seta-direita-14-laranja.svg";
+import { buscarPaginaDoProfissional } from "@/application/paginaPublica";
+import { useDados } from "@/application/useDados";
+import { EstadoDaTela } from "@/presentation/components/ui/EstadoDaTela";
+import NotFoundPage from "@/presentation/pages/NotFoundPage";
 import {
-  EQUIPE_PUBLICA,
-  NEGOCIO,
-  SERVICOS_PUBLICOS,
   detalheDoServico,
   escolhaNaUrl,
   precoEmReais,
@@ -34,6 +36,26 @@ const acao = "profissional-acao";
 
 export default function ProfissionalPage() {
   const { slug } = useParams();
+  const { dados, carregando, erro, recarregar } = useDados(
+    ({ sinal }) => buscarPaginaDoProfissional(slug, { sinal }),
+    [slug],
+  );
+
+  if (erro?.status === 404) return <NotFoundPage />;
+  if (!dados) {
+    return (
+      <div className="profissional">
+        <main className="profissional-conteudo">
+          <EstadoDaTela carregando={carregando} erro={erro} onTentarDeNovo={recarregar} />
+        </main>
+      </div>
+    );
+  }
+  return <Pagina slug={slug} {...dados} />;
+}
+
+/** A página com os dados carregados. negocio, servicos, equipe: os de buscarPaginaDoProfissional. */
+function Pagina({ slug, negocio, servicos, equipe }) {
   const [params] = useSearchParams();
   const pausada = params.get("estado") === "pausada";
   const agendar = `/${slug}/agendar`;
@@ -44,16 +66,16 @@ export default function ProfissionalPage() {
         {/* Coluna da esquerda no computador; no celular as partes se intercalam com a direita. */}
         <div className="profissional-coluna">
           <header className="profissional-cabecalho">
-            <span className="profissional-rotulo">{NEGOCIO.iniciais}</span>
+            <span className="profissional-rotulo">{negocio.iniciais}</span>
             <div className="profissional-bloco">
-              <h1 className="profissional-titulo">{NEGOCIO.nome}</h1>
-              <p className="profissional-texto">{NEGOCIO.descricao}</p>
+              <h1 className="profissional-titulo">{negocio.nome}</h1>
+              <p className="profissional-texto">{negocio.descricao}</p>
             </div>
           </header>
 
           <section className="profissional-secao">
-            <p className="profissional-texto-2">{NEGOCIO.horario}</p>
-            <p className="profissional-texto-3">{NEGOCIO.endereco}</p>
+            <p className="profissional-texto-2">{negocio.horario}</p>
+            <p className="profissional-texto-3">{negocio.endereco}</p>
             {/* TODO(PUB-01): links reais do mapa e do WhatsApp do profissional. */}
             <div className="profissional-bloco-2">
               <button type="button" className={acao}>
@@ -105,7 +127,7 @@ export default function ProfissionalPage() {
                 Quem atende
               </h2>
               <ul className="profissional-equipe-lista">
-                {EQUIPE_PUBLICA.map((p) => (
+                {equipe.map((p) => (
                   <li key={p.id} className="profissional-pessoa">
                     <span
                       className={cn(
@@ -132,7 +154,7 @@ export default function ProfissionalPage() {
               </h2>
             )}
             <div className="profissional-secao-4">
-              {["Foto", "Foto", "Foto", `+${NEGOCIO.fotosExtras}`].map((rotulo, i) => (
+              {["Foto", "Foto", "Foto", `+${negocio.fotosExtras}`].map((rotulo, i) => (
                 <div key={i} className="profissional-bloco-5">
                   {rotulo}
                 </div>
@@ -163,7 +185,7 @@ export default function ProfissionalPage() {
               <section className="profissional-secao-3 profissional-destaque mov-brilho">
                 <div className="profissional-bloco-4">
                   <p className="profissional-texto-5">Próximo horário livre</p>
-                  <p className="profissional-texto-6">{NEGOCIO.proximoLivre}</p>
+                  <p className="profissional-texto-6">{negocio.proximoLivre}</p>
                 </div>
                 <Link to={agendar} className="profissional-link">
                   Agendar
@@ -177,7 +199,7 @@ export default function ProfissionalPage() {
               Serviços
             </h2>
             <ListGroup className={cn(pausada && "profissional-lista-pausada")}>
-              {SERVICOS_PUBLICOS.map((s) =>
+              {servicos.map((s) =>
                 pausada ? (
                   <ListRow
                     key={s.id}

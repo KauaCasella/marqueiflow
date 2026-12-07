@@ -1,9 +1,10 @@
-// Situação de cada atendimento da agenda: "a-atender" (padrão), "atendido" ou "faltou".
+// Situação de cada atendimento da agenda: a atender (padrão), atendido ou faltou (ATENDIMENTO).
 // Fica num lugar só para o detalhe (P1), a lista e a grade mostrarem a mesma coisa, mesmo
 // trocando entre Dia, Semana e Mês. Fase só de front: vale enquanto a página está aberta.
 // TODO(AG-01): ler e gravar a situação no back-end.
 import { useSyncExternalStore } from "react";
 import { AGORA, DIA_HOJE } from "@/presentation/components/agenda/calendarioExemplo";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 const HORA = /\d{2}:\d{2}/;
 
@@ -22,7 +23,7 @@ const minutos = (hhmm) => {
 let situacoes = Object.fromEntries(
   DIA_HOJE.filter((e) => minutos(e.inicio) + e.duracao <= minutos(AGORA)).map((e) => [
     chaveAtendimento(e),
-    "atendido",
+    ATENDIMENTO.ATENDIDO,
   ]),
 );
 const ouvintes = new Set();
@@ -38,13 +39,14 @@ const assinar = (o) => {
 };
 
 /**
- * situacaoDe(atendimento) → "a-atender" | "atendido" | "faltou".
+ * situacaoDe(atendimento) → um dos valores de ATENDIMENTO.
  * marcar(atendimento, situacao) muda e avisa quem está mostrando.
  */
 export function useSituacao() {
   const mapa = useSyncExternalStore(assinar, () => situacoes);
   return {
-    situacaoDe: (a) => (a ? (mapa[chaveAtendimento(a)] ?? "a-atender") : "a-atender"),
+    situacaoDe: (a) =>
+      a ? (mapa[chaveAtendimento(a)] ?? ATENDIMENTO.A_ATENDER) : ATENDIMENTO.A_ATENDER,
     marcar: marcarSituacao,
   };
 }

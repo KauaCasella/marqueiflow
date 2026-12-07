@@ -26,16 +26,23 @@ import {
 } from "@/presentation/components/agenda/calendarioExemplo";
 import { PARA_ENVIAR } from "@/presentation/components/whatsapp/whatsappExemplo";
 import { useComputador } from "@/presentation/utils/useComputador";
+import { PAPEL } from "@/domain/papeis";
+import { papelAtual } from "@/infrastructure/api/marqueiflow";
+
+// Na demonstração, quem entra como profissional da equipe é o Lucas (/entrar?como=profissional).
+// TODO(AG-01): o id vem de GET /eu e a API já devolve só os atendimentos dele.
+const EU_PROFISSIONAL = "lucas";
 import whatsappIcon from "@/presentation/assets/icons/whatsapp-18-verde.svg";
 import setaLaranja from "@/presentation/assets/icons/seta-direita-14-laranja-fina.svg";
 import { linkDaPagina } from "@/domain/linkPublico";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 // Exemplo até existir back-end.
 // detalhes: o que aparece no modal P1 ao tocar no atendimento.
 const PROXIMO = {
   cliente: "Lucas Andrade",
   contato: "(19) 9 8765-4321 · 8ª visita",
-  status: "confirmado",
+  status: CONFIRMACAO.CONFIRMADO,
   servico: "Corte + barba · 50 min",
   horario: "Hoje, 16:30",
   valor: "R$ 60",
@@ -45,7 +52,8 @@ const PROXIMO = {
 /** WA-01: mensagens prontas que faltam enviar hoje (confirmações e lembretes). Leva à aba WhatsApp. */
 function AvisoParaEnviar() {
   const n = PARA_ENVIAR.length;
-  if (n === 0) return null;
+  // O WhatsApp é só do dono.
+  if (n === 0 || papelAtual() !== PAPEL.DONO) return null;
   return (
     <Link to="/painel/whatsapp" className="agenda-hoje-enviar">
       <img src={whatsappIcon} alt="" width={18} height={18} />
@@ -71,7 +79,7 @@ const MAIS_TARDE = [
     hora: "17:00",
     cliente: "Marcos Lima",
     servico: "Corte · 30 min",
-    status: "aguardando-sinal",
+    status: CONFIRMACAO.AGUARDANDO_SINAL,
     detalhes: {
       contato: "(19) 9 8123-4567 · 5ª visita",
       horario: "Hoje, 17:00",
@@ -84,7 +92,7 @@ const MAIS_TARDE = [
     hora: "18:00",
     cliente: "Pedro Alves",
     servico: "Barba · 20 min",
-    status: "confirmado",
+    status: CONFIRMACAO.CONFIRMADO,
     detalhes: {
       contato: "(19) 9 9234-5678 · 11ª visita",
       horario: "Hoje, 18:00",
@@ -96,7 +104,7 @@ const MAIS_TARDE = [
     hora: "18:30",
     cliente: "João Souza",
     servico: "Corte + barba · 50 min",
-    status: "confirmado",
+    status: CONFIRMACAO.CONFIRMADO,
     detalhes: {
       contato: "(19) 9 9345-6789 · 3ª visita",
       horario: "Hoje, 18:30",
@@ -117,7 +125,7 @@ const paraDetalhes = (item) => ({
 const NOVO = {
   cliente: "Ana Ribeiro",
   contato: "(19) 9 8456-1234 · 1ª visita",
-  status: "aguardando-sinal",
+  status: CONFIRMACAO.AGUARDANDO_SINAL,
   servico: "Corte · 30 min",
   horario: "Ter 10/11, 17:30",
   valor: "R$ 40",
@@ -155,7 +163,9 @@ export default function AgendaHojePage() {
             onAbrir={(e) => setAberto(paraDetalhes(e))}
             colunas={
               computador
-                ? PROFISSIONAIS.map((p) => ({
+                ? PROFISSIONAIS.filter(
+                    (p) => papelAtual() === PAPEL.DONO || p.id === EU_PROFISSIONAL,
+                  ).map((p) => ({
                     id: p.id,
                     rotulo: p.nome,
                     cabecalho: (
@@ -166,7 +176,16 @@ export default function AgendaHojePage() {
                     ),
                     eventos: DIA_HOJE.filter((e) => e.prof === p.id),
                   }))
-                : [{ id: "hoje", rotulo: "Hoje", eventos: DIA_HOJE }]
+                : [
+                    {
+                      id: "hoje",
+                      rotulo: "Hoje",
+                      eventos:
+                        papelAtual() === PAPEL.DONO
+                          ? DIA_HOJE
+                          : DIA_HOJE.filter((e) => e.prof === EU_PROFISSIONAL),
+                    },
+                  ]
             }
           />
         </>

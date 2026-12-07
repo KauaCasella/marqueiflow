@@ -3,6 +3,7 @@ import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
 import { useSituacao } from "@/presentation/hooks/useSituacao";
 import { cn } from "@/presentation/utils/cn";
 import maisIcon from "@/presentation/assets/icons/mais-16.svg";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 /**
  * Lista de horários do dia: atendimentos marcados e horários livres.
@@ -39,7 +40,7 @@ export function AgendaDoDia({ itens, onAbrir, onMarcar }) {
             onClick={() => onAbrir?.(item)}
             className={cn(
               "agenda-do-dia-botao-2",
-              situacao !== "a-atender" && "agenda-do-dia-concluido",
+              situacao !== ATENDIMENTO.A_ATENDER && "agenda-do-dia-concluido",
             )}
           >
             <p className="agenda-do-dia-texto-3">{item.hora}</p>
@@ -47,7 +48,7 @@ export function AgendaDoDia({ itens, onAbrir, onMarcar }) {
               <p className="agenda-do-dia-texto-4">{item.cliente}</p>
               <p className="agenda-do-dia-texto-5">{item.servico}</p>
             </div>
-            <StatusBadge status={situacao === "a-atender" ? item.status : situacao} />
+            <StatusBadge status={situacao === ATENDIMENTO.A_ATENDER ? item.status : situacao} />
           </button>
         );
       })}
