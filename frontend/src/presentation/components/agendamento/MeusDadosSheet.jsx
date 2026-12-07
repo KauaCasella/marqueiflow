@@ -1,5 +1,7 @@
 // CLI-02 — Modal C6 · Editar meus dados (só a tela; dados de exemplo do Figma)
 import { useState } from "react";
+import { apagarDadosDoCelular } from "@/infrastructure/dadosNoCelular";
+import { avisar } from "@/presentation/utils/avisos";
 import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
 import { TextField } from "@/presentation/components/ui/TextField";
@@ -51,8 +53,16 @@ export function MeusDadosSheet({ open, onClose, dados, onSalvar }) {
           <Button type="submit" className="meus-dados-botao">
             Salvar alterações
           </Button>
-          {/* TODO(CLI-02): apagar os dados guardados no aparelho quando eles existirem. */}
-          <button type="button" onClick={onClose} className="meus-dados-botao-2">
+          {/* Apaga o nome e o WhatsApp guardados no "Lembrar meus dados neste celular". */}
+          <button
+            type="button"
+            onClick={() => {
+              apagarDadosDoCelular();
+              avisar("Seus dados foram apagados deste celular");
+              onClose();
+            }}
+            className="meus-dados-botao-2"
+          >
             Apagar meus dados deste celular
           </button>
         </div>

@@ -1,5 +1,6 @@
 // 13f — Ajustes › Dúvidas frequentes (só a tela; perguntas e respostas de exemplo do Figma).
 // A busca filtra as perguntas; tocar numa abre ou fecha a resposta (uma aberta por vez).
+import { linkDoSuporte } from "@/domain/whatsapp";
 import { useId, useState } from "react";
 import { TelaAjustes } from "@/presentation/components/ajustes/TelaAjustes";
 import { Button } from "@/presentation/components/ui/Button";
@@ -117,7 +118,7 @@ export default function AjudaPage() {
         </p>
         <Button
           as="a"
-          href="https://wa.me/"
+          href={linkDoSuporte()}
           target="_blank"
           rel="noopener noreferrer"
           className="ajuda-suporte-botao"

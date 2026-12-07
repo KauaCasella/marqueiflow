@@ -17,6 +17,7 @@ import copiadoIcon from "@/presentation/assets/icons/check.svg";
 import presenteIcon from "@/presentation/assets/icons/presente-20-branco.svg";
 import setaLaranja from "@/presentation/assets/icons/seta-direita-18-laranja.svg";
 import { DOMINIO_DO_SITE, urlDaPagina } from "@/domain/linkPublico";
+import { linkDoSuporte } from "@/domain/whatsapp";
 
 // Exemplo até existir back-end.
 const SLUG = "rafabarber";
@@ -56,7 +57,7 @@ const AJUDA = [
     id: "suporte",
     label: "Falar com o suporte",
     valor: "Abre no WhatsApp",
-    href: "https://wa.me/",
+    href: linkDoSuporte(),
   },
 ];
 

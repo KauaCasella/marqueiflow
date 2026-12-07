@@ -13,6 +13,7 @@ import {
   HOJE,
   primeiroLivre,
 } from "@/presentation/components/agenda/semanasExemplo";
+import { daMinhaAgenda } from "@/presentation/utils/minhaAgenda";
 import { IconButton } from "@/presentation/components/ui/IconButton";
 import { Button } from "@/presentation/components/ui/Button";
 import voltarIcon from "@/presentation/assets/icons/voltar-18.svg";
@@ -36,7 +37,7 @@ export default function DiaPage() {
   if (dia.dia === HOJE) return <Navigate to="/painel" replace />;
 
   const passou = dia.dia < HOJE;
-  const itens = atendimentosDoDia(dia);
+  const itens = daMinhaAgenda(atendimentosDoDia(dia));
   const livres = dia.fechado ? 0 : dia.total - dia.ocupados;
   const livre = passou ? undefined : primeiroLivre(dia);
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;

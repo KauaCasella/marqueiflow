@@ -9,6 +9,13 @@ import { MenuNovo } from "@/presentation/components/agenda/MenuNovo";
 import { MesCalendario } from "@/presentation/components/agenda/MesCalendario";
 import { MesSemanas } from "@/presentation/components/agenda/MesSemanas";
 import { MES_RESUMO, MES_TITULO } from "@/presentation/components/agenda/calendarioExemplo";
+import { ehDono, parteDoProfissional } from "@/presentation/utils/minhaAgenda";
+
+// Profissional: a parte dele dos números do mês (exemplo; a API manda os dele).
+const resumoDoMes = () =>
+  ehDono()
+    ? MES_RESUMO
+    : `${parteDoProfissional(112)} atendimentos · R$ ${parteDoProfissional(6240).toLocaleString("pt-BR")} previstos`;
 
 export default function MesPage() {
   const [params] = useSearchParams();
@@ -22,7 +29,7 @@ export default function MesPage() {
         setas={{ rotulo: "mês", temAnterior: false, temProxima: false }}
       />
       <VisaoAgenda ativa="mes" modo={calendario ? "calendario" : "lista"} />
-      <p className="semana-texto-2">{MES_RESUMO}</p>
+      <p className="semana-texto-2">{resumoDoMes()}</p>
 
       {calendario ? <MesCalendario ano={MES_TITULO.ano} mes={MES_TITULO.mes} /> : <MesSemanas />}
 

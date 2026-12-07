@@ -63,7 +63,9 @@ export function AgendaGrade({
   onAbrir,
   className,
 }) {
-  const { situacaoDe } = useSituacao();
+  const { situacaoDe, confirmacaoDe } = useSituacao();
+  // Horário cancelado sai da grade (volta a ficar livre).
+  const naAgenda = (eventos) => eventos.filter((e) => confirmacaoDe(e) !== CONFIRMACAO.CANCELADO);
   // A grade vai até a hora cheia depois do último atendimento, para nenhum bloco passar do fim.
   const ultimoFim = Math.max(
     0,
@@ -134,7 +136,7 @@ export function AgendaGrade({
                   {pausa && variante === "semana" && (
                     <div className="grade-pausa" style={estiloPausa} aria-hidden="true" />
                   )}
-                  {emFaixas(c.eventos).map((e, ei) => {
+                  {emFaixas(naAgenda(c.eventos)).map((e, ei) => {
                     const longo = e.duracao >= 45;
                     const situacao = situacaoDe(e);
                     return (
@@ -142,10 +144,11 @@ export function AgendaGrade({
                         key={e.id}
                         type="button"
                         onClick={() => onAbrir?.(e)}
-                        aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${e.status === CONFIRMACAO.AGUARDANDO_SINAL ? ", aguardando sinal" : ""}${DESCRICAO_SITUACAO[situacao] ?? ""}`}
+                        aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${confirmacaoDe(e) === CONFIRMACAO.AGUARDANDO_SINAL ? ", aguardando sinal" : ""}${DESCRICAO_SITUACAO[situacao] ?? ""}`}
                         className={cn(
                           "grade-bloco",
-                          e.status === CONFIRMACAO.AGUARDANDO_SINAL && "grade-bloco-aguardando",
+                          confirmacaoDe(e) === CONFIRMACAO.AGUARDANDO_SINAL &&
+                            "grade-bloco-aguardando",
                           situacao !== ATENDIMENTO.A_ATENDER && `grade-bloco-${situacao}`,
                           longo && "grade-bloco-longo",
                         )}

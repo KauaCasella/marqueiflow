@@ -19,6 +19,8 @@ import {
   semanaEmCalendario,
 } from "@/presentation/components/agenda/calendarioExemplo";
 import { cn } from "@/presentation/utils/cn";
+import { atendimentosDoDia } from "@/presentation/components/agenda/semanasExemplo";
+import { daMinhaAgenda, ehDono, resumoDe } from "@/presentation/utils/minhaAgenda";
 
 const ATUAL = 1;
 
@@ -35,6 +37,20 @@ export default function SemanaPage() {
   const [indice, setIndice] = useState(ATUAL);
   const [aberto, setAberto] = useState(null);
   const semana = SEMANAS[indice];
+  const colunas = semanaEmCalendario(indice).map((d) => ({
+    ...d,
+    eventos: daMinhaAgenda(d.eventos),
+  }));
+  // Profissional: cada dia com só os atendimentos dele (sem o aviso de lotado do negócio).
+  const dias = ehDono()
+    ? semana.dias
+    : semana.dias.map((d) =>
+        d.fechado
+          ? d
+          : { ...d, ocupados: daMinhaAgenda(atendimentosDoDia(d)).length, aviso: undefined },
+      );
+  let resumo = calendario && indice === ATUAL ? SEMANA_RESUMO : semana.resumo;
+  if (!ehDono()) resumo = resumoDe(colunas.flatMap((d) => d.eventos));
 
   return (
     <PainelLayout aba="agenda" calendario className="semana-painel-layout agenda-painel-layout">
@@ -52,9 +68,7 @@ export default function SemanaPage() {
 
       <VisaoAgenda ativa="semana" modo={calendario ? "calendario" : "lista"} />
 
-      <p className="semana-texto-2">
-        {calendario && indice === ATUAL ? SEMANA_RESUMO : semana.resumo}
-      </p>
+      <p className="semana-texto-2">{resumo}</p>
 
       {calendario ? (
         <AgendaGrade
@@ -63,7 +77,7 @@ export default function SemanaPage() {
           agora={indice === ATUAL ? AGORA : undefined}
           agoraNaColuna={0}
           onAbrir={(e) => setAberto(paraDetalhes(e))}
-          colunas={semanaEmCalendario(indice).map((d) => ({
+          colunas={colunas.map((d) => ({
             id: d.id,
             rotulo: `${d.nome}, ${d.dia}`,
             fechado: d.fechado,
@@ -77,7 +91,7 @@ export default function SemanaPage() {
           }))}
         />
       ) : (
-        <SemanaDias dias={semana.dias} />
+        <SemanaDias dias={dias} />
       )}
 
       <MenuNovo />

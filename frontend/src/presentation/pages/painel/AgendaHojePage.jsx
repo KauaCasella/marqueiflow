@@ -26,12 +26,7 @@ import {
 } from "@/presentation/components/agenda/calendarioExemplo";
 import { PARA_ENVIAR } from "@/presentation/components/whatsapp/whatsappExemplo";
 import { useComputador } from "@/presentation/utils/useComputador";
-import { PAPEL } from "@/domain/papeis";
-import { papelAtual } from "@/infrastructure/api/marqueiflow";
-
-// Na demonstração, quem entra como profissional da equipe é o Lucas (/entrar?como=profissional).
-// TODO(AG-01): o id vem de GET /eu e a API já devolve só os atendimentos dele.
-const EU_PROFISSIONAL = "lucas";
+import { EU_PROFISSIONAL, daMinhaAgenda, ehDono, resumoDe } from "@/presentation/utils/minhaAgenda";
 import whatsappIcon from "@/presentation/assets/icons/whatsapp-18-verde.svg";
 import setaLaranja from "@/presentation/assets/icons/seta-direita-14-laranja-fina.svg";
 import { linkDaPagina } from "@/domain/linkPublico";
@@ -53,7 +48,7 @@ const PROXIMO = {
 function AvisoParaEnviar() {
   const n = PARA_ENVIAR.length;
   // O WhatsApp é só do dono.
-  if (n === 0 || papelAtual() !== PAPEL.DONO) return null;
+  if (n === 0 || !ehDono()) return null;
   return (
     <Link to="/painel/whatsapp" className="agenda-hoje-enviar">
       <img src={whatsappIcon} alt="" width={18} height={18} />
@@ -78,6 +73,7 @@ const MAIS_TARDE = [
   {
     hora: "17:00",
     cliente: "Marcos Lima",
+    prof: "lucas",
     servico: "Corte · 30 min",
     status: CONFIRMACAO.AGUARDANDO_SINAL,
     detalhes: {
@@ -91,6 +87,7 @@ const MAIS_TARDE = [
   {
     hora: "18:00",
     cliente: "Pedro Alves",
+    prof: "bruno",
     servico: "Barba · 20 min",
     status: CONFIRMACAO.CONFIRMADO,
     detalhes: {
@@ -103,6 +100,7 @@ const MAIS_TARDE = [
   {
     hora: "18:30",
     cliente: "João Souza",
+    prof: "lucas",
     servico: "Corte + barba · 50 min",
     status: CONFIRMACAO.CONFIRMADO,
     detalhes: {
@@ -154,7 +152,9 @@ export default function AgendaHojePage() {
         <AgendaVazia />
       ) : calendario ? (
         <>
-          <p className="agenda-hoje-texto-2">{DIA_RESUMO}</p>
+          <p className="agenda-hoje-texto-2">
+            {ehDono() ? DIA_RESUMO : resumoDe(daMinhaAgenda(DIA_HOJE), { sinais: true })}
+          </p>
           <AvisoParaEnviar />
           <AgendaGrade
             variante="dia"
@@ -163,9 +163,7 @@ export default function AgendaHojePage() {
             onAbrir={(e) => setAberto(paraDetalhes(e))}
             colunas={
               computador
-                ? PROFISSIONAIS.filter(
-                    (p) => papelAtual() === PAPEL.DONO || p.id === EU_PROFISSIONAL,
-                  ).map((p) => ({
+                ? PROFISSIONAIS.filter((p) => ehDono() || p.id === EU_PROFISSIONAL).map((p) => ({
                     id: p.id,
                     rotulo: p.nome,
                     cabecalho: (
@@ -180,10 +178,7 @@ export default function AgendaHojePage() {
                     {
                       id: "hoje",
                       rotulo: "Hoje",
-                      eventos:
-                        papelAtual() === PAPEL.DONO
-                          ? DIA_HOJE
-                          : DIA_HOJE.filter((e) => e.prof === EU_PROFISSIONAL),
+                      eventos: daMinhaAgenda(DIA_HOJE),
                     },
                   ]
             }
@@ -192,21 +187,26 @@ export default function AgendaHojePage() {
       ) : (
         <>
           <p className="agenda-hoje-texto-2">
-            6 atendimentos · R$ 340 previstos · 1 sinal pendente
+            {ehDono()
+              ? "6 atendimentos · R$ 340 previstos · 1 sinal pendente"
+              : resumoDe(daMinhaAgenda(MAIS_TARDE), { sinais: true })}
           </p>
           <AvisoParaEnviar />
 
           <div className="agenda-hoje-colunas">
-            <div className="agenda-hoje-lateral">
-              <ProximoAtendimento
-                quando="em 25 min"
-                hora="16:30"
-                cliente="Lucas Andrade"
-                detalhe="Corte + barba · sinal pago"
-                onLembrete={() => setLembrando(true)}
-                onDetalhes={() => setAberto(PROXIMO)}
-              />
-            </div>
+            {/* O próximo do exemplo (Lucas Andrade, 16:30) é do Rafa: o profissional não vê. */}
+            {ehDono() && (
+              <div className="agenda-hoje-lateral">
+                <ProximoAtendimento
+                  quando="em 25 min"
+                  hora="16:30"
+                  cliente="Lucas Andrade"
+                  detalhe="Corte + barba · sinal pago"
+                  onLembrete={() => setLembrando(true)}
+                  onDetalhes={() => setAberto(PROXIMO)}
+                />
+              </div>
+            )}
 
             <section className="agenda-hoje-secao">
               <div className="agenda-hoje-cabecalho">
@@ -216,7 +216,7 @@ export default function AgendaHojePage() {
                 </Link>
               </div>
               <AgendaDoDia
-                itens={MAIS_TARDE}
+                itens={daMinhaAgenda(MAIS_TARDE)}
                 onAbrir={(item) => setAberto(paraDetalhes(item))}
                 onMarcar={(item) => setNovoEm(item.hora)}
               />

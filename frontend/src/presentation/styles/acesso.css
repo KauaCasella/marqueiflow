@@ -154,6 +154,21 @@
   text-decoration-line: underline;
 }
 
+/* Área de toque maior para o link no meio da frase (o texto continua do mesmo tamanho). */
+.auth-layout-link-3 {
+  position: relative;
+}
+
+.auth-layout-link-3::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 32px;
+  transform: translateY(-50%);
+}
+
 /* ---------- components/cadastro/CadastroLayout.jsx ---------- */
 .cadastro-layout {
   margin-inline: auto;

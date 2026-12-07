@@ -1,5 +1,6 @@
 // 10d — Mês em lista: a ocupação de cada semana (só a tela; exemplos do Figma).
 // Tocar numa semana abre a Semana (só há exemplos de 2 a 22 de novembro).
+import { ehDono, parteDoProfissional } from "@/presentation/utils/minhaAgenda";
 import { Link } from "react-router";
 import { ListGroup } from "@/presentation/components/ui/ListGroup";
 import { cn } from "@/presentation/utils/cn";
@@ -9,7 +10,13 @@ import { MES_SEMANAS } from "./calendarioExemplo";
 export function MesSemanas() {
   return (
     <ListGroup dividerClassName="mes-semanas-divisoria" className="mes-semanas mov-lista">
-      {MES_SEMANAS.map((s) => {
+      {MES_SEMANAS.map((semana) => {
+        // Profissional: a parte dele dos horários ocupados.
+        const s = {
+          ...semana,
+          ocupados: parteDoProfissional(semana.ocupados),
+          valor: ehDono() ? semana.valor : undefined,
+        };
         const vazia = s.ocupados === 0;
         return (
           <Link key={s.id} to="/painel/semana" className="mes-semanas-linha">
