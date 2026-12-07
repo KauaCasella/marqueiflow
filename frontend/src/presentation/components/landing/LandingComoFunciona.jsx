@@ -12,7 +12,7 @@ const PASSOS = [
   },
   {
     titulo: "Eles marcam sozinhos",
-    texto: "Só aparecem horários livres. Você recebe o aviso e o lembrete sai sozinho.",
+    texto: "Só aparecem horários livres. Você recebe o aviso e o lembrete já vem escrito.",
   },
 ];
 

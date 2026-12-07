@@ -35,7 +35,7 @@ function IlustracaoWhatsApp() {
           <img src={checkDuploIcon} alt="" width={16} height={16} />
         </p>
       </div>
-      <span className="landing-ilus-enviado">Enviado sozinho · 1 dia antes</span>
+      <span className="landing-ilus-enviado">Pronto para enviar · 1 dia antes</span>
     </div>
   );
 }
@@ -144,9 +144,9 @@ const FUNCIONALIDADES = [
   },
   {
     rotulo: "Lembrete no WhatsApp",
-    titulo: "O WhatsApp avisa por você",
+    titulo: "O lembrete já vem escrito",
     texto:
-      "Confirmação ao marcar e lembrete 1 dia antes, no WhatsApp do cliente. Menos faltas sem você mandar nada.",
+      "Confirmação e lembrete prontos, com o horário e o link para remarcar. Um toque e sai do seu WhatsApp. Menos faltas sem digitar nada.",
     Ilustracao: IlustracaoWhatsApp,
   },
   {

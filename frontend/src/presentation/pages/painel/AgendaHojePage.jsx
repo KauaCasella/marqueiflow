@@ -24,7 +24,10 @@ import {
   PAUSA,
   PROFISSIONAIS,
 } from "@/presentation/components/agenda/calendarioExemplo";
+import { PARA_ENVIAR } from "@/presentation/components/whatsapp/whatsappExemplo";
 import { useComputador } from "@/presentation/utils/useComputador";
+import whatsappIcon from "@/presentation/assets/icons/whatsapp-18-verde.svg";
+import setaLaranja from "@/presentation/assets/icons/seta-direita-14-laranja-fina.svg";
 import { linkDaPagina } from "@/domain/linkPublico";
 
 // Exemplo até existir back-end.
@@ -38,6 +41,24 @@ const PROXIMO = {
   valor: "R$ 60",
   sinal: "R$ 18 · recebido",
 };
+
+/** WA-01: mensagens prontas que faltam enviar hoje (confirmações e lembretes). Leva à aba WhatsApp. */
+function AvisoParaEnviar() {
+  const n = PARA_ENVIAR.length;
+  if (n === 0) return null;
+  return (
+    <Link to="/painel/whatsapp" className="agenda-hoje-enviar">
+      <img src={whatsappIcon} alt="" width={18} height={18} />
+      <span className="agenda-hoje-enviar-texto">
+        {n} {n === 1 ? "mensagem pronta" : "mensagens prontas"} para enviar hoje
+      </span>
+      <span className="agenda-hoje-enviar-ver">
+        Ver
+        <img src={setaLaranja} alt="" width={14} height={14} />
+      </span>
+    </Link>
+  );
+}
 
 // Mensagem do lembrete (modal P3).
 const LEMBRETE = [
@@ -126,6 +147,7 @@ export default function AgendaHojePage() {
       ) : calendario ? (
         <>
           <p className="agenda-hoje-texto-2">{DIA_RESUMO}</p>
+          <AvisoParaEnviar />
           <AgendaGrade
             variante="dia"
             agora={AGORA}
@@ -153,6 +175,7 @@ export default function AgendaHojePage() {
           <p className="agenda-hoje-texto-2">
             6 atendimentos · R$ 340 previstos · 1 sinal pendente
           </p>
+          <AvisoParaEnviar />
 
           <div className="agenda-hoje-colunas">
             <div className="agenda-hoje-lateral">
@@ -199,6 +222,7 @@ export default function AgendaHojePage() {
         open={lembrando}
         onClose={() => setLembrando(false)}
         cliente="Lucas"
+        telefone="5519987654321"
         mensagem={LEMBRETE}
       />
       <NovoAgendamentoSheet

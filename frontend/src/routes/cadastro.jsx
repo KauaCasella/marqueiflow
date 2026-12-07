@@ -27,7 +27,7 @@ export const cadastroRoutes = [
     path: "/cadastro/:passo",
     element: <CadastroPassoPage />,
     handle: { titulo: "Cadastro", logoInicio: true },
-  }, // ONB 1/8 … 8/8 (7?estado=conectado)
+  }, // ONB 1/8 … 8/8
   {
     path: "/cadastro/servicos/novo",
     element: <CadastroNovoServicoPage />,

@@ -1,13 +1,10 @@
-// Dados de exemplo das telas do WhatsApp (Figma · 5 · WhatsApp, 17 a 17g). Fase só de front:
-// tudo fixo aqui até o back-end mandar o número conectado, as mensagens e as faturas de verdade.
+// Dados de exemplo das telas do WhatsApp (Figma · 5 · WhatsApp). Fase só de front: tudo fixo aqui
+// até o back-end mandar as mensagens de verdade. CONVERSAS, INCLUSO_AUTOMACOES, USO_DO_MES e
+// FATURAS são das telas de conexão e do extra, guardadas para o plano pago (fora das rotas hoje).
 import calendarioCheck from "@/presentation/assets/icons/calendario-check-20.svg";
-import calendarioCheckClaro from "@/presentation/assets/icons/calendario-check-20-claro.svg";
 import sino from "@/presentation/assets/icons/sino-20-escuro.svg";
-import sinoClaro from "@/presentation/assets/icons/sino-20-claro.svg";
-import enviar from "@/presentation/assets/icons/enviar-20.svg";
-import enviarClaro from "@/presentation/assets/icons/enviar-20-claro.svg";
-import resposta from "@/presentation/assets/icons/resposta-20.svg";
-import respostaClaro from "@/presentation/assets/icons/resposta-20-claro.svg";
+import trocar from "@/presentation/assets/icons/trocar-18.svg";
+import cancelado from "@/presentation/assets/icons/cancelado-18.svg";
 import { linkDaPagina } from "@/domain/linkPublico";
 
 export const NEGOCIO = { nome: "Rafa Barber", telefone: "(19) 9 8123-4567", iniciais: "RB" };
@@ -37,36 +34,27 @@ export const VARIAVEIS = [
 ];
 
 /**
- * As 4 mensagens automáticas (17 e 17b). O texto do lembrete é o do Figma 17c; os outros seguem
- * as conversas de exemplo do 17a. "opcoes" = pílulas de "Quando enviar" (só o lembrete tem no Figma).
+ * Os 4 modelos de mensagem (decisão de 7/12/2026: envio pelo link wa.me, sem conectar o número).
+ * O MarqueiFlow escreve a mensagem com os dados do agendamento e põe em "Para enviar"; o
+ * profissional toca em Enviar e ela abre pronta no WhatsApp dele.
+ * "opcoes" = pílulas de "Quando aparecer para enviar" (só o lembrete tem).
  */
 export const MENSAGENS = [
   {
     id: "confirmacao",
     titulo: "Confirmação do agendamento",
-    quando: "Logo depois que o cliente marca",
+    quando: "Quando um cliente marca",
     icone: calendarioCheck,
-    iconeClaro: calendarioCheckClaro,
-    descricao: "Enviado automaticamente assim que o cliente marca um horário.",
+    descricao: "Aparece em “Para enviar” quando um cliente marca um horário.",
     texto:
       "Agendamento confirmado! {serviço} com {profissional}, {data} às {horário}. Para remarcar: {link}",
   },
   {
-    id: "presenca",
-    titulo: "Pedido de confirmação de presença",
-    quando: "1 dia antes, às 10:00",
-    icone: sino,
-    iconeClaro: sinoClaro,
-    descricao: "Enviado automaticamente no dia anterior ao horário marcado.",
-    texto: "Confirma sua presença? {serviço} amanhã às {horário}. Responda SIM para confirmar.",
-  },
-  {
     id: "lembrete",
     titulo: "Lembrete do horário",
-    quando: "2 horas antes",
-    icone: enviar,
-    iconeClaro: enviarClaro,
-    descricao: "Enviado automaticamente para o cliente antes do horário marcado.",
+    quando: "No dia, 2 h antes",
+    icone: sino,
+    descricao: "Aparece em “Para enviar” antes do horário marcado.",
     opcoes: [
       { value: "30min", label: "30 min antes" },
       { value: "1h", label: "1 h antes" },
@@ -75,18 +63,87 @@ export const MENSAGENS = [
     ],
     opcaoPadrao: "2h",
     texto:
-      "Oi, {nome}! Passando para lembrar do seu horário hoje às {horário}: {serviço} com {profissional}. Se precisar remarcar, é só tocar aqui: {link}",
+      "Oi, {nome}! Passando para lembrar do seu horário {data} às {horário}: {serviço} com {profissional}. Se precisar remarcar, é só tocar aqui: {link}",
   },
   {
-    id: "resposta",
-    titulo: "Resposta à confirmação",
-    quando: "Quando o cliente responde “SIM”",
-    icone: resposta,
-    iconeClaro: respostaClaro,
-    descricao: "Enviado automaticamente quando o cliente responde SIM ao pedido de confirmação.",
-    texto: "Presença confirmada! Até amanhã.",
+    id: "remarcacao",
+    titulo: "Aviso de remarcação",
+    quando: "Quando um horário muda",
+    icone: trocar,
+    descricao: "Aparece em “Para enviar” quando um horário é remarcado.",
+    texto:
+      "Oi, {nome}! Seu horário mudou: {serviço} com {profissional}, {data} às {horário}. Qualquer coisa: {link}",
+  },
+  {
+    id: "cancelamento",
+    titulo: "Aviso de cancelamento",
+    quando: "Quando um horário é cancelado",
+    icone: cancelado,
+    descricao: "Aparece em “Para enviar” quando um horário é cancelado.",
+    texto:
+      "Oi, {nome}. Seu horário de {serviço} {data} às {horário} foi cancelado. Para marcar outro: {link}",
   },
 ];
+
+/** Troca {variáveis} pelos valores (os que faltam ficam como estão). */
+export const preencherMensagem = (texto, valores) =>
+  texto.replace(/\{([^{}]+)\}/g, (v, nome) => valores[nome] ?? v);
+
+/**
+ * "Para enviar" de hoje (exemplo): o que o MarqueiFlow já escreveu e falta o profissional mandar.
+ * telefone: só números, com DDI (vai no link wa.me).
+ */
+export const PARA_ENVIAR = [
+  {
+    id: "confirmacao-pedro",
+    tipo: "confirmacao",
+    cliente: "Pedro Alves",
+    telefone: "5519991112222",
+    detalhe: "Marcou ter 10/11, 17:30 · Corte",
+    valores: {
+      nome: "Pedro",
+      serviço: "Corte",
+      profissional: "Rafa",
+      data: "ter, 10/11",
+      horário: "17:30",
+      link: linkDaPagina("a/b7k2"),
+    },
+  },
+  {
+    id: "lembrete-lucas",
+    tipo: "lembrete",
+    cliente: "Lucas Andrade",
+    telefone: "5519987654321",
+    detalhe: "Hoje, 16:30 · Corte + barba",
+    valores: {
+      nome: "Lucas",
+      serviço: "Corte + barba",
+      profissional: "Rafa",
+      data: "hoje",
+      horário: "16:30",
+      link: linkDaPagina("a/f20c"),
+    },
+  },
+  {
+    id: "lembrete-marcos",
+    tipo: "lembrete",
+    cliente: "Marcos Lima",
+    telefone: "5519981234567",
+    detalhe: "Hoje, 17:00 · Corte",
+    valores: {
+      nome: "Marcos",
+      serviço: "Corte",
+      profissional: "Rafa",
+      data: "hoje",
+      horário: "17:00",
+      link: linkDaPagina("a/c91d"),
+    },
+  },
+];
+
+/** Link do WhatsApp com a mensagem pronta para o número do cliente. */
+export const linkWhatsApp = (telefone, texto) =>
+  `https://wa.me/${telefone}?text=${encodeURIComponent(texto)}`;
 
 /** Conversas de exemplo do 17a: lado "cliente" (branco) ou "negocio" (verde). */
 export const CONVERSAS = [

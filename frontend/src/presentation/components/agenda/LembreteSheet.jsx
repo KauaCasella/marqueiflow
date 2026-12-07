@@ -1,4 +1,5 @@
-// AG-01 — Modal P3 · Enviar lembrete (só a tela; mensagem de exemplo do Figma)
+// AG-01 — Modal P3 · Enviar lembrete (só a tela; mensagem de exemplo do Figma).
+// Também é a folha do "Enviar" da aba WhatsApp (confirmação, remarcação, cancelamento).
 import { useState } from "react";
 import { BottomSheet } from "@/presentation/components/ui/BottomSheet";
 import { Button } from "@/presentation/components/ui/Button";
@@ -7,9 +8,19 @@ import lapisIcon from "@/presentation/assets/icons/lapis-16-laranja.svg";
 /**
  * Mostra a mensagem do lembrete como vai aparecer no WhatsApp e abre o app com ela pronta.
  * cliente: primeiro nome; mensagem: texto do lembrete.
+ * titulo: troca o "Lembrete para {cliente}". telefone: só números com DDI; sem ele, o WhatsApp
+ * abre pedindo para escolher a conversa. onEnviado: chamado depois de abrir o WhatsApp.
  * "Editar mensagem" troca o balão por um campo; ao fechar, volta para a mensagem original.
  */
-export function LembreteSheet({ open, onClose, cliente, mensagem }) {
+export function LembreteSheet({
+  open,
+  onClose,
+  cliente,
+  mensagem,
+  titulo,
+  telefone = "",
+  onEnviado,
+}) {
   const [texto, setTexto] = useState(mensagem);
   const [editando, setEditando] = useState(false);
 
@@ -20,7 +31,12 @@ export function LembreteSheet({ open, onClose, cliente, mensagem }) {
   };
 
   const abrirWhatsApp = () => {
-    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    window.open(
+      `https://wa.me/${telefone}?text=${encodeURIComponent(texto)}`,
+      "_blank",
+      "noopener",
+    );
+    onEnviado?.();
     fechar();
   };
 
@@ -28,7 +44,7 @@ export function LembreteSheet({ open, onClose, cliente, mensagem }) {
     <BottomSheet
       open={open}
       onClose={fechar}
-      title={`Lembrete para ${cliente}`}
+      title={titulo ?? `Lembrete para ${cliente}`}
       description="A mensagem abre pronta no seu WhatsApp. É só enviar."
     >
       <div className="lembrete-bloco">

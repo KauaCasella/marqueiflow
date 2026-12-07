@@ -1,4 +1,5 @@
-// 17c — WhatsApp · Editar mensagem automática (/painel/whatsapp/mensagens/:id). Só a tela.
+// 17c — WhatsApp · Editar modelo de mensagem (/painel/whatsapp/mensagens/:id). Só a tela.
+// O texto é o que abre pronto no WhatsApp ao tocar em "Enviar" (envio pelo link wa.me).
 // As variáveis ({nome}, {horário}...) aparecem em laranja dentro da caixa: o texto colorido fica
 // atrás de um campo transparente que recebe a digitação. A prévia troca as variáveis por um exemplo.
 import { useRef, useState } from "react";
@@ -14,7 +15,7 @@ import checksBranco from "@/presentation/assets/icons/check-duplo-14-branco.svg"
 import checksVerde from "@/presentation/assets/icons/check-duplo-14-verde.svg";
 
 const LIMITE = 500;
-const VOLTAR = "/painel/whatsapp?estado=conectado";
+const VOLTAR = "/painel/whatsapp";
 const PADRAO_VARIAVEL = /(\{[^{}]+\})/g;
 const EH_VARIAVEL = /^\{[^{}]+\}$/;
 
@@ -76,9 +77,9 @@ export default function WhatsAppMensagemPage() {
     >
       {mensagem.opcoes && (
         <fieldset className="grupo-escolha">
-          <legend className="grupo-escolha-rotulo">Quando enviar</legend>
+          <legend className="grupo-escolha-rotulo">Quando aparecer para enviar</legend>
           <ChoiceChips
-            label="Quando enviar"
+            label="Quando aparecer para enviar"
             options={mensagem.opcoes}
             value={quando}
             onChange={setQuando}

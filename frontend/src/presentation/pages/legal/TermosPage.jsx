@@ -27,7 +27,7 @@ const SECOES = [
   {
     titulo: "Mensagens pelo WhatsApp",
     texto:
-      "Quando o profissional conecta o WhatsApp dele, o MarqueiFlow envia em nome dele confirmações, lembretes e avisos de alteração ou cancelamento dos agendamentos. Só mensagens de agendamento, nunca propaganda. O WhatsApp pode limitar ou bloquear números que mandam mensagens automáticas, e o MarqueiFlow não responde por isso. O profissional é responsável pelos dados dos seus clientes e por ter a permissão deles para receber essas mensagens, e pode desconectar quando quiser. Quem agenda pode pedir ao profissional para não receber mais as mensagens.",
+      "O MarqueiFlow escreve confirmações, lembretes e avisos de alteração ou cancelamento dos agendamentos, e o profissional envia do WhatsApp dele. O MarqueiFlow não envia mensagens e não se conecta ao WhatsApp de ninguém. Só mensagens de agendamento, nunca propaganda. O profissional é responsável pelo que envia, pelos dados dos seus clientes e por ter a permissão deles para receber essas mensagens. Quem agenda pode pedir ao profissional para não receber mais as mensagens.",
   },
   {
     titulo: "Uso proibido",

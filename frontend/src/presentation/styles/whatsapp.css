@@ -431,6 +431,55 @@
   opacity: 1;
 }
 
+/* ---------- WA-01: "Para enviar hoje" (mensagens prontas pelo link wa.me) ---------- */
+.whatsapp-titulo-linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.whatsapp-contagem {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.whatsapp-enviar {
+  display: inline-flex;
+  min-height: 36px;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  padding-inline: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-surface);
+  transition: transform 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.whatsapp-enviar:active {
+  transform: scale(0.97);
+}
+
+.whatsapp-enviar:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.whatsapp-enviada {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
 /* ---------- 17a / 17f: abas Visão geral e Tutorial ---------- */
 .whatsapp-abas {
   flex-shrink: 0;

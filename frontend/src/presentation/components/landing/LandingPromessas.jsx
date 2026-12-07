@@ -2,7 +2,7 @@ const PROMESSAS = [
   { destaque: "24h", texto: "sua agenda aberta, até de madrugada" },
   { destaque: "Sem app", texto: "o cliente só abre o link e marca" },
   { destaque: "Pix", texto: "o sinal cai direto na sua conta" },
-  { destaque: "WhatsApp", texto: "lembrete sai sozinho, 1 dia antes" },
+  { destaque: "WhatsApp", texto: "lembrete pronto, é só tocar em enviar" },
 ];
 
 /**

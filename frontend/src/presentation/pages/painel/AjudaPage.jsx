@@ -36,9 +36,9 @@ const DUVIDAS = [
   },
   {
     id: "whatsapp",
-    pergunta: "O que acontece se eu desconectar o WhatsApp?",
+    pergunta: "Preciso conectar meu WhatsApp?",
     resposta:
-      "As mensagens automáticas (confirmação e lembrete) param de sair. A agenda e o seu link continuam funcionando.",
+      "Não. As mensagens ficam prontas na aba WhatsApp: você toca em Enviar e ela abre no seu WhatsApp, na conversa do cliente. O envio automático vai chegar num plano pago.",
   },
   {
     id: "plano",
