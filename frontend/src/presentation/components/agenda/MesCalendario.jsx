@@ -1,6 +1,7 @@
 // 10c — Mês em calendário (só a tela; exemplos do Figma).
 // Celular: cada dia com pontinhos (1 a 3, laranja quando quase lotado) e, embaixo, o dia escolhido.
 // Computador: cada dia com "N atendimentos" e uma barrinha de ocupação.
+import { parteDoProfissional } from "@/presentation/utils/minhaAgenda";
 import { useState } from "react";
 import { Link } from "react-router";
 import { cn } from "@/presentation/utils/cn";
@@ -44,7 +45,7 @@ const paraODia = (data) => {
 
 export function MesCalendario({ ano, mes }) {
   const [escolhido, setEscolhido] = useState(HOJE_DATA);
-  const qtdEscolhido = atendimentosNoDia(escolhido);
+  const qtdEscolhido = parteDoProfissional(atendimentosNoDia(escolhido));
   const linkEscolhido = paraODia(escolhido);
 
   return (
@@ -61,7 +62,7 @@ export function MesCalendario({ ano, mes }) {
           <div key={si} className="mes-calendario-semana" role="row">
             {semana.map((data) => {
               const doMes = data.getMonth() === mes;
-              const qtd = atendimentosNoDia(data);
+              const qtd = parteDoProfissional(atendimentosNoDia(data));
               const fechado = qtd === null;
               const passou = data < HOJE_DATA;
               const hoje = mesmoDia(data, HOJE_DATA);

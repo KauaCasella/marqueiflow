@@ -11,10 +11,11 @@ import instagramIcon from "@/presentation/assets/icons/instagram-18.svg";
 import statusIcon from "@/presentation/assets/icons/status-18.svg";
 import respostaIcon from "@/presentation/assets/icons/resposta-18.svg";
 import qrIcon from "@/presentation/assets/icons/qr-18.svg";
+import { DOMINIO_DO_SITE, urlDaPagina } from "@/domain/linkPublico";
 
 // Exemplo até existir back-end.
 const SLUG = "rafabarber";
-const LINK = `https://marqueiflow.com.br/${SLUG}`;
+const LINK = urlDaPagina(SLUG);
 
 const LUGARES = [
   {
@@ -83,7 +84,7 @@ export function CompartilharSheet({ open, onClose }) {
       >
         <div className="compartilhar-link">
           <p className="compartilhar-link-texto">
-            marqueiflow.com.br/<strong>{SLUG}</strong>
+            {DOMINIO_DO_SITE}/<strong>{SLUG}</strong>
           </p>
           <button
             type="button"

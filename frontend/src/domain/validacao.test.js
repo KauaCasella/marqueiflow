@@ -133,7 +133,7 @@ describe("Datas e horários", () => {
 
 describe("Link e Instagram", () => {
   it("link da página", () => {
-    expect(linkValido("marqueiflow.com.br/rafabarber")).toBe(true);
+    expect(linkValido("marqueiflow-three.vercel.app/rafabarber")).toBe(true);
     expect(linkValido("rafa-barber")).toBe(true);
     expect(linkValido("ra")).toBe(false);
     expect(linkValido("rafa barber")).toBe(false);

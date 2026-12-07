@@ -1,5 +1,6 @@
 // Semanas e dias de exemplo (Figma · Semana) até existir back-end.
 // Usados na Semana (AG-03) e na tela de um dia (AG-04).
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 const NOMES = {
   seg: "Segunda",
@@ -104,7 +105,11 @@ export function atendimentosDoDia(d) {
       hora: hora(i),
       cliente: CLIENTES[n % CLIENTES.length],
       servico: servico.nome,
-      status: faltou ? "faltou" : pendente ? "aguardando-sinal" : "confirmado",
+      status: faltou
+        ? ATENDIMENTO.FALTOU
+        : pendente
+          ? CONFIRMACAO.AGUARDANDO_SINAL
+          : CONFIRMACAO.CONFIRMADO,
       detalhes: {
         contato: `(19) 9 8${String(100 + n * 37).slice(-3)}-${String(4000 + n * 113).slice(-4)} · ${(n % 9) + 1}ª visita`,
         horario: `${d.nome}, ${hora(i)}`,

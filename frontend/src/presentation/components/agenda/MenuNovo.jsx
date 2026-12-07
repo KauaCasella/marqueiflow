@@ -154,6 +154,7 @@ export function MenuNovo({ destacar = false }) {
           aria-label={aberto ? "Fechar menu" : "Criar"}
           aria-expanded={aberto}
           aria-controls={aberto ? "menu-novo-itens" : undefined}
+          data-tour="criar"
           onClick={() => (aberto ? fechar() : abrir())}
           className={cn("menu-novo-botao", destacar && "mov-pulso")}
         >

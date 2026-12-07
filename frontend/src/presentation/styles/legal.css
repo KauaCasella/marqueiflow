@@ -90,6 +90,20 @@
   color: var(--color-ink-2);
 }
 
+/* No computador (Figma 15 e 16 · Desktop): coluna de texto de 720px, abaixo da barra do cliente. */
+@media (min-width: 1024px) {
+  .legal-layout {
+    max-width: 768px;
+    padding-top: 40px;
+  }
+
+  .legal-layout-conteudo {
+    gap: 20px;
+    padding-top: 16px;
+    padding-bottom: 56px;
+  }
+}
+
 /* ---------- components/legal/LinksLegais.jsx ---------- */
 .links-legais {
   display: flex;

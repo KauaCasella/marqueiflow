@@ -1496,6 +1496,21 @@
   text-underline-offset: 2px;
 }
 
+/* Área de toque maior para o link no meio da frase (o texto continua do mesmo tamanho). */
+.landing-perguntas-email {
+  position: relative;
+}
+
+.landing-perguntas-email::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 32px;
+  transform: translateY(-50%);
+}
+
 .landing-perguntas-lista {
   display: flex;
   flex: 1;

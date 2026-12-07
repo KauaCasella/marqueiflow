@@ -2,9 +2,12 @@
 // Usada na tela Clientes e, no computador, ao lado dos detalhes de um cliente.
 // A busca filtra a lista pelo nome (sem ligar para acentos ou maiúsculas) ou pelo WhatsApp.
 // O filtro mostra todos, só os sumidos (mais de 30 dias sem vir) ou só os novos; vale junto com a busca.
+// A lista vem de application/clientes.js (hoje simulada): carregando, erro e vazio pelo EstadoDaTela.
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { CLIENTES } from "@/presentation/components/clientes/clientesExemplo";
+import { buscarClientes } from "@/application/clientes";
+import { useDados } from "@/application/useDados";
+import { EstadoDaTela } from "@/presentation/components/ui/EstadoDaTela";
 import { ChamarSumidosSheet } from "@/presentation/components/clientes/ChamarSumidosSheet";
 import { ListaClientes } from "@/presentation/components/clientes/ListaClientes";
 import { SegmentedControl } from "@/presentation/components/ui/SegmentedControl";
@@ -50,7 +53,10 @@ export function ColunaClientes() {
   const [busca, setBusca] = useState("");
   const campoBusca = useRef(null);
   const [chamando, setChamando] = useState(false);
-  const encontrados = buscar(CLIENTES.filter(FILTRAR[filtro]), busca);
+  const { dados: clientes, carregando, erro, recarregar } = useDados(buscarClientes);
+  const todos = clientes ?? [];
+  const sumidos = todos.filter(FILTRAR.sumidos).length;
+  const encontrados = buscar(todos.filter(FILTRAR[filtro]), busca);
 
   return (
     <>
@@ -88,29 +94,34 @@ export function ColunaClientes() {
         onChange={setFiltro}
       />
 
-      <section className="clientes-secao">
-        <div className="clientes-bloco">
-          <p className="clientes-texto-2">4 clientes não voltam há mais de 30 dias</p>
-          <p className="clientes-texto-3">Uma mensagem costuma trazer metade de volta.</p>
-        </div>
-        <button type="button" onClick={() => setChamando(true)} className="clientes-botao-2">
-          Chamar
-        </button>
-      </section>
-
-      {encontrados.length > 0 ? (
-        <ListaClientes
-          clientes={encontrados}
-          onAbrir={(c) => navigate(`/painel/clientes/${c.id}`)}
-        />
-      ) : (
-        <p className="clientes-texto-4">
-          {busca.trim() ? `Nenhum cliente encontrado para “${busca.trim()}”.` : VAZIO[filtro]}
-        </p>
+      {sumidos > 0 && (
+        <section className="clientes-secao">
+          <div className="clientes-bloco">
+            {/* TODO(CLT-01): o número de sumidos vem da API (aqui, o 4 do Figma, igual ao filtro). */}
+            <p className="clientes-texto-2">4 clientes não voltam há mais de 30 dias</p>
+            <p className="clientes-texto-3">Uma mensagem costuma trazer metade de volta.</p>
+          </div>
+          <button type="button" onClick={() => setChamando(true)} className="clientes-botao-2">
+            Chamar
+          </button>
+        </section>
       )}
-      <p className="clientes-texto-5" aria-live="polite">
-        {(busca.trim() || filtro !== "todos") && `${encontrados.length} clientes na lista`}
-      </p>
+
+      <EstadoDaTela carregando={carregando} erro={erro} onTentarDeNovo={recarregar} linhas={6}>
+        {encontrados.length > 0 ? (
+          <ListaClientes
+            clientes={encontrados}
+            onAbrir={(c) => navigate(`/painel/clientes/${c.id}`)}
+          />
+        ) : (
+          <p className="clientes-texto-4">
+            {busca.trim() ? `Nenhum cliente encontrado para “${busca.trim()}”.` : VAZIO[filtro]}
+          </p>
+        )}
+        <p className="clientes-texto-5" aria-live="polite">
+          {(busca.trim() || filtro !== "todos") && `${encontrados.length} clientes na lista`}
+        </p>
+      </EstadoDaTela>
       <ChamarSumidosSheet
         key={String(chamando)}
         open={chamando}

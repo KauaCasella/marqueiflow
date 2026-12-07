@@ -181,20 +181,25 @@
   padding-left: 14px;
 }
 
+/* O domínio encolhe com reticências; o nome do link (slug) aparece sempre inteiro. */
 .agenda-vazia-texto-2 {
+  display: flex;
   min-width: 0;
   flex: 1;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
 }
 
 .agenda-vazia-rotulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-ink-3);
 }
 
 .agenda-vazia-rotulo-2 {
+  flex-shrink: 0;
   font-weight: 600;
   color: var(--color-surface);
 }
@@ -1849,6 +1854,46 @@
   color: var(--color-ink-2);
 }
 
+/* WA-01: aviso das mensagens prontas para enviar hoje (leva à aba WhatsApp). */
+.agenda-hoje-enviar {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  padding: 10px 14px;
+  transition: transform 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.agenda-hoje-enviar:active {
+  transform: scale(0.98);
+}
+
+.agenda-hoje-enviar:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.agenda-hoje-enviar-texto {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.agenda-hoje-enviar-ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
 .agenda-hoje-secao {
   display: flex;
   flex-direction: column;
@@ -1954,18 +1999,24 @@
   color: var(--color-ink);
 }
 
+/* O domínio encolhe com reticências; o nome do link (slug) aparece sempre inteiro. */
 .ajustes-texto-2 {
+  display: flex;
+  min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
 }
 
 .ajustes-rotulo-2 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-ink-2);
 }
 
 .ajustes-rotulo-3 {
+  flex-shrink: 0;
   font-weight: 600;
   color: var(--color-ink);
 }

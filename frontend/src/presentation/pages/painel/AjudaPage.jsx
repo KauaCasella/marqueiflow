@@ -1,6 +1,8 @@
 // 13f — Ajustes › Dúvidas frequentes (só a tela; perguntas e respostas de exemplo do Figma).
 // A busca filtra as perguntas; tocar numa abre ou fecha a resposta (uma aberta por vez).
+import { linkDoSuporte } from "@/domain/whatsapp";
 import { useId, useState } from "react";
+import { Link } from "react-router";
 import { TelaAjustes } from "@/presentation/components/ajustes/TelaAjustes";
 import { Button } from "@/presentation/components/ui/Button";
 import { TextField } from "@/presentation/components/ui/TextField";
@@ -36,9 +38,9 @@ const DUVIDAS = [
   },
   {
     id: "whatsapp",
-    pergunta: "O que acontece se eu desconectar o WhatsApp?",
+    pergunta: "Preciso conectar meu WhatsApp?",
     resposta:
-      "As mensagens automáticas (confirmação e lembrete) param de sair. A agenda e o seu link continuam funcionando.",
+      "Não. As mensagens ficam prontas na aba WhatsApp: você toca em Enviar e ela abre no seu WhatsApp, na conversa do cliente. O envio automático vai chegar num plano pago.",
   },
   {
     id: "plano",
@@ -110,6 +112,30 @@ export default function AjudaPage() {
         <p className="ajuda-vazio mov-aparece">Nenhuma dúvida com “{busca.trim()}”.</p>
       )}
 
+      {/* Abre a agenda do primeiro dia com o tour de novo (Figma · 18). */}
+      <section className="ajuda-suporte">
+        <h2 className="ajuda-suporte-titulo">Primeira vez por aqui?</h2>
+        <p className="ajuda-suporte-texto">
+          Veja de novo onde fica cada coisa no painel e como mexer na agenda.
+        </p>
+        <Button
+          as={Link}
+          to="/painel?estado=vazia&tour=1"
+          variant="secundario"
+          className="ajuda-suporte-botao"
+        >
+          Rever o tour do painel
+        </Button>
+        <Button
+          as={Link}
+          to="/painel?tour=agenda"
+          variant="secundario"
+          className="ajuda-suporte-botao"
+        >
+          Rever o tour da agenda
+        </Button>
+      </section>
+
       <section className="ajuda-suporte">
         <h2 className="ajuda-suporte-titulo">Não achou o que procurava?</h2>
         <p className="ajuda-suporte-texto">
@@ -117,7 +143,7 @@ export default function AjudaPage() {
         </p>
         <Button
           as="a"
-          href="https://wa.me/"
+          href={linkDoSuporte()}
           target="_blank"
           rel="noopener noreferrer"
           className="ajuda-suporte-botao"

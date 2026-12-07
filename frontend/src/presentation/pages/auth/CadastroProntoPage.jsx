@@ -8,10 +8,11 @@ import { Button } from "@/presentation/components/ui/Button";
 import { Toast } from "@/presentation/components/ui/Toast";
 import checkIcon from "@/presentation/assets/icons/check-26.svg";
 import qrIlustrativo from "@/presentation/assets/images/qr-ilustrativo.svg";
+import { DOMINIO_DO_SITE, linkDaPagina } from "@/domain/linkPublico";
 
 // Exemplo até existir back-end.
 const SLUG = "rafabarber";
-const LINK = `marqueiflow.com.br/${SLUG}`;
+const LINK = linkDaPagina(SLUG);
 
 export default function CadastroProntoPage() {
   const [copiado, setCopiado] = useState(false);
@@ -82,7 +83,7 @@ export default function CadastroProntoPage() {
 
         <div className="cadastro-pronto-bloco-2">
           <p className="cadastro-pronto-texto-2">
-            <span className="cadastro-pronto-rotulo">marqueiflow.com.br/</span>
+            <span className="cadastro-pronto-rotulo">{DOMINIO_DO_SITE}/</span>
             <span className="cadastro-pronto-rotulo-2">{SLUG}</span>
           </p>
           <button

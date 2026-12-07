@@ -1,10 +1,12 @@
 // AJ-01 — Ajustes (só a tela; dados de exemplo do Figma · 13 Ajustes, versão de 2026-12)
 // Indique e ganhe em destaque; Negócio (empresa e profissionais) e Ajuda entraram na lista.
 // "Sair" pede confirmação (modal P7) antes de voltar para a tela Entrar.
+// Profissional da equipe vê só o link, Folgas e bloqueios, Ajuda e Conta (domain/papeis.js).
 // Copiar o link troca o ícone por um check verde por 2 s, para mostrar que deu certo.
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { sair } from "@/infrastructure/api/marqueiflow";
+import { PAPEL } from "@/domain/papeis";
+import { papelAtual, sair } from "@/infrastructure/api/marqueiflow";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { SairDaContaSheet } from "@/presentation/components/ajustes/SairDaContaSheet";
 import { SecaoAjustes } from "@/presentation/components/ajustes/SecaoAjustes";
@@ -14,13 +16,15 @@ import copiarIcon from "@/presentation/assets/icons/copiar-15.svg";
 import copiadoIcon from "@/presentation/assets/icons/check.svg";
 import presenteIcon from "@/presentation/assets/icons/presente-20-branco.svg";
 import setaLaranja from "@/presentation/assets/icons/seta-direita-18-laranja.svg";
+import { DOMINIO_DO_SITE, urlDaPagina } from "@/domain/linkPublico";
+import { linkDoSuporte } from "@/domain/whatsapp";
 
 // Exemplo até existir back-end.
 const SLUG = "rafabarber";
 
 const copiarLink = async () => {
   try {
-    await navigator.clipboard.writeText(`https://marqueiflow.com.br/${SLUG}`);
+    await navigator.clipboard.writeText(urlDaPagina(SLUG));
   } catch {
     // Sem permissão de área de transferência: nada a fazer nesta fase.
   }
@@ -53,7 +57,7 @@ const AJUDA = [
     id: "suporte",
     label: "Falar com o suporte",
     valor: "Abre no WhatsApp",
-    href: "https://wa.me/",
+    href: linkDoSuporte(),
   },
 ];
 
@@ -73,8 +77,9 @@ export default function AjustesPage() {
     setCopiado(true);
     setTimeout(() => setCopiado(false), 2000);
   };
+  const dono = papelAtual() === PAPEL.DONO;
   const conta = [
-    ...CONTA,
+    ...(dono ? CONTA : CONTA.filter((i) => i.id !== "plano")),
     { id: "sair", label: "Sair", perigo: true, onClick: () => setSaindo(true) },
   ];
 
@@ -87,7 +92,7 @@ export default function AjustesPage() {
         <div className="ajustes-bloco">
           <p className="ajustes-texto">Rafa Barber</p>
           <p className="ajustes-texto-2">
-            <span className="ajustes-rotulo-2">marqueiflow.com.br/</span>
+            <span className="ajustes-rotulo-2">{DOMINIO_DO_SITE}/</span>
             <span className="ajustes-rotulo-3">{SLUG}</span>
           </p>
         </div>
@@ -100,20 +105,28 @@ export default function AjustesPage() {
         />
       </section>
 
-      <Link to="/painel/ajustes/indique" className="ajustes-indique mov-brilho">
-        <span className="ajustes-indique-icone" aria-hidden="true">
-          <img src={presenteIcon} alt="" width={20} height={20} />
-        </span>
-        <span className="ajustes-indique-texto">
-          <span className="ajustes-indique-titulo">Indique e ganhe</span>
-          <span className="ajustes-indique-detalhe">Até 1 mês grátis por amigo que assinar</span>
-        </span>
-        <img src={setaLaranja} alt="" width={18} height={18} />
-      </Link>
+      {dono && (
+        <Link to="/painel/ajustes/indique" className="ajustes-indique mov-brilho">
+          <span className="ajustes-indique-icone" aria-hidden="true">
+            <img src={presenteIcon} alt="" width={20} height={20} />
+          </span>
+          <span className="ajustes-indique-texto">
+            <span className="ajustes-indique-titulo">Indique e ganhe</span>
+            <span className="ajustes-indique-detalhe">Até 1 mês grátis por amigo que assinar</span>
+          </span>
+          <img src={setaLaranja} alt="" width={18} height={18} />
+        </Link>
+      )}
 
-      <SecaoAjustes titulo="Negócio" itens={NEGOCIO} />
-      <SecaoAjustes titulo="Atendimento" itens={ATENDIMENTO} />
-      <SecaoAjustes titulo="Pagamento" itens={PAGAMENTO} />
+      {dono ? (
+        <>
+          <SecaoAjustes titulo="Negócio" itens={NEGOCIO} />
+          <SecaoAjustes titulo="Atendimento" itens={ATENDIMENTO} />
+          <SecaoAjustes titulo="Pagamento" itens={PAGAMENTO} />
+        </>
+      ) : (
+        <SecaoAjustes titulo="Atendimento" itens={ATENDIMENTO.filter((i) => i.id === "folgas")} />
+      )}
       <SecaoAjustes titulo="Ajuda" itens={AJUDA} />
       <SecaoAjustes titulo="Conta" itens={conta} />
 

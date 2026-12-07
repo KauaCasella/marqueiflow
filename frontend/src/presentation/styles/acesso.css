@@ -154,6 +154,21 @@
   text-decoration-line: underline;
 }
 
+/* Área de toque maior para o link no meio da frase (o texto continua do mesmo tamanho). */
+.auth-layout-link-3 {
+  position: relative;
+}
+
+.auth-layout-link-3::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 32px;
+  transform: translateY(-50%);
+}
+
 /* ---------- components/cadastro/CadastroLayout.jsx ---------- */
 .cadastro-layout {
   margin-inline: auto;
@@ -873,21 +888,26 @@
   padding-left: 18px;
 }
 
+/* O domínio encolhe com reticências; o nome do link (slug) aparece sempre inteiro. */
 .cadastro-pronto-texto-2 {
+  display: flex;
   min-width: 0;
   flex: 1;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   text-align: left;
   font-size: 15px;
 }
 
 .cadastro-pronto-rotulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-ink-3);
 }
 
 .cadastro-pronto-rotulo-2 {
+  flex-shrink: 0;
   font-weight: 600;
   color: var(--color-surface);
 }

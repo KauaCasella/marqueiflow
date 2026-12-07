@@ -26,10 +26,7 @@ import {
   SinalPage,
   ServicoPage,
   ServicosPage,
-  WhatsAppConectarPage,
-  WhatsAppExtraPage,
   WhatsAppMensagemPage,
-  WhatsAppNumeroPage,
   WhatsAppPage,
 } from "@/presentation/pages/painel";
 
@@ -43,27 +40,15 @@ const telasDoPainel = [
     element: <NotificacoesPage />,
     handle: { titulo: "Notificações" },
   }, // 08d
-  { path: "/painel/whatsapp", element: <WhatsAppPage />, handle: { titulo: "WhatsApp" } }, // 17a / 17f / 17 / 17b (?aba, ?estado)
-  {
-    path: "/painel/whatsapp/numero",
-    element: <WhatsAppNumeroPage />,
-    handle: { titulo: "Número do WhatsApp" },
-  }, // 17d
-  {
-    path: "/painel/whatsapp/conectar",
-    element: <WhatsAppConectarPage />,
-    handle: { titulo: "Conectar WhatsApp" },
-  }, // 17e
+  { path: "/painel/whatsapp", element: <WhatsAppPage />, handle: { titulo: "WhatsApp" } }, // WA-01 mensagens prontas
+  // Conexão por QR (17d, 17e) e número do marqueiflow (17g): fora até o plano pago
+  // (docs/decisoes-de-produto.md). As telas continuam em pages/painel/WhatsApp*Page.jsx.
+  { path: "/painel/whatsapp/:guardada", element: <Navigate to="/painel/whatsapp" replace /> },
   {
     path: "/painel/whatsapp/mensagens/:id",
     element: <WhatsAppMensagemPage />,
-    handle: { titulo: "Mensagem automática" },
+    handle: { titulo: "Modelo de mensagem" },
   }, // 17c
-  {
-    path: "/painel/whatsapp/extra",
-    element: <WhatsAppExtraPage />,
-    handle: { titulo: "Número do MarqueiFlow" },
-  }, // 17g
   { path: "/painel/clientes", element: <ClientesPage />, handle: { titulo: "Clientes" } }, // CLT-01
   { path: "/painel/clientes/:id", element: <ClientePage />, handle: { titulo: "Cliente" } }, // CLT-02
   { path: "/painel/resumo", element: <ResumoPage />, handle: { titulo: "Resumo" } }, // RES-01

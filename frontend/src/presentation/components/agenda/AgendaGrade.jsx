@@ -2,6 +2,7 @@
 // Cada coluna é um dia ou um profissional; cada atendimento é um bloco na altura do seu horário.
 import { useSituacao } from "@/presentation/hooks/useSituacao";
 import { cn } from "@/presentation/utils/cn";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 const DESCRICAO_SITUACAO = { atendido: ", atendido", faltou: ", faltou" };
 
@@ -43,7 +44,7 @@ function emFaixas(eventos) {
 
 /**
  * colunas: [{ id, cabecalho?, eventos, fechado? }]. eventos: { id, inicio "HH:MM", duracao (min),
- * cliente, servicoCurto, status }. Status "aguardando-sinal" fica laranja; o resto, verde.
+ * cliente, servicoCurto, status }. Aguardando sinal fica laranja; o resto, verde.
  * Pela situação do atendimento (useSituacao): atendido fica cinza com borda preta; faltou, riscado.
  * inicio/fim: horas da grade (8 e 19 = das 08:00 às 19:00). agora: "HH:MM" da linha laranja,
  * na coluna agoraNaColuna (índice; sem ele a linha atravessa todas).
@@ -62,7 +63,14 @@ export function AgendaGrade({
   onAbrir,
   className,
 }) {
-  const { situacaoDe } = useSituacao();
+  const { situacaoDe, confirmacaoDe } = useSituacao();
+  // Horário cancelado sai da grade (volta a ficar livre).
+  const naAgenda = (eventos) => eventos.filter((e) => confirmacaoDe(e) !== CONFIRMACAO.CANCELADO);
+  // O tour da agenda ilumina um horário: o primeiro aguardando sinal (ou o primeiro de todos).
+  const doDia = colunas.flatMap((c) => (c.fechado ? [] : naAgenda(c.eventos)));
+  const alvoDoTour = (
+    doDia.find((e) => confirmacaoDe(e) === CONFIRMACAO.AGUARDANDO_SINAL) ?? doDia[0]
+  )?.id;
   // A grade vai até a hora cheia depois do último atendimento, para nenhum bloco passar do fim.
   const ultimoFim = Math.max(
     0,
@@ -133,7 +141,7 @@ export function AgendaGrade({
                   {pausa && variante === "semana" && (
                     <div className="grade-pausa" style={estiloPausa} aria-hidden="true" />
                   )}
-                  {emFaixas(c.eventos).map((e, ei) => {
+                  {emFaixas(naAgenda(c.eventos)).map((e, ei) => {
                     const longo = e.duracao >= 45;
                     const situacao = situacaoDe(e);
                     return (
@@ -141,11 +149,13 @@ export function AgendaGrade({
                         key={e.id}
                         type="button"
                         onClick={() => onAbrir?.(e)}
-                        aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${e.status === "aguardando-sinal" ? ", aguardando sinal" : ""}${DESCRICAO_SITUACAO[situacao] ?? ""}`}
+                        data-tour={e.id === alvoDoTour ? "horario" : undefined}
+                        aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${confirmacaoDe(e) === CONFIRMACAO.AGUARDANDO_SINAL ? ", aguardando sinal" : ""}${DESCRICAO_SITUACAO[situacao] ?? ""}`}
                         className={cn(
                           "grade-bloco",
-                          e.status === "aguardando-sinal" && "grade-bloco-aguardando",
-                          situacao !== "a-atender" && `grade-bloco-${situacao}`,
+                          confirmacaoDe(e) === CONFIRMACAO.AGUARDANDO_SINAL &&
+                            "grade-bloco-aguardando",
+                          situacao !== ATENDIMENTO.A_ATENDER && `grade-bloco-${situacao}`,
                           longo && "grade-bloco-longo",
                         )}
                         style={{
@@ -175,6 +185,7 @@ export function AgendaGrade({
                   {agora && (agoraNaColuna === undefined || agoraNaColuna === ci) && (
                     <span
                       className="grade-agora"
+                      data-tour="agora"
                       style={{ "--pos": pos(agora) }}
                       role="img"
                       aria-label={`Agora, ${agora}`}

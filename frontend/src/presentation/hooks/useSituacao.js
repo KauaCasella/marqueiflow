@@ -1,9 +1,11 @@
-// Situação de cada atendimento da agenda: "a-atender" (padrão), "atendido" ou "faltou".
+// Situação de cada atendimento da agenda: a atender (padrão), atendido ou faltou (ATENDIMENTO).
 // Fica num lugar só para o detalhe (P1), a lista e a grade mostrarem a mesma coisa, mesmo
 // trocando entre Dia, Semana e Mês. Fase só de front: vale enquanto a página está aberta.
-// TODO(AG-01): ler e gravar a situação no back-end.
+// Também guarda a confirmação mudada na tela (sinal recebido, cancelado), pelo mesmo motivo.
+// TODO(AG-01): ler e gravar a situação e a confirmação no back-end.
 import { useSyncExternalStore } from "react";
 import { AGORA, DIA_HOJE } from "@/presentation/components/agenda/calendarioExemplo";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 const HORA = /\d{2}:\d{2}/;
 
@@ -22,14 +24,21 @@ const minutos = (hhmm) => {
 let situacoes = Object.fromEntries(
   DIA_HOJE.filter((e) => minutos(e.inicio) + e.duracao <= minutos(AGORA)).map((e) => [
     chaveAtendimento(e),
-    "atendido",
+    ATENDIMENTO.ATENDIDO,
   ]),
 );
+let confirmacoes = {};
 const ouvintes = new Set();
+const avisarOuvintes = () => ouvintes.forEach((o) => o());
 
 function marcarSituacao(atendimento, situacao) {
   situacoes = { ...situacoes, [chaveAtendimento(atendimento)]: situacao };
-  ouvintes.forEach((o) => o());
+  avisarOuvintes();
+}
+
+function marcarConfirmacao(atendimento, confirmacao) {
+  confirmacoes = { ...confirmacoes, [chaveAtendimento(atendimento)]: confirmacao };
+  avisarOuvintes();
 }
 
 const assinar = (o) => {
@@ -38,13 +47,19 @@ const assinar = (o) => {
 };
 
 /**
- * situacaoDe(atendimento) → "a-atender" | "atendido" | "faltou".
+ * situacaoDe(atendimento) → um dos valores de ATENDIMENTO.
  * marcar(atendimento, situacao) muda e avisa quem está mostrando.
+ * confirmacaoDe(atendimento) → a confirmação mudada na tela ou o status que veio no exemplo.
+ * marcarConfirmacao(atendimento, confirmacao): sinal recebido (confirmado) ou cancelado.
  */
 export function useSituacao() {
   const mapa = useSyncExternalStore(assinar, () => situacoes);
+  const confirmadas = useSyncExternalStore(assinar, () => confirmacoes);
   return {
-    situacaoDe: (a) => (a ? (mapa[chaveAtendimento(a)] ?? "a-atender") : "a-atender"),
+    confirmacaoDe: (a) => (a ? (confirmadas[chaveAtendimento(a)] ?? a.status) : undefined),
+    marcarConfirmacao,
+    situacaoDe: (a) =>
+      a ? (mapa[chaveAtendimento(a)] ?? ATENDIMENTO.A_ATENDER) : ATENDIMENTO.A_ATENDER,
     marcar: marcarSituacao,
   };
 }

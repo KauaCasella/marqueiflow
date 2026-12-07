@@ -78,7 +78,7 @@ export const REGRA = {
     spellCheck: false,
     validar: regra(
       linkValido,
-      "Use de 3 a 30 letras minúsculas, números ou hífen, como marqueiflow.com.br/rafabarber.",
+      "Use de 3 a 30 letras minúsculas, números ou hífen, como rafabarber.",
     ),
   },
 };

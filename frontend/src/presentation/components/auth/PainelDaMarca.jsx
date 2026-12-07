@@ -5,10 +5,16 @@ import { Link } from "react-router";
 import { Logo } from "@/presentation/components/ui/Logo";
 import { StatusBadge } from "@/presentation/components/ui/StatusBadge";
 import cadeadoIcon from "@/presentation/assets/icons/cadeado-20-claro.svg";
+import { ATENDIMENTO, CONFIRMACAO } from "@/domain/statusAgendamento";
 
 const HORARIOS = [
-  { hora: "17:00", nome: "Marcos Lima", servico: "Corte · 30 min", status: "aguardando-sinal" },
-  { hora: "18:00", nome: "Pedro Alves", servico: "Barba · 20 min", status: "confirmado" },
+  {
+    hora: "17:00",
+    nome: "Marcos Lima",
+    servico: "Corte · 30 min",
+    status: CONFIRMACAO.AGUARDANDO_SINAL,
+  },
+  { hora: "18:00", nome: "Pedro Alves", servico: "Barba · 20 min", status: CONFIRMACAO.CONFIRMADO },
 ];
 
 function VitrineDaAgenda() {

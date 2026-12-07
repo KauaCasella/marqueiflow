@@ -10,7 +10,7 @@ const INCLUIDO = [
   "Seu link de agendamento",
   "Agenda do dia e da semana",
   "Sinal via Pix",
-  "Lembretes pelo WhatsApp",
+  "Lembretes prontos para o WhatsApp",
   "Clientes e resumo do mês",
 ];
 

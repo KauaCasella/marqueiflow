@@ -1,12 +1,12 @@
 import { Link } from "react-router";
-import { ABAS_PAINEL } from "@/presentation/components/painel/abasPainel";
+import { abasDoPainel } from "@/presentation/components/painel/abasPainel";
 import { cn } from "@/presentation/utils/cn";
 
 /** Barra de abas do painel do profissional, fixa no rodapé (celular; no computador vira o menu lateral). */
 export function BarraDeAbas({ ativa }) {
   return (
-    <nav aria-label="Painel" className="barra-de-abas">
-      {ABAS_PAINEL.map((aba) => {
+    <nav aria-label="Painel" className="barra-de-abas" data-tour="abas">
+      {abasDoPainel().map((aba) => {
         const isAtiva = aba.id === ativa;
         return (
           <Link

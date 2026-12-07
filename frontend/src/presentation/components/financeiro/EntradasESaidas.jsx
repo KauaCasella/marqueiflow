@@ -2,7 +2,7 @@
 // Usado no topo do Resumo e na tela /painel/resumo/financeiro. O botão de registrar fica com
 // quem usa, porque cada tela o põe num lugar.
 import { useState } from "react";
-import { LANCAMENTOS, TOTAIS } from "@/presentation/components/financeiro/financeiroExemplo";
+import { FINANCEIRO_POR_MES } from "@/presentation/components/financeiro/financeiroExemplo";
 import { ChoiceChips } from "@/presentation/components/ui/ChoiceChips";
 import { NumeroAnimado } from "@/presentation/components/ui/NumeroAnimado";
 import { cn } from "@/presentation/utils/cn";
@@ -16,18 +16,22 @@ const FILTROS = [
   { value: "saida", label: "Saídas" },
 ];
 
-export function EntradasESaidas() {
+/** mes: nome do mês dos dados de exemplo ("Setembro", "Outubro", "Novembro"). Padrão: o atual. */
+export function EntradasESaidas({ mes = "Novembro" }) {
   const [filtro, setFiltro] = useState("todos");
+  const { totais, lancamentos } = FINANCEIRO_POR_MES[mes] ?? FINANCEIRO_POR_MES.Novembro;
 
-  const grupos = LANCAMENTOS.map((g) => ({
-    ...g,
-    itens: g.itens.filter((l) => filtro === "todos" || l.tipo === filtro),
-  })).filter((g) => g.itens.length > 0);
+  const grupos = lancamentos
+    .map((g) => ({
+      ...g,
+      itens: g.itens.filter((l) => filtro === "todos" || l.tipo === filtro),
+    }))
+    .filter((g) => g.itens.length > 0);
 
   return (
     <>
       <ul className="financeiro-totais">
-        {TOTAIS.map((t) => (
+        {totais.map((t) => (
           <li key={t.id} className="financeiro-total">
             <span className={cn("financeiro-total-valor", t.tom && `financeiro-valor-${t.tom}`)}>
               <NumeroAnimado texto={t.valor} />
@@ -52,7 +56,7 @@ export function EntradasESaidas() {
             key={g.dia}
             className="financeiro-dia"
             aria-label={g.dia}
-            style={{ viewTransitionName: `financeiro-dia-${g.dia.replace(/W/g, "")}` }}
+            style={{ viewTransitionName: `financeiro-dia-${g.dia.replace(/\W/g, "")}` }}
           >
             <h3 className="financeiro-dia-titulo">{g.dia}</h3>
             <ul className="financeiro-lista">
