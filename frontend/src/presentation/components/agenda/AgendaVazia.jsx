@@ -55,7 +55,7 @@ export function AgendaVazia() {
         <p className="agenda-vazia-texto">
           Seu link já está no ar. Os primeiros clientes chegam quando você divulga.
         </p>
-        <div className="agenda-vazia-bloco">
+        <div className="agenda-vazia-bloco" data-tour="link">
           <p className="agenda-vazia-texto-2">
             <span className="agenda-vazia-rotulo">{DOMINIO_DO_SITE}/</span>
             <span className="agenda-vazia-rotulo-2">{SLUG}</span>
@@ -71,7 +71,7 @@ export function AgendaVazia() {
         </div>
       </section>
 
-      <section className="agenda-vazia-2">
+      <section className="agenda-vazia-2" data-tour="passos">
         <div className="agenda-vazia-bloco-2">
           <h2 className="agenda-vazia-subtitulo-2">Primeiros passos</h2>
           <p className="agenda-vazia-texto-3">

@@ -2,6 +2,7 @@
 // A busca filtra as perguntas; tocar numa abre ou fecha a resposta (uma aberta por vez).
 import { linkDoSuporte } from "@/domain/whatsapp";
 import { useId, useState } from "react";
+import { Link } from "react-router";
 import { TelaAjustes } from "@/presentation/components/ajustes/TelaAjustes";
 import { Button } from "@/presentation/components/ui/Button";
 import { TextField } from "@/presentation/components/ui/TextField";
@@ -110,6 +111,20 @@ export default function AjudaPage() {
       ) : (
         <p className="ajuda-vazio mov-aparece">Nenhuma dúvida com “{busca.trim()}”.</p>
       )}
+
+      {/* Abre a agenda do primeiro dia com o tour de novo (Figma · 18). */}
+      <section className="ajuda-suporte">
+        <h2 className="ajuda-suporte-titulo">Primeira vez por aqui?</h2>
+        <p className="ajuda-suporte-texto">Veja de novo onde fica cada coisa no painel.</p>
+        <Button
+          as={Link}
+          to="/painel?estado=vazia&tour=1"
+          variant="secundario"
+          className="ajuda-suporte-botao"
+        >
+          Rever o tour
+        </Button>
+      </section>
 
       <section className="ajuda-suporte">
         <h2 className="ajuda-suporte-titulo">Não achou o que procurava?</h2>

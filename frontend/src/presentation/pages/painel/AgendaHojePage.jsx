@@ -7,6 +7,8 @@ import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { AgendaVazia } from "@/presentation/components/agenda/AgendaVazia";
+import { TourPrimeiroAcesso } from "@/presentation/components/tour/TourPrimeiroAcesso";
+import { jaViuOTour, marcarTourVisto } from "@/infrastructure/tourVisto";
 import { ProximoAtendimento } from "@/presentation/components/agenda/ProximoAtendimento";
 import { AgendaDoDia } from "@/presentation/components/agenda/AgendaDoDia";
 import { AvisoNovoAgendamento } from "@/presentation/components/agenda/AvisoNovoAgendamento";
@@ -142,6 +144,13 @@ export default function AgendaHojePage() {
   // Exemplo do aviso: /painel?estado=notificacao. Com back-end, abre quando chega um agendamento.
   const [aviso, setAviso] = useState(params.get("estado") === "notificacao");
   const fecharAviso = useCallback(() => setAviso(false), []);
+  // Tour de primeiro acesso: na agenda vazia, até a pessoa pular ou terminar.
+  // ?tour=1 mostra de novo (é o "Rever o tour" da Ajuda).
+  const [tour, setTour] = useState(() => vazia && (params.get("tour") === "1" || !jaViuOTour()));
+  const fecharTour = useCallback(() => {
+    marcarTourVisto();
+    setTour(false);
+  }, []);
 
   return (
     <PainelLayout aba="agenda" calendario className="agenda-painel-layout">
@@ -226,6 +235,8 @@ export default function AgendaHojePage() {
       )}
 
       <MenuNovo destacar={vazia} />
+      {/* TODO(ONB-08): o primeiro nome vem da conta (back-end); por enquanto, o exemplo. */}
+      <TourPrimeiroAcesso aberto={tour} onFechar={fecharTour} nome="Rafa" />
       <AvisoNovoAgendamento
         aberto={aviso}
         onFechar={fecharAviso}

@@ -21,7 +21,7 @@ export function MenuLateral({ ativa, onNotificacoes }) {
         <BotaoNotificacoes onClick={onNotificacoes} className="menu-lateral-sino" />
       </div>
 
-      <nav aria-label="Painel" className="menu-lateral-itens">
+      <nav aria-label="Painel" className="menu-lateral-itens" data-tour="abas">
         {abasDoPainel().map((aba) => {
           const isAtiva = aba.id === ativa;
           return (

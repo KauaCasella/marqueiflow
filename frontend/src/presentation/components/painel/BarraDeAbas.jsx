@@ -5,7 +5,7 @@ import { cn } from "@/presentation/utils/cn";
 /** Barra de abas do painel do profissional, fixa no rodapé (celular; no computador vira o menu lateral). */
 export function BarraDeAbas({ ativa }) {
   return (
-    <nav aria-label="Painel" className="barra-de-abas">
+    <nav aria-label="Painel" className="barra-de-abas" data-tour="abas">
       {abasDoPainel().map((aba) => {
         const isAtiva = aba.id === ativa;
         return (

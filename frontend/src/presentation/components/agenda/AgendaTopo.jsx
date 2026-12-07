@@ -25,6 +25,7 @@ export function BotaoNotificacoes({ className, onClick }) {
   const props = {
     "aria-label": `Notificações, ${NAO_LIDAS} não lidas`,
     className: `agenda-topo-botao agenda-topo-sino ${className ?? ""}`,
+    "data-tour": "avisos",
   };
   const conteudo = (
     <>
