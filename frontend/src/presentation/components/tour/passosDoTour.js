@@ -91,16 +91,15 @@ export function passosDaAgenda({ computador }) {
       raio: 10,
       titulo: computador ? "Clique num horário" : "Toque num horário",
       texto: computador
-        ? "Abre os detalhes: marcar o sinal recebido, mandar lembrete, remarcar ou cancelar. Cada coluna é um profissional; laranja é sinal pendente."
-        : "Abre os detalhes: marcar o sinal recebido, mandar lembrete, remarcar ou cancelar. Laranja é sinal pendente.",
+        ? "Abre os detalhes do cliente: marcar se foi atendido ou faltou, confirmar o sinal, mandar lembrete, remarcar ou cancelar. Cada coluna é um profissional."
+        : "Abre os detalhes do cliente: marcar se foi atendido ou faltou, confirmar o sinal, mandar lembrete, remarcar ou cancelar.",
     },
     {
       id: "agora",
       alvo: "agora",
       raio: 10,
       titulo: "A linha laranja é agora",
-      texto:
-        "Ela anda com o relógio. O que está acima já passou; marque quem foi atendido ou faltou.",
+      texto: `Ela anda com o relógio. Passou o horário? ${computador ? "Clique" : "Toque"} no cliente e marque se ele foi atendido ou faltou.`,
     },
     {
       id: "calendario",
