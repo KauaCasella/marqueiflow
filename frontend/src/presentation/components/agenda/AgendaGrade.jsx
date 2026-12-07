@@ -66,6 +66,11 @@ export function AgendaGrade({
   const { situacaoDe, confirmacaoDe } = useSituacao();
   // Horário cancelado sai da grade (volta a ficar livre).
   const naAgenda = (eventos) => eventos.filter((e) => confirmacaoDe(e) !== CONFIRMACAO.CANCELADO);
+  // O tour da agenda ilumina um horário: o primeiro aguardando sinal (ou o primeiro de todos).
+  const doDia = colunas.flatMap((c) => (c.fechado ? [] : naAgenda(c.eventos)));
+  const alvoDoTour = (
+    doDia.find((e) => confirmacaoDe(e) === CONFIRMACAO.AGUARDANDO_SINAL) ?? doDia[0]
+  )?.id;
   // A grade vai até a hora cheia depois do último atendimento, para nenhum bloco passar do fim.
   const ultimoFim = Math.max(
     0,
@@ -144,6 +149,7 @@ export function AgendaGrade({
                         key={e.id}
                         type="button"
                         onClick={() => onAbrir?.(e)}
+                        data-tour={e.id === alvoDoTour ? "horario" : undefined}
                         aria-label={`${e.inicio}, ${e.cliente}, ${e.servicoCurto}${confirmacaoDe(e) === CONFIRMACAO.AGUARDANDO_SINAL ? ", aguardando sinal" : ""}${DESCRICAO_SITUACAO[situacao] ?? ""}`}
                         className={cn(
                           "grade-bloco",
@@ -179,6 +185,7 @@ export function AgendaGrade({
                   {agora && (agoraNaColuna === undefined || agoraNaColuna === ci) && (
                     <span
                       className="grade-agora"
+                      data-tour="agora"
                       style={{ "--pos": pos(agora) }}
                       role="img"
                       aria-label={`Agora, ${agora}`}

@@ -115,14 +115,24 @@ export default function AjudaPage() {
       {/* Abre a agenda do primeiro dia com o tour de novo (Figma · 18). */}
       <section className="ajuda-suporte">
         <h2 className="ajuda-suporte-titulo">Primeira vez por aqui?</h2>
-        <p className="ajuda-suporte-texto">Veja de novo onde fica cada coisa no painel.</p>
+        <p className="ajuda-suporte-texto">
+          Veja de novo onde fica cada coisa no painel e como mexer na agenda.
+        </p>
         <Button
           as={Link}
           to="/painel?estado=vazia&tour=1"
           variant="secundario"
           className="ajuda-suporte-botao"
         >
-          Rever o tour
+          Rever o tour do painel
+        </Button>
+        <Button
+          as={Link}
+          to="/painel?tour=agenda"
+          variant="secundario"
+          className="ajuda-suporte-botao"
+        >
+          Rever o tour da agenda
         </Button>
       </section>
 

@@ -7,7 +7,11 @@ import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PainelLayout } from "@/presentation/components/painel/PainelLayout";
 import { AgendaVazia } from "@/presentation/components/agenda/AgendaVazia";
-import { TourPrimeiroAcesso } from "@/presentation/components/tour/TourPrimeiroAcesso";
+import { Tour } from "@/presentation/components/tour/Tour";
+import {
+  passosDaAgenda,
+  passosDoPrimeiroAcesso,
+} from "@/presentation/components/tour/passosDoTour";
 import { jaViuOTour, marcarTourVisto } from "@/infrastructure/tourVisto";
 import { ProximoAtendimento } from "@/presentation/components/agenda/ProximoAtendimento";
 import { AgendaDoDia } from "@/presentation/components/agenda/AgendaDoDia";
@@ -144,13 +148,22 @@ export default function AgendaHojePage() {
   // Exemplo do aviso: /painel?estado=notificacao. Com back-end, abre quando chega um agendamento.
   const [aviso, setAviso] = useState(params.get("estado") === "notificacao");
   const fecharAviso = useCallback(() => setAviso(false), []);
-  // Tour de primeiro acesso: na agenda vazia, até a pessoa pular ou terminar.
-  // ?tour=1 mostra de novo (é o "Rever o tour" da Ajuda).
-  const [tour, setTour] = useState(() => vazia && (params.get("tour") === "1" || !jaViuOTour()));
+  // Tours (até a pessoa pular ou terminar; ?tour= mostra de novo, pelo "Rever" da Ajuda):
+  // - agenda vazia do primeiro dia: onde fica cada coisa;
+  // - agenda com horários: como mexer nela.
+  const [tour, setTour] = useState(() => {
+    if (vazia) {
+      return params.get("tour") === "1" || !jaViuOTour("primeiro-acesso")
+        ? "primeiro-acesso"
+        : null;
+    }
+    if (params.get("estado")) return null;
+    return params.get("tour") === "agenda" || !jaViuOTour("agenda") ? "agenda" : null;
+  });
   const fecharTour = useCallback(() => {
-    marcarTourVisto();
-    setTour(false);
-  }, []);
+    if (tour) marcarTourVisto(tour);
+    setTour(null);
+  }, [tour]);
 
   return (
     <PainelLayout aba="agenda" calendario className="agenda-painel-layout">
@@ -161,7 +174,7 @@ export default function AgendaHojePage() {
         <AgendaVazia />
       ) : calendario ? (
         <>
-          <p className="agenda-hoje-texto-2">
+          <p className="agenda-hoje-texto-2" data-tour="resumo-dia">
             {ehDono() ? DIA_RESUMO : resumoDe(daMinhaAgenda(DIA_HOJE), { sinais: true })}
           </p>
           <AvisoParaEnviar />
@@ -195,7 +208,7 @@ export default function AgendaHojePage() {
         </>
       ) : (
         <>
-          <p className="agenda-hoje-texto-2">
+          <p className="agenda-hoje-texto-2" data-tour="resumo-dia">
             {ehDono()
               ? "6 atendimentos · R$ 340 previstos · 1 sinal pendente"
               : resumoDe(daMinhaAgenda(MAIS_TARDE), { sinais: true })}
@@ -236,7 +249,15 @@ export default function AgendaHojePage() {
 
       <MenuNovo destacar={vazia} />
       {/* TODO(ONB-08): o primeiro nome vem da conta (back-end); por enquanto, o exemplo. */}
-      <TourPrimeiroAcesso aberto={tour} onFechar={fecharTour} nome="Rafa" />
+      <Tour
+        aberto={tour !== null}
+        passos={
+          tour === "agenda"
+            ? passosDaAgenda({ computador })
+            : passosDoPrimeiroAcesso({ computador, nome: "Rafa" })
+        }
+        onFechar={fecharTour}
+      />
       <AvisoNovoAgendamento
         aberto={aviso}
         onFechar={fecharAviso}

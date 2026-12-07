@@ -23,7 +23,7 @@ export function VisaoAgenda({ ativa, modo = "calendario" }) {
 
   return (
     <div className="visao-agenda-linha">
-      <nav aria-label="Visão da agenda" className="visao-agenda">
+      <nav aria-label="Visão da agenda" className="visao-agenda" data-tour="visao">
         {VISOES.map((visao) => {
           const isAtiva = visao.id === ativa;
           return (
@@ -43,7 +43,7 @@ export function VisaoAgenda({ ativa, modo = "calendario" }) {
         })}
       </nav>
 
-      <nav aria-label="Mostrar como" className="visao-agenda visao-agenda-modo">
+      <nav aria-label="Mostrar como" className="visao-agenda visao-agenda-modo" data-tour="modo">
         {[
           { id: "lista", label: "Lista", icone: listaIcon, ativo: listaAtivaIcon },
           {

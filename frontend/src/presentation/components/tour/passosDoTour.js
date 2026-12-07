@@ -1,15 +1,17 @@
-// Passos do tour de primeiro acesso (Figma · Telas — Profissional · 6 · Primeiro acesso).
-// alvo: o valor de data-tour do elemento que fica iluminado. Sem alvo = boas-vindas no meio.
-// Passo cujo alvo não está na tela (ex.: agenda já com horários) é pulado.
+// Passos dos tours do painel (Figma · Telas — Profissional · 6 e 6b; Desktop · 7 e 7b).
+// alvo: o valor de data-tour do que fica iluminado (sem alvo = abertura no meio da tela).
+// O tour só mostra os passos cujo alvo está na tela: no celular não há o calendário ao lado,
+// na lista não há a grade. texto pode ser função do número de passos que vão aparecer.
 
-/** computador: muda "toque" por "clique" e as abas pelo menu lateral. nome: primeiro nome. */
-export function passosDoTour({ computador, nome }) {
+/** Agenda vazia do primeiro dia. computador: "clique" e menu lateral. nome: primeiro nome. */
+export function passosDoPrimeiroAcesso({ computador, nome }) {
   const toque = computador ? "Clique" : "Toque";
   return [
     {
       id: "boas-vindas",
       titulo: nome ? `Bem-vindo, ${nome}!` : "Bem-vindo!",
-      texto: "Sua agenda está pronta. Em 5 passos rápidos a gente mostra onde fica cada coisa.",
+      texto: (n) =>
+        `Sua agenda está pronta. Em ${n} passos rápidos a gente mostra onde fica cada coisa.`,
       botao: "Começar",
     },
     {
@@ -50,6 +52,62 @@ export function passosDoTour({ computador, nome }) {
         "Siga os primeiros passos para receber seus primeiros clientes. Dá para rever este tour em Ajustes › Ajuda.",
       botao: "Começar a usar",
       semPular: true,
+    },
+  ];
+}
+
+/** Agenda do dia com horários: como mexer nela. */
+export function passosDaAgenda({ computador }) {
+  return [
+    {
+      id: "abertura",
+      titulo: "Sua agenda começou a encher",
+      texto: (n) => `Chegaram os primeiros horários. Veja em ${n} passos como mexer na agenda.`,
+      botao: "Começar",
+    },
+    {
+      id: "visao",
+      alvo: "visao",
+      titulo: "Dia, semana ou mês",
+      texto: "Troque a visão para planejar. No mês, os pontinhos mostram os dias que têm horário.",
+    },
+    {
+      id: "modo",
+      alvo: "modo",
+      titulo: "Lista ou calendário",
+      texto:
+        "No calendário, os horários ficam na linha do tempo. Na lista, um embaixo do outro, com os horários livres.",
+    },
+    {
+      id: "resumo",
+      alvo: "resumo-dia",
+      raio: 10,
+      titulo: "O dia num relance",
+      texto: "Quantos atendimentos, quanto deve entrar e quantos sinais ainda faltam receber.",
+    },
+    {
+      id: "horario",
+      alvo: "horario",
+      raio: 10,
+      titulo: computador ? "Clique num horário" : "Toque num horário",
+      texto: computador
+        ? "Abre os detalhes: marcar o sinal recebido, mandar lembrete, remarcar ou cancelar. Cada coluna é um profissional; laranja é sinal pendente."
+        : "Abre os detalhes: marcar o sinal recebido, mandar lembrete, remarcar ou cancelar. Laranja é sinal pendente.",
+    },
+    {
+      id: "agora",
+      alvo: "agora",
+      raio: 10,
+      titulo: "A linha laranja é agora",
+      texto:
+        "Ela anda com o relógio. O que está acima já passou; marque quem foi atendido ou faltou.",
+    },
+    {
+      id: "calendario",
+      alvo: "calendario",
+      titulo: "Pule para qualquer dia",
+      texto:
+        "Clique num dia do calendário para abrir a agenda dele. Os pontinhos são dias com horário.",
     },
   ];
 }

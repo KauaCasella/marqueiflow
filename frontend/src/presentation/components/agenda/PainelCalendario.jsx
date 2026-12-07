@@ -54,7 +54,11 @@ export function PainelCalendario() {
   };
 
   return (
-    <aside className="painel-calendario" data-recolhido={recolhido || undefined}>
+    <aside
+      className="painel-calendario"
+      data-tour="calendario"
+      data-recolhido={recolhido || undefined}
+    >
       <button
         type="button"
         onClick={() => setRecolhido((r) => !r)}
